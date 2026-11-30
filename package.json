@@ -1,0 +1,15 @@
+{
+  "name": "navios-unified",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Unified NaviOS frontend and optional connected services",
+  "scripts": {
+    "verify": "python3 scripts/verify-project.py",
+    "serve": "python3 -m http.server 8080 --directory public",
+    "vercel-build": "npm run verify && node scripts/vercel-preflight.mjs",
+    "vercel-preflight": "node scripts/vercel-preflight.mjs"
+  },
+  "engines": {
+    "node": ">=20.20 <27"
+  }
+}

@@ -1,0 +1,25 @@
+# PAID persistent-disk example. Review costs before importing.
+services:
+  - type: web
+    name: navibypass-private-relay
+    runtime: node
+    rootDir: bypass-relay
+    plan: starter
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    disk:
+      name: relay-quota
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: QUOTA_FILE
+        value: /var/data/quota.json
+      - key: BYPASS_TOKEN
+        sync: false
+      - key: BYPASS_ORIGINS
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false

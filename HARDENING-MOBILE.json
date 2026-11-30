@@ -1,0 +1,24 @@
+{
+  "390": {
+    "drawer_visible": true,
+    "drawer_opens_hub": true,
+    "accounts_hub": true,
+    "tab_close_visible": true,
+    "tab_closed": true,
+    "time_logo": true,
+    "locked_switch": true,
+    "unlock": true,
+    "errors": []
+  },
+  "768": {
+    "drawer_visible": true,
+    "drawer_opens_hub": true,
+    "accounts_hub": true,
+    "tab_close_visible": true,
+    "tab_closed": true,
+    "time_logo": true,
+    "locked_switch": true,
+    "unlock": true,
+    "errors": []
+  }
+}

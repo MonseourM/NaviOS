@@ -1,0 +1,22 @@
+{
+  "390": {
+    "world_default": "true",
+    "card_visible": true,
+    "zone": "Europe/London",
+    "writer_loaded": true,
+    "iframe_import": "WriterImport.txt",
+    "locked_switch": true,
+    "unlock": true,
+    "errors": []
+  },
+  "768": {
+    "world_default": "true",
+    "card_visible": true,
+    "zone": "Europe/London",
+    "writer_loaded": true,
+    "iframe_import": "WriterImport.txt",
+    "locked_switch": true,
+    "unlock": true,
+    "errors": []
+  }
+}

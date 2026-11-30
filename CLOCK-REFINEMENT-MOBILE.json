@@ -1,0 +1,107 @@
+{
+  "375": {
+    "touch_drag": true,
+    "clock_bounds": {
+      "width": 373,
+      "scroll": 373,
+      "tabs": 4
+    },
+    "stopwatch_visible": true,
+    "timer_visible": true,
+    "tap_lane": true,
+    "arranger_dropdowns": 0,
+    "edges": [
+      {
+        "edge": "top",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "bottom",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "left",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "right",
+        "popover_inside": true,
+        "height": 58
+      }
+    ],
+    "errors": []
+  },
+  "390": {
+    "touch_drag": true,
+    "clock_bounds": {
+      "width": 388,
+      "scroll": 388,
+      "tabs": 4
+    },
+    "stopwatch_visible": true,
+    "timer_visible": true,
+    "tap_lane": true,
+    "arranger_dropdowns": 0,
+    "edges": [
+      {
+        "edge": "top",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "bottom",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "left",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "right",
+        "popover_inside": true,
+        "height": 58
+      }
+    ],
+    "errors": []
+  },
+  "768": {
+    "touch_drag": true,
+    "clock_bounds": {
+      "width": 766,
+      "scroll": 766,
+      "tabs": 4
+    },
+    "stopwatch_visible": true,
+    "timer_visible": true,
+    "tap_lane": true,
+    "arranger_dropdowns": 0,
+    "edges": [
+      {
+        "edge": "top",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "bottom",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "left",
+        "popover_inside": true,
+        "height": 58
+      },
+      {
+        "edge": "right",
+        "popover_inside": true,
+        "height": 58
+      }
+    ],
+    "errors": []
+  }
+}
