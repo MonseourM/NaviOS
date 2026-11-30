@@ -1,0 +1,27 @@
+[
+  {
+    "file": "navi-apps.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "sw.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "navi-next.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "navi-accounts.js",
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "file": "apps/naviplayer/js/ui.js",
+    "exit": 0,
+    "stderr": ""
+  }
+]

@@ -1,0 +1,29 @@
+dock left {"edge": "left", "box": {"x": 8, "y": 205, "width": 76, "height": 590, "top": 205, "right": 84, "bottom": 795, "left": 8}, "apps": {"x": 17, "y": 317, "width": 58, "height": 385, "top": 317, "right": 75, "bottom": 702, "left": 17}}
+dock right {"edge": "right", "box": {"x": 1356, "y": 205, "width": 76, "height": 590, "top": 205, "right": 1432, "bottom": 795, "left": 1356}, "apps": {"x": 1365, "y": 317, "width": 58, "height": 385, "top": 317, "right": 1423, "bottom": 702, "left": 1365}}
+dock bottom {"edge": "bottom", "box": {"x": 401.2890625, "y": 920, "width": 637.421875, "height": 64, "top": 920, "right": 1038.7109375, "bottom": 984, "left": 401.2890625}, "apps": {"x": 516.9453125, "y": 927, "width": 380, "height": 55, "top": 927, "right": 896.9453125, "bottom": 982, "left": 516.9453125}}
+dock top {"edge": "top", "box": {"x": 401.2890625, "y": 8, "width": 637.421875, "height": 64, "top": 8, "right": 1038.7109375, "bottom": 72, "left": 401.2890625}, "apps": {"x": 516.9453125, "y": 15, "width": 380, "height": 55, "top": 15, "right": 896.9453125, "bottom": 70, "left": 516.9453125}}
+desktop pin 1
+layout grid [{"hidden": false, "box": {"x": 9, "y": 178, "width": 711, "height": 394, "top": 178, "right": 720, "bottom": 572, "left": 9}}, {"hidden": false, "box": {"x": 728, "y": 178, "width": 703, "height": 394, "top": 178, "right": 1431, "bottom": 572, "left": 728}}, {"hidden": false, "box": {"x": 9, "y": 580, "width": 711, "height": 386, "top": 580, "right": 720, "bottom": 966, "left": 9}}, {"hidden": false, "box": {"x": 728, "y": 580, "width": 703, "height": 386, "top": 580, "right": 1431, "bottom": 966, "left": 728}}]
+layout rows [{"hidden": false, "box": {"x": 9, "y": 178, "width": 1422, "height": 394, "top": 178, "right": 1431, "bottom": 572, "left": 9}}, {"hidden": false, "box": {"x": 9, "y": 580, "width": 1422, "height": 123.328125, "top": 580, "right": 1431, "bottom": 703.328125, "left": 9}}, {"hidden": false, "box": {"x": 9, "y": 711.328125, "width": 1422, "height": 123.328125, "top": 711.328125, "right": 1431, "bottom": 834.65625, "left": 9}}, {"hidden": false, "box": {"x": 9, "y": 842.65625, "width": 1422, "height": 123.34375, "top": 842.65625, "right": 1431, "bottom": 966, "left": 9}}]
+layout columns [{"hidden": false, "box": {"x": 9, "y": 184, "width": 711, "height": 782, "top": 184, "right": 720, "bottom": 966, "left": 9}}, {"hidden": false, "box": {"x": 728, "y": 184, "width": 229, "height": 782, "top": 184, "right": 957, "bottom": 966, "left": 728}}, {"hidden": false, "box": {"x": 965, "y": 184, "width": 229, "height": 782, "top": 184, "right": 1194, "bottom": 966, "left": 965}}, {"hidden": false, "box": {"x": 1202, "y": 184, "width": 229, "height": 782, "top": 184, "right": 1431, "bottom": 966, "left": 1202}}]
+closed pane 3
+chooser new tab 4
+camera layout {"root": {"x": 296, "y": 115, "width": 848, "height": 489, "top": 115, "right": 1144, "bottom": 604, "left": 296}, "button": {"x": 370.71875, "y": 365, "width": 94.453125, "height": 30, "top": 365, "right": 465.171875, "bottom": 395, "left": 370.71875}, "parent": "<div class=\"camera-basic\"><button data-camera-start=\"\">Start camera</button><button data-camera-stop=\"\">Stop camera</button><button data-camera-photo=\"\">Take photo</button><button data-camera-record=\"\">Record video</button><button data-camera-pause=\"\">Pause / resume</button><button data-camera-files=\"\">Open Camera folder</button><button>Open Gallery</button></div>"}
+camera styles [["BUTTON", "", false, "block", "visible", "1"], ["DIV", "camera-basic", false, "flex", "visible", "1"], ["DIV", "control-camera-controls", false, "flex", "visible", "1"], ["SECTION", "control-camera", false, "flex", "visible", "1"], ["DIV", "viewport", false, "block", "visible", "1"], ["SECTION", "window focused control-app-window", false, "flex", "visible", "1"], ["DIV", "", false, "block", "visible", "1"], ["MAIN", "desktop", false, "block", "visible", "1"], ["BODY", "", false, "block", "visible", "1"], ["HTML", "", false, "block", "visible", "1"]]
+camera ready "Live \u00b7 1280 \u00d7 720"
+camera capture ["Photo-2026-10-21T13-07-54-746Z.jpg", "Camera"]
+volume UI 1
+volume saved 40
+account switch {"id": "0b32d1dd-ac74-4d62-b9b9-2eb1c5a85c68", "name": "Test guest", "role": "guest", "disabled": false}
+admin restriction "Switch to an administrator account first."
+password hashing "ec5f19f8ac798f43b3369958f0557b0a0da69311bed016157627dfe6a9024fa9"
+file "f9f8b44a-a866-409d-bf24-7a214e8c8ea2"
+player rows before ["TTest albumTest \u2022 2 items\u2661\u22ef", "TTest artistArtist \u2022 2 items\u2661\u22ef", "M genreGenre \u2022 2 items\u2661\u22ef", "TZebra songTest \u2022 Test\u2661\u25b6\u22ef", "TAlpha songTest \u2022 Test\u2661\u25b6\u22ef"]
+sort options ["Library order", "Title A\u2013Z", "Title Z\u2013A", "Artist", "Album / Track", "Recently modified", "File path"]
+player rows sorted ["M genreGenre \u2022 2 items\u2661\u22ef", "TAlpha songTest \u2022 Test\u2661\u25b6\u22ef", "TTest albumTest \u2022 2 items\u2661\u22ef", "TTest artistArtist \u2022 2 items\u2661\u22ef", "TZebra songTest \u2022 Test\u2661\u25b6\u22ef"]
+track menu 1
+playlist chooser "Add to playlist\n\u00d7"
+errors final []
+reload settings {"dockWidth": 61, "dockStyle": "floating", "scale": 100, "bookmarks": false, "hideTabs": false, "navTheme": "system", "navColor": "#16243b", "desktop": 0}
+reload pins 1
+errors after reload []
