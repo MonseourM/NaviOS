@@ -8,7 +8,7 @@ NaviOS was developed with extensive assistance from **Microsoft Copilot powered 
 
 NaviOS is an open-source desktop environment built with standard web technology. The project is designed to run from static hosting while still behaving like a coherent personal workspace: applications open in movable windows, share a Files library, follow common themes and accessibility settings, work offline where browser APIs permit, and avoid uploading ordinary content unless the user explicitly chooses an export or connected service. NaviOS is not a cosmetic “desktop homepage.” The repository contains the complete shell, applications, local dependencies, service-worker assets, automated tests, documentation, reference fixtures, and optional service contracts needed to run and study the project.
 
-NaviOS has not reached a public production release. The current repository is an integrated development build. Features are substantial, but compatibility still depends on browser storage, media codecs, camera support, memory limits, worker behavior, and the quality of any separately operated backend. Treat repository tags and release ZIP checksums as the eventual canonical distribution, keep backups of valuable data, and read [KNOWNISSUES.md](KNOWNISSUES.md) before relying on a feature.
+Features are substantial, but compatibility still depends on browser storage, media codecs, camera support, memory limits, worker behavior, and the quality of any separately operated backend. Treat repository tags and release ZIP checksums as the eventual canonical distribution, keep backups of valuable data, and read [KNOWNISSUES.md](KNOWNISSUES.md) before relying on a feature.
 
 ## Install and use NaviOS
 
