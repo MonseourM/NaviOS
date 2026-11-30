@@ -1,0 +1,21 @@
+{
+  "auth": "pass",
+  "inputPolicy": "pass",
+  "upload": "pass",
+  "uploadLimit": "pass",
+  "download": "pass",
+  "popup": "pass",
+  "dialog": "pass",
+  "audio": "pass: nonzero PCM from fixture media",
+  "audioMute": "pass",
+  "frame": "pass",
+  "idlePolling": "pass",
+  "cleanup": "pass",
+  "shellUpload": "pass",
+  "shellDownload": "pass",
+  "shellPopup": "pass",
+  "shellDialog": "pass",
+  "shellAudio": "pass",
+  "shellReconnect": "pass",
+  "shellErrors": []
+}

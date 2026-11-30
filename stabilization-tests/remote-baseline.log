@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/mnt/data/work/navios/remote/test-remote.py", line 57, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/mnt/data/work/navios/remote/test-remote.py", line 50, in main
+    browser=await pw.chromium.launch(executable_path=EXE,headless=True,args=['--no-sandbox']);ctx=await browser.new_context(viewport={'width':1280,'height':900});ui=await ctx.new_page();errors=[];ui.on('pageerror',lambda e:errors.append(str(e)));await ui.goto(origin);await ui.evaluate('WorkspaceRefinements.ready');await ui.evaluate("window.w=openApp('browser');navigate(w,'https://fixture.test/')");await ui.click('.nav-menu-toggle');await ui.click('[data-nav-command=remote]');await ui.wait_for_selector('[data-remote-start]');await ui.click('[data-remote-start]');await ui.fill('input[name=token]',TOKEN);await ui.click('.control-utility-window.focused button[type=submit]');await ui.wait_for_function("document.querySelector('[data-remote-frame]').naturalWidth===1024")
+                                                                                                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 8563, in evaluate
+    await self._impl_obj.evaluate(
+  File "/opt/pyvenv/lib/python3.12/site-packages/playwright/_impl/_page.py", line 464, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 320, in evaluate
+    await self._channel.send(
+  File "/opt/pyvenv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: Error: Sign in before using the workspace.
+    at Object.requireSession (http://127.0.0.1:34471/navi-accounts.js:17:51)
+    at window.openApp (http://127.0.0.1:34471/account-desktop.js:10:62)
+    at window.openApp (http://127.0.0.1:34471/workspace-live.js:19:132)
+    at window.openApp (http://127.0.0.1:34471/workspace-integration.js:11:177)
+    at window.openApp (http://127.0.0.1:34471/workspace-hardening.js:23:337)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:10)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:290:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
