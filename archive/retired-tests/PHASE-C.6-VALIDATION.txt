@@ -1,0 +1,13 @@
+NaviOS Phase C.6 validation
+
+PASS: dedicated TV stylesheet loaded last
+PASS: player footer hard-pinned to bottom
+PASS: video reserves 86 px for bottom transport
+PASS: left, right, suffix-matched, class, before, and after gutters suppressed
+PASS: Player writes errors directly to shared diagnostics store
+PASS: Player additionally emits event and postMessage signals
+PASS: NaviStatus merges shared errors at every collection
+PASS: shell diagnostics cache revisions advanced
+PASS: service-worker cache generation advanced
+PASS: every project JavaScript file passes syntax checking
+PASS: canonical project verification

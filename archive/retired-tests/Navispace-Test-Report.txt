@@ -1,0 +1,10 @@
+Navispace integration validation
+PASS: local browser startup for NaviOS, NaviWriter 42.0.0, NaviPlayer 12.16.0.
+PASS: both apps registered same-origin bridge and answered storage/version requests.
+PASS: Writer native document, project, workspace backup Blob exports.
+PASS: native document saved into NaviOS Files and reopened through Writer importer.
+PASS: synthetic WAV from NaviOS Files imported into Player; queue/library playlist exported with navi://file references.
+PASS: Settings Navispace version section rendered.
+FIXED: supplied Writer appearance-mode event recursively called itself; added reentrancy guard.
+NOT VERIFIED: final offline reload, complete UI save dialogs, linked-source conflict dialog, actual audio playback, all importer formats, real Cloudflare deployment, existing-data migration, full regression suite. Offline test stalled and tools timed out. No blanket success claim.
+App databases were not merged. Autosave in Writer does not automatically overwrite a Files copy. Same-origin bundled apps are trusted, not security-isolated. Existing databases on other origins are not migrated automatically.

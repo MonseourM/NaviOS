@@ -1,0 +1,38 @@
+name: Security and integrity
+on:
+  push:
+    branches: [main, release]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: bypass-relay/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: npm run verify
+      - run: npm run vercel-preflight
+      - run: find public -name '*.js' -not -path '*/vendor/*' -not -name '*.min.js' -print0 | xargs -0 -n1 node --check
+      - run: node tests/public-release-security.test.mjs
+      - run: node tests/security-guards-load.test.mjs
+      - run: npm ci --prefix bypass-relay && npm test --prefix bypass-relay && npm audit --omit=dev --prefix bypass-relay
+      - run: python -m compileall -q remote services scripts
+      - run: pip install pip-audit && pip-audit -r remote/requirements.txt
+      - run: python scripts/verify-vendored-assets.py
+      - run: python scripts/generate-sbom.py
+      - uses: actions/upload-artifact@v4
+        with: { name: navios-sbom, path: SBOM.cdx.json }
+  codeql:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { language: ['javascript-typescript', 'python'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with: { languages: '${{ matrix.language }}' }
+      - uses: github/codeql-action/analyze@v3

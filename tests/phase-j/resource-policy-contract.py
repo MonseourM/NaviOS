@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2];r=(root/'public/resource-policy.js').read_text();s=(root/'public/resource-settings.js').read_text();c=(root/'public/control-settings.js').read_text();i=(root/'public/index.html').read_text();p=(root/'public/apps/navipack/js/app.js').read_text();n=(root/'public/apps/navicode/navicode.js').read_text();sw=(root/'public/sw.js').read_text()
+checks={'profiles':all(x in r for x in ['safe:','balanced:','high:']),'apps':all(x in r for x in ['navipack:','navicode:','files:']),'central tab':"['resources','Resource Limits']" in c,'settings render':'ResourceSettings.render' in c,'script order':i.index('resource-policy.js')<i.index('control-settings.js'),'custom overrides':'setOverride' in r and 'Use global profile' in s,'export import':'Export policy' in s and 'Import policy' in s,'security invariants':'Always enforced' in s,'device estimate':'navigator.storage' in s and 'deviceMemory' in s,'pack wired':'NaviResourcePolicy' in p and 'maxFiles' in p,'code wired':'NaviResourcePolicy' in n and 'readOnly' in n,'offline':'resource-policy.js' in sw and 'resource-settings.js' in sw}
+for k,v in checks.items():print(('PASS' if v else 'FAIL')+': '+k)
+if not all(checks.values()):sys.exit(1)

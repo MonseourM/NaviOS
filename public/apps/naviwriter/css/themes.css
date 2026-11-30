@@ -1,0 +1,156 @@
+/* naviwriter/css/themes.css */
+:root {
+  --bg: #0e1116;
+  --panel: #151922;
+  --panel2: #1e2430;
+  --panel3: #252c3a;
+  --text: #f4f5f7;
+  --muted: #aab2c0;
+  --line: #303844;
+  --accent: #8b5cf6;
+  --accent2: #22c55e;
+  --danger: #ef4444;
+  --soft: rgba(139, 92, 246, 0.18);
+
+  --page: #111827;
+  --page-text: #f9fafb;
+  --shadow: rgba(0, 0, 0, 0.28);
+}
+
+body.theme-purple {
+  --accent: #8b5cf6;
+  --accent2: #22c55e;
+  --soft: rgba(139, 92, 246, 0.18);
+}
+
+body.theme-midnight {
+  --bg: #07111f;
+  --panel: #0d1728;
+  --panel2: #132039;
+  --panel3: #1e2f52;
+  --text: #e0f2fe;
+  --muted: #93c5fd;
+  --line: #1e3a5f;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --soft: rgba(56, 189, 248, 0.16);
+  --page: #0b1220;
+  --page-text: #eff6ff;
+}
+
+body.theme-forest {
+  --bg: #07130c;
+  --panel: #0d1f13;
+  --panel2: #132b1a;
+  --panel3: #1b3a24;
+  --text: #dcfce7;
+  --muted: #86efac;
+  --line: #225533;
+  --accent: #22c55e;
+  --accent2: #84cc16;
+  --soft: rgba(34, 197, 94, 0.16);
+  --page: #0a170f;
+  --page-text: #f0fdf4;
+}
+
+body.theme-rose {
+  --bg: #170b12;
+  --panel: #24101a;
+  --panel2: #341827;
+  --panel3: #4a2237;
+  --text: #fff1f2;
+  --muted: #fda4af;
+  --line: #6b2a42;
+  --accent: #fb7185;
+  --accent2: #f59e0b;
+  --soft: rgba(251, 113, 133, 0.16);
+  --page: #1f0f17;
+  --page-text: #fff7f8;
+}
+
+body.light {
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --panel2: #eef2ff;
+  --panel3: #e0e7ff;
+  --text: #111827;
+  --muted: #5b6472;
+  --line: #cbd5e1;
+  --accent: #6d28d9;
+  --accent2: #16a34a;
+  --danger: #dc2626;
+  --soft: rgba(109, 40, 217, 0.12);
+  --page: #ffffff;
+  --page-text: #111827;
+  --shadow: rgba(15, 23, 42, 0.14);
+}/* === Light mode theme variants === */
+
+body.light.theme-purple {
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --panel2: #eef2ff;
+  --panel3: #e0e7ff;
+  --text: #111827;
+  --muted: #5b6472;
+  --line: #cbd5e1;
+  --accent: #6d28d9;
+  --accent2: #16a34a;
+  --soft: rgba(109, 40, 217, 0.12);
+  --page: #ffffff;
+  --page-text: #111827;
+}
+
+body.light.theme-midnight {
+  --bg: #eff6ff;
+  --panel: #ffffff;
+  --panel2: #dbeafe;
+  --panel3: #bfdbfe;
+  --text: #0f172a;
+  --muted: #1d4ed8;
+  --line: #93c5fd;
+  --accent: #2563eb;
+  --accent2: #0ea5e9;
+  --soft: rgba(37, 99, 235, 0.12);
+  --page: #ffffff;
+  --page-text: #0f172a;
+}
+
+body.light.theme-forest {
+  --bg: #f0fdf4;
+  --panel: #ffffff;
+  --panel2: #dcfce7;
+  --panel3: #bbf7d0;
+  --text: #052e16;
+  --muted: #166534;
+  --line: #86efac;
+  --accent: #16a34a;
+  --accent2: #65a30d;
+  --soft: rgba(22, 163, 74, 0.12);
+  --page: #ffffff;
+  --page-text: #052e16;
+}
+
+body.light.theme-rose {
+  --bg: #fff1f2;
+  --panel: #ffffff;
+  --panel2: #ffe4e6;
+  --panel3: #fecdd3;
+  --text: #3f0a18;
+  --muted: #be123c;
+  --line: #fda4af;
+  --accent: #e11d48;
+  --accent2: #f59e0b;
+  --soft: rgba(225, 29, 72, 0.12);
+  --page: #ffffff;
+  --page-text: #3f0a18;
+}
+
+/* Final curated themes */
+body.theme-ocean{--bg:#071821;--panel:#0b2430;--panel2:#103342;--panel3:#16485b;--text:#ecfeff;--muted:#8dd9e8;--line:#246275;--accent:#22d3ee;--accent2:#38bdf8;--soft:rgba(34,211,238,.15);--page:#071d26;--page-text:#ecfeff}
+body.theme-amber{--bg:#1d1205;--panel:#2a1907;--panel2:#3a240a;--panel3:#51340d;--text:#fff7df;--muted:#f4c66e;--line:#765018;--accent:#f59e0b;--accent2:#fbbf24;--soft:rgba(245,158,11,.15);--page:#251707;--page-text:#fff8e7}
+body.theme-plain-dark{--bg:#111;--panel:#181818;--panel2:#222;--panel3:#2d2d2d;--text:#f5f5f5;--muted:#aaa;--line:#3d3d3d;--accent:#d6d6d6;--accent2:#fff;--soft:rgba(255,255,255,.08);--page:#171717;--page-text:#f5f5f5;--shadow:rgba(0,0,0,.34)}
+body.theme-plain-light{--bg:#ededed;--panel:#fff;--panel2:#f4f4f4;--panel3:#e7e7e7;--text:#171717;--muted:#666;--line:#ccc;--accent:#333;--accent2:#000;--soft:rgba(0,0,0,.06);--page:#fff;--page-text:#171717;--shadow:rgba(0,0,0,.13)}
+body.theme-plain-dark button.active,body.theme-plain-light button.active{color:var(--panel);background:var(--text);border-color:var(--text)}
+
+body.light.theme-ocean,body.theme-ocean.light{--bg:#ecfeff;--panel:#fff;--panel2:#cffafe;--panel3:#a5f3fc;--text:#083344;--muted:#0e7490;--line:#67e8f9;--accent:#0891b2;--accent2:#0284c7;--soft:rgba(8,145,178,.12);--page:#fff;--page-text:#083344}
+body.light.theme-amber,body.theme-amber.light{--bg:#fffbeb;--panel:#fff;--panel2:#fef3c7;--panel3:#fde68a;--text:#451a03;--muted:#92400e;--line:#fcd34d;--accent:#d97706;--accent2:#b45309;--soft:rgba(217,119,6,.12);--page:#fff;--page-text:#451a03}

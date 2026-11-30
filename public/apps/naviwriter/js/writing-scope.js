@@ -1,0 +1,2 @@
+/* NaviWriter unified writing scope vocabulary. */
+(()=>{'use strict';const options=[['current','Current document'],['branch','Current document + descendants'],['root','Current root tree'],['project','Entire project']];function populate(select,value='current'){if(!select)return;select.replaceChildren(...options.map(([id,label])=>{const option=document.createElement('option');option.value=id;option.textContent=label;return option}));select.value=options.some(([id])=>id===value)?value:'current'}window.NaviWritingScope={options,populate};})();

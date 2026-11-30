@@ -1,0 +1,13 @@
+PASS: retained-source viewer exists
+PASS: viewer overlay isolated from Board layout
+PASS: viewer constrained to viewport
+PASS: single-column preview stage
+PASS: centered image and document content
+PASS: under-900px stacked viewer header
+PASS: under-620px scrollable tool rows
+PASS: narrow menus and dialogs remain viewport-bounded
+PASS: NaviWriter How To updated
+PASS: service-worker cache generation advanced
+PASS: all JavaScript syntax checks
+PASS: canonical project verification
+PASS: ZIP CRC integrity

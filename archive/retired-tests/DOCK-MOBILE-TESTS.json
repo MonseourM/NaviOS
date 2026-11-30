@@ -1,0 +1,158 @@
+{
+  "primary_click_opens": 1,
+  "primary_click_menu": 0,
+  "right_click_menu": 1,
+  "dock_controls": 2,
+  "delay_saved": {
+    "revealDelay": 0,
+    "hideDelay": 100
+  },
+  "dock_edges": {
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 64
+    },
+    "bottom": {
+      "x": 0,
+      "y": 836,
+      "w": 1440,
+      "h": 64
+    },
+    "left": {
+      "x": 0,
+      "y": 0,
+      "w": 76,
+      "h": 900
+    },
+    "right": {
+      "x": 1364,
+      "y": 0,
+      "w": 76,
+      "h": 900
+    }
+  },
+  "dock_hidden": {
+    "opacity": "0",
+    "events": "none",
+    "focused": false
+  },
+  "bookmarks": {
+    "top": {
+      "y": 300,
+      "order": "25",
+      "display": "flex",
+      "bodyY": 340
+    },
+    "bottom": {
+      "y": 618,
+      "order": "80",
+      "display": "flex",
+      "bodyY": 300
+    },
+    "hidden": {
+      "y": 0,
+      "order": "25",
+      "display": "none",
+      "bodyY": 300
+    }
+  },
+  "clock": {
+    "text": "08:07 PM",
+    "hidden": false,
+    "z": "2",
+    "rect": {
+      "x": 537.484375,
+      "y": 162,
+      "width": 365.03125,
+      "height": 98,
+      "top": 162,
+      "right": 902.515625,
+      "bottom": 260,
+      "left": 537.484375
+    }
+  },
+  "wallpaper": {
+    "loaded": true,
+    "fit": "contain",
+    "position": "0% 0%",
+    "w": 1440,
+    "h": 900
+  },
+  "mobile": {
+    "375": {
+      "writer": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 740,
+        "document": {
+          "width": 373,
+          "scrollWidth": 373,
+          "bodyWidth": 373
+        }
+      },
+      "player": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 740,
+        "document": {
+          "width": 373,
+          "scrollWidth": 373,
+          "bodyWidth": 373
+        }
+      }
+    },
+    "390": {
+      "writer": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "document": {
+          "width": 388,
+          "scrollWidth": 388,
+          "bodyWidth": 388
+        }
+      },
+      "player": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "document": {
+          "width": 388,
+          "scrollWidth": 388,
+          "bodyWidth": 388
+        }
+      }
+    },
+    "768": {
+      "writer": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "document": {
+          "width": 388,
+          "scrollWidth": 388,
+          "bodyWidth": 388
+        }
+      },
+      "player": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "document": {
+          "width": 388,
+          "scrollWidth": 388,
+          "bodyWidth": 388
+        }
+      }
+    }
+  },
+  "errors": []
+}

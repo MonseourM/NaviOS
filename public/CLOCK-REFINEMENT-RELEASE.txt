@@ -1,0 +1,15 @@
+NaviOS Clock refinement
+
+Merge: current Cloudflare public assets replace the older source public tree. Older backend/project files are retained; no backend feature upgrade is claimed. Mac metadata omitted.
+
+Keyboard: drag the keyboard title/header with pointer or touch. Position clamps to visible viewport, survives keyboard layout redraw and is remembered within this page session. Controls and key typing remain interactive. Resizing reclamps. No OS-level keyboard integration added.
+
+NaviTime: Android/Samsung-inspired four-section bottom navigation (Alarm, World clock, Stopwatch, Timer), large alarm times, switches, tap-to-edit alarm cards, overflow skip/delete actions, next-alarm summary, compact presets, centered stopwatch and section-time laps. Sound and reliability settings move behind the Clock settings button. This is an original browser UI, not a Samsung clone; no weather/map/bedtime/OS notification features added. Existing alarm reliability limits remain: signed-in open browser and enabled audio required; no hardware silent/Focus override or closed-browser wake.
+
+Volume: 280 x 58 px media-volume popover anchored near dock volume, mute toggle, slider, percent, outside-click/Escape dismissal, viewport clamping. No app window is created. This controls NaviOS media, not hardware volume or NaviTime alarm gain.
+
+Dock: visual three-lane arranger, tap a chip then lane, desktop drag/drop, earlier/later buttons and presets. Runtime controls group into compact lanes instead of equal per-control space. Pinned-app ordering remains in NaviTote. Edge and size controls remain in existing Settings; no exhaustive order dropdown in the arranger. Reduced shell/dialog/dock/clock padding; Writer page margins and Player content density untouched. Mobile clock navigation clears bottom dock.
+
+Tests: root JS syntax and shell/service-worker assets; desktop keyboard drag/typing/layout redraw, volume save/Escape/no-window, clock navigation, alarm edit/toggle, stopwatch lap, timer alert, world clock and visual dock chip placement/order. Fresh touch contexts at 375/390/768 for keyboard drag, clock sections, tap lane placement and volume bounds on top/bottom/left/right. No physical-device, all-browser, full dock permutation, full app regression or security certification. Source and deployment archives verified for CRC, complete file list and SHA-256 matching all included files.
+
+Deploy: Cloudflare ZIP has index.html at root. Source ZIP has project under navios/ with the same public assets. Back up data before replacing the build. Uncompressed ZIPs used to avoid interrupted packaging.

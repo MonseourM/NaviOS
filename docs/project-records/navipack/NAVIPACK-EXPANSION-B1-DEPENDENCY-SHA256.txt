@@ -1,0 +1,4 @@
+06aa808f17a2e675073d709ab16a6ac740e02576eab5437af74834a80f02b52c  /mnt/data/.navipack_b1/source/NaviOS/public/apps/navipack/vendor/bzip2/index.js
+425248a827c26db99088bc75acb903df6375c387122eda33f48b1046a06bb72a  /mnt/data/.navipack_b1/source/NaviOS/public/apps/navipack/vendor/bzip2/bzip2-1.0.8/bzip2.mjs
+39508deac208c5d06edbeb3e04e9280a227830eb247e867977f0d2046703860a  /mnt/data/.navipack_b1/source/NaviOS/public/apps/navipack/vendor/bzip2/bzip2-1.0.8/bzip2.wasm
+62a50ecaa3b48b89dd810e916188f8b929545b35fcd8d73d5f5d51080d8e6be6  /mnt/data/.navipack_b1/source/NaviOS/public/apps/navipack/vendor/lzma/index.js

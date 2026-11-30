@@ -1,0 +1,23 @@
+NaviOS Files / Apps Repair
+
+DEPLOYMENT
+The outer ZIP is a prebuilt static website: index.html, apps/, _headers and sw.js are at its root. Upload the OUTER ZIP to your static Pages deployment, not the inner source archive. If using a folder upload, upload the extracted outer folder contents. Do not upload an enclosing navios/ folder.
+
+SOURCE
+source/NaviOS-source.zip contains the complete project under navios/, including public/, the optional backends, Dockerfiles, deployment template, test scripts and reports. Extract that inner archive for development or backend deployment. No secrets or installed dependencies are included. This source archive is downloadable if you deploy the outer ZIP; remove source/ before deploying if you do not want it published. Static hosting does not start any backend.
+
+REPAIRS
+Same-origin app embedding is permitted by the supplied headers; cross-origin framing remains blocked. Files handoff recognizes type/MIME, includes folder inputs, waits for bundled app initialization, and restores focus to the requesting app after selection. Device imports can pass File objects directly rather than always copying into Files. Player media imports offer Keep a copy in NaviOS Files for reopening (enabled by default); uncheck for session-only direct imports. Browser storage limits still apply to saved copies. Folder paths are retained for direct imports; stored Files copies use the existing Files import organization.
+
+Local Files, Writer and Player default size/allocation limits are now browser-limited (0 in account settings). Old default 256 MiB / 2048 MiB values are migrated at policy-read time; explicit nondefault administrator limits remain. A user can set new explicit limits in account settings. NaviGate and hosted browsing limits are unchanged. Large local imports remain subject to browser quota, memory, codecs and parser capabilities. Five-GiB size metadata was tested, not a real multi-gigabyte stress import.
+
+NaviNotes now supports editable tables, row/column insertion and deletion, table deletion, Markdown pipe-table preview, and preservation in note storage and HTML sanitization. Imported merged cells are preserved but structural editing of merged tables is intentionally rejected. Offline caching uses bounded concurrency and canonical URL deduplication.
+
+VALIDATION
+Local Chromium tests verified device WAV import, folder WAV import, playback without a media error, Player reconnect after closing/reopening, Writer TXT review/import with the actual text saved, native Writer export, Files create/rename/trash/restore, Notes table edits and reopen persistence, and no document overflow at 375/390/768/1440 widths. Offline shell reload and embedded Player/Writer readiness passed. No captured page errors in the final fixtures. Test reports are included under repair-reports/ and in the source archive.
+
+NOT VERIFIED
+Live Cloudflare deployment, physical phones, Safari/Firefox, every importer/exporter, actual multi-gigabyte stress workloads, all OS-style basic features, and backend deployment were not exhaustively tested. A pre-existing Writer duplicate underline-extension warning remains. This is not a claim of perfection or native-OS file access.
+
+UPDATE SAFELY
+Back up important documents and media before replacing a deployment. Preserve the same site origin to keep browser-local data associated with that site. If an older cached build remains visible, reload while online and allow the new service worker to finish installing; do not clear site storage as a first troubleshooting step because that can delete local data.

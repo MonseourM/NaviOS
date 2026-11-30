@@ -1,0 +1,148 @@
+{
+  "static": {
+    "syntaxFailures": [],
+    "missingCacheAssets": [],
+    "cacheAssets": 395,
+    "guideCached": true,
+    "pythonCompile": "pass"
+  },
+  "byob": {
+    "auth": "pass",
+    "cors": "pass: exact origin preflight, unauthorized errors readable only by allowed origin",
+    "inputPolicy": "pass",
+    "upload": "pass",
+    "uploadLimit": "pass",
+    "download": "pass",
+    "popup": "pass",
+    "dialog": "pass",
+    "audio": "pass: nonzero PCM from fixture media",
+    "audioMute": "pass",
+    "frame": "pass",
+    "idlePolling": "pass",
+    "cleanup": "pass",
+    "shellUpload": "pass",
+    "shellDownload": "pass",
+    "shellPopup": "pass",
+    "shellDialog": "pass",
+    "shellAudio": "pass",
+    "shellReconnect": "pass",
+    "setupDialogAndSwitch": "pass",
+    "savedOrigin": "https://127.0.0.1:34133",
+    "config": {
+      "origin": "https://127.0.0.1:34133",
+      "hasToken": true
+    },
+    "endpointValidation": "pass",
+    "forget": "pass",
+    "wrongTokenRejected": "pass",
+    "reloadTokenCleared": "pass",
+    "lockTokenCleared": "pass",
+    "unconfigured": "pass: no fallback request",
+    "shellErrors": []
+  },
+  "ui": {
+    "icons": [
+      {
+        "w": 24,
+        "h": 24
+      },
+      {
+        "w": 24,
+        "h": 24
+      },
+      {
+        "w": 24,
+        "h": 24
+      },
+      {
+        "w": 24,
+        "h": 24
+      }
+    ],
+    "external": {
+      "svg": true,
+      "width": 30
+    },
+    "help": {
+      "sections": 10,
+      "sidebar": true
+    },
+    "widths": [
+      {
+        "width": 375,
+        "scroll": 375,
+        "window": {
+          "x": 0,
+          "y": 0,
+          "width": 375,
+          "height": 844,
+          "top": 0,
+          "right": 375,
+          "bottom": 844,
+          "left": 0
+        }
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "window": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "window": {
+          "x": 8,
+          "y": 8,
+          "width": 752,
+          "height": 828,
+          "top": 8,
+          "right": 760,
+          "bottom": 836,
+          "left": 8
+        }
+      },
+      {
+        "width": 1440,
+        "scroll": 1440,
+        "window": {
+          "x": 8,
+          "y": 8,
+          "width": 1424,
+          "height": 828,
+          "top": 8,
+          "right": 1432,
+          "bottom": 836,
+          "left": 8
+        }
+      }
+    ],
+    "notice": {
+      "wrap": "nowrap",
+      "overflow": "auto",
+      "scroll": 424,
+      "width": 335,
+      "heights": [
+        187,
+        184.25,
+        181,
+        181
+      ]
+    },
+    "vault": {
+      "iterations": 600000,
+      "wrongRejected": true,
+      "reunlock": true
+    },
+    "errors": []
+  },
+  "egress": "mocked policy test passed"
+}

@@ -1,0 +1,2 @@
+# NaviPack Chunk 6: Assets and workers
+Added asset classification and placement for images, fonts, JSON/text/templates, media, PDFs, and WebAssembly. Small files become data URLs, medium nonmedia files enter a SHA-addressed embedded registry, and large/media/PDF content remains external according to the Build Contract. Added worker discovery, Blob-worker planning/runtime URLs with explicit cleanup, module-worker limitations, Service Worker output-mode diagnostics, and PDF.js worker detection/configuration guidance.

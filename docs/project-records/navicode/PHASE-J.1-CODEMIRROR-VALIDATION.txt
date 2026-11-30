@@ -1,0 +1,18 @@
+NaviCode J.1 CodeMirror integration validation
+==============================================
+PASS - supplied CodeMirror ZIP integrity
+PASS - bundle verifier from supplied project
+PASS - bundle JavaScript syntax
+PASS - no unresolved @codemirror or @lezer imports
+PASS - NaviCode application JavaScript syntax
+PASS - CodeMirror bundle loads before NaviCode runtime
+PASS - CodeMirror runtime is part of the explicit service-worker offline core
+PASS - pinned package-lock retained in the source tree
+PASS - MIT license retained and third-party notice updated
+PASS - CodeMirror editor surface replaces the native textarea
+PASS - built-in language registry includes 12 language/profile families
+PASS - custom language profiles are declarative, locally persisted, bounded, removable, and do not evaluate user JavaScript
+PASS - canonical NaviOS project verification
+
+NOT RUN - rendered browser automation because the available Playwright installation has no browser executable.
+NOT RUN - Safari, Firefox, iOS/iPadOS, Android, or physical-device validation.

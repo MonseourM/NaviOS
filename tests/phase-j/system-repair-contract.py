@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+r=Path(__file__).resolve().parents[2];sec=(r/'public/security-hardening.js').read_text();idx=(r/'public/index.html').read_text();status=(r/'public/phase-h-status.js').read_text();css=(r/'public/phase-h-status.css').read_text();remote=(r/'public/apps/navicode/remote-workspace.js').read_text();codehtml=(r/'public/apps/navicode/index.html').read_text();pack=(r/'public/apps/navipack/index.html').read_text();storage=(r/'public/account-bootstrap.js').read_text()
+checks={'remote direct binding':"remoteButton?.addEventListener('click'" in remote,'remote module loaded':'type="module" src="remote-workspace.js"' in codehtml,'status scroll':'overflow-y:auto!important' in css,'backend chip':'NaviCode backend' in status,'pack canonical icon restored':'<div class="brand"><img src="app-icon.svg"' in pack,'policy launch block':"if(blocked(id))throw Error" in sec,'policy windows closed':"document.querySelectorAll('.window')" in sec,'blocked icons hidden':"el.hidden=blocked(id)" in sec,'hardening loaded':'security-hardening.js' in idx,'account namespacing':"navios-profile:" in storage and 'IDBFactory.prototype.open' in storage}
+for n,v in checks.items():print(('PASS' if v else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

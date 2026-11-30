@@ -1,0 +1,9 @@
+{
+  "navios": "1.0.0-stabilization.2",
+  "navispaceBridge": "1.0.0",
+  "naviwriter": "42.0.0",
+  "naviplayer": "12.16.0",
+  "releaseStatus": "bring-your-own hosted backend; deployment verification required",
+  "navicode": "0.13.0-j3-protocol",
+  "navipack": "0.16.0-stage12"
+}

@@ -1,0 +1,61 @@
+/* NaviWriter targeted UX repair: history, stats, goals, and File dialog. */
+#inspector { container-type: inline-size; }
+.navi-history-tooltip { position:fixed; z-index:2147483647; max-width:280px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--text); box-shadow:0 12px 36px rgba(0,0,0,.32); font-size:11px; line-height:1.4; pointer-events:none; }
+.writing-history-inline-bars > span { cursor:help; }
+.writing-history-inline-totals > section { min-width:0; }
+.history-metric { min-width:0; }
+.history-metric small,.history-metric strong { display:block; min-width:0; }
+.history-metric strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+@container (max-width: 330px) {
+  .writing-history-inline-totals { grid-template-columns:1fr !important; }
+  .writing-history-inline-totals > section { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .history-metric strong { font-size:13px !important; }
+}
+@container (max-width: 260px) {
+  .writing-history-inline-totals > section { grid-template-columns:1fr !important; }
+  .writing-history-inline-totals > section > b { grid-column:1 !important; }
+  .history-metric { grid-template-columns:minmax(64px,1fr) auto; align-items:baseline; }
+}
+.writing-history-table-wrap tbody tr:nth-child(even) { background:color-mix(in srgb,var(--panel2) 60%,transparent); }
+.writing-history-table-wrap td:nth-child(3),.writing-history-table-wrap th:nth-child(3) { color:var(--accent); font-weight:800; }
+.writing-history-table-wrap td:nth-child(4),.writing-history-table-wrap th:nth-child(4) { color:var(--danger,#ef4444); font-weight:800; }
+.writing-history-table-wrap td:nth-child(5),.writing-history-table-wrap th:nth-child(5) { color:var(--text); font-weight:900; background:color-mix(in srgb,var(--panel2) 45%,transparent); }
+.writing-history-table-wrap td:nth-child(n+3) { font-variant-numeric:tabular-nums; white-space:nowrap; }
+#compileModal .compile-modal { width:min(760px,calc(100vw - 32px)) !important; max-width:760px !important; }
+#compileModal .compile-body { padding:12px !important; gap:10px !important; }
+#compileModal .compile-section { padding:11px 12px !important; }
+#compileModal .compile-grid-two { gap:7px !important; }
+#compileModal .compile-option { min-height:34px !important; padding:7px 9px !important; }
+#compileModal .compile-button-grid { gap:7px !important; }
+@media (max-width:780px) { #compileModal .compile-modal { width:calc(100vw - 18px) !important; } }
+
+/* Writing History v2: grouped days, subtotals, custom dates, and rich hover cards. */
+.history-date-controls{display:flex;gap:8px;padding:0 12px 9px}.history-date-controls [hidden]{display:none!important}.history-date-controls label,.history-custom-range{display:flex;align-items:center;gap:7px}.history-custom-range{flex-wrap:wrap}.history-date-controls input{height:30px;min-height:30px;padding:4px 7px;font-size:10.5px}.history-day-head th{padding:10px 12px!important;background:color-mix(in srgb,var(--accent) 11%,var(--panel))!important;color:var(--text)!important;font-size:11px!important;text-transform:none!important;letter-spacing:0!important}.history-day-head th span{margin-left:8px;color:var(--muted);font-weight:600}.history-session-row.history-day-1{background:color-mix(in srgb,var(--panel2) 62%,transparent)}.history-day-total td{border-top:1px solid color-mix(in srgb,var(--accent) 34%,var(--line))!important;border-bottom:2px solid var(--line)!important;background:color-mix(in srgb,var(--accent) 7%,var(--panel2))!important;font-weight:900!important}.history-day-total td:first-child{text-transform:uppercase;letter-spacing:.06em;font-size:9.5px}.navi-history-tooltip{display:grid;gap:8px;min-width:220px;max-width:270px;padding:10px 11px}.navi-history-tooltip[hidden]{display:none!important}.navi-history-tooltip>strong{padding-bottom:7px;border-bottom:1px solid var(--line);font-size:12px}.history-tip-grid{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:baseline}.history-tip-grid span{color:var(--muted);font-size:10px}.history-tip-grid b{font-size:11px;font-variant-numeric:tabular-nums}.history-tip-grid .tip-added{color:var(--accent)}.history-tip-grid .tip-removed{color:var(--danger,#ef4444)}.history-tip-grid .tip-net{color:var(--text);font-size:12px}.history-bar,[data-history]{cursor:help}.history-bar:focus{outline:none}.history-bar:focus rect{stroke:var(--text);stroke-width:1}
+
+
+/* Writing History v3: explicit layout rows and click-to-drill dates. */
+#writingHistoryDialog .writing-history-window{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;overflow:hidden!important}
+#writingHistoryDialog .writing-history-window>header,#writingHistoryDialog .writing-history-controls,#writingHistoryDialog .history-date-controls,#writingHistoryDialog .writing-history-summary{flex:0 0 auto!important;min-height:max-content!important}
+#writingHistoryDialog .writing-history-summary{position:relative!important;z-index:1!important;overflow:visible!important;padding-block:10px!important}
+#writingHistoryDialog .writing-history-summary article{min-width:0!important;min-height:42px!important;overflow:hidden!important}
+#writingHistoryDialog .writing-history-summary article span,#writingHistoryDialog .writing-history-summary article strong{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#writingHistoryDialog .writing-history-graph,#writingHistoryDialog .writing-history-table-wrap{flex:1 1 auto!important;min-height:0!important;position:relative!important;z-index:0!important}
+#writingHistoryDialog[data-view="graph"] .writing-history-table-wrap{display:none!important}
+#writingHistoryDialog[data-view="table"] .writing-history-graph{display:none!important}
+#writingHistoryDialog .writing-history-table-wrap{overflow:auto!important}
+.history-day-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:30px;padding:5px 9px;border:1px solid var(--accent);border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));color:var(--text);font-size:10.5px}.history-day-chip[hidden]{display:none!important}.history-day-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-day-chip b{color:var(--accent);font-size:14px}.history-day-head{cursor:pointer}.history-day-head:focus{outline:2px solid var(--accent);outline-offset:-2px}.history-day-head:hover th{background:color-mix(in srgb,var(--accent) 18%,var(--panel))!important}.history-bar{cursor:pointer}
+
+
+/* NaviWriter Files: clean scope rows and extension badges */
+#compileModal .navi-native-files-section{display:grid;gap:0;padding:0!important;overflow:hidden}
+#compileModal .navi-native-files-section>.compile-label{padding:12px 13px 10px;margin:0;border-bottom:1px solid var(--line)}
+#compileModal .navi-native-scope{display:grid;gap:9px;padding:13px;background:transparent}
+#compileModal .navi-native-scope+.navi-native-scope{border-top:1px solid color-mix(in srgb,var(--line) 86%,transparent)}
+#compileModal .navi-native-scope-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+#compileModal .navi-native-scope-head strong{min-width:0;font-size:12px;line-height:1.25;color:var(--text);letter-spacing:.01em}
+#compileModal .navi-native-scope-head span{flex:0 0 auto;padding:3px 7px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));color:var(--accent);font:800 9.5px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em}
+#compileModal .navi-native-scope .compile-button-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0}
+#compileModal .navi-native-scope .field-label{margin:0;gap:5px}
+#compileModal .navi-native-scope .sidebar-hint{margin:0;padding:0;color:var(--muted);line-height:1.45}
+#compileModal .navi-native-scope button{min-height:36px}
+@media(max-width:620px){#compileModal .navi-native-scope-head{align-items:flex-start}#compileModal .navi-native-scope .compile-button-grid{grid-template-columns:1fr}}

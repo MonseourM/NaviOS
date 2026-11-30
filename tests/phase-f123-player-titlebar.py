@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+r=Path(__file__).resolve().parents[1]; intent=(r/'public/apps/naviplayer/js/phase-e-intents.js').read_text(); lib=(r/'public/apps/naviplayer/js/library.js').read_text(); win=(r/'public/phase-f-windowing.js').read_text(); css=(r/'public/phase-f-windowing.css').read_text(); idx=(r/'public/index.html').read_text(); sw=(r/'public/sw.js').read_text(); writer=(r/'public/apps/naviwriter/js/phase-e-intents.js').read_text()
+checks={'player uses real export':"import {loadFiles} from './library.js'" in intent and 'await loadFiles([file])' in intent,'library actually exports loadFiles':'export async function loadFiles' in lib,'no bad import':'importFiles' not in intent,'writer module valid':'navios-file-intent' in writer and 'naviwriter-file-intent' in writer,'rehide control':'titlebar-hide' in win and "setTitle(id,true)" in win,'shown reveal restores':'reveal.onclick=()=>setTitle(id,false)' in win,'compact rehide style':'.window .titlebar-hide' in css and 'width:28px!important' in css,'cache':'phase-f-windowing.js?v=f123' in idx and 'navios-phase-f123-20261101' in sw}
+for n,v in checks.items():print(('PASS' if v else 'FAIL'),n)
+if not all(checks.values()):sys.exit(1)

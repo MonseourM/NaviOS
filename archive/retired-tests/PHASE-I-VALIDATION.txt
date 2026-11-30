@@ -1,0 +1,15 @@
+NaviOS Phase I validation
+
+PASS: BroadcastChannel same-origin transport
+PASS: storage-event fallback
+PASS: text, links, bounded JSON, and file-reference payloads
+PASS: large file bytes excluded from messages
+PASS: explicit browser Clipboard API actions
+PASS: portable offline .navitote export/import
+PASS: seven-day expiry and 2 MiB pack limit
+PASS: optional PBKDF2-SHA-256 / AES-256-GCM protection
+PASS: generated object URL revocation
+PASS: responsive mobile controls
+PASS: portable deployment and secure-origin documentation
+PASS: every project JavaScript file passes syntax checking
+PASS: canonical project verification

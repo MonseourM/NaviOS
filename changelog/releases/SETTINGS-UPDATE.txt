@@ -1,0 +1,9 @@
+NaviOS settings and window update
+
+18 organized Settings categories, sidebar navigation repair, functional shell controls, consistent four-app SVG icons, window always-on-top pin/unpin, bounded bookmark menu overlay, immediate customized start-page rendering for Home and New Tab.
+
+Checks: root JavaScript syntax; local assets in shell/Writer/Player entry pages; service-worker asset existence; Chromium navigation across all Settings sections; settings persistence; clipboard capture control; reduced motion; Home/New Tab heading and shortcuts; window stacking; bottom bookmark menu containment.
+
+Scope: browser-shell controls only. Device Wi-Fi, Bluetooth, VPN, display power, OS sleep and native hardware configuration are not simulated. Grammarly extension behavior remains device-dependent. Always-on-top is session-only and stays below utility dialogs and system overlays.
+
+Cloudflare ZIP: static public site, index.html at archive root; does not deploy optional server backend. Source ZIP: complete project under navios/.

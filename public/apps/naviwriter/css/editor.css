@@ -1,0 +1,562 @@
+/* naviwriter/css/editor.css */
+.editor-page {
+  width: min(840px, 100%);
+  min-height: 980px;
+  padding: 72px 76px;
+  background: var(--page);
+  color: var(--page-text);
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border-radius: 18px;
+  box-shadow: 0 18px 60px var(--shadow);
+  outline: none;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.editor-page:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+.editor-page p {
+  margin: 0 0 1em;
+}
+
+.editor-page h1,
+.editor-page h2,
+.editor-page h3 {
+  line-height: 1.2;
+  margin: 1.2em 0 0.55em;
+}
+
+.editor-page h1 {
+  font-size: 2.1em;
+}
+
+.editor-page h2 {
+  font-size: 1.55em;
+}
+
+.editor-page h3 {
+  font-size: 1.25em;
+}
+
+.editor-page blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-left: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: color-mix(in srgb, var(--page-text) 88%, var(--muted));
+  border-radius: 10px;
+}
+
+.editor-page ul,
+.editor-page ol {
+  padding-left: 1.4em;
+  margin: 0 0 1em;
+}
+
+.editor-page li {
+  margin: 0.25em 0;
+}
+
+.editor-page a {
+  color: var(--accent);
+}
+
+.editor-page hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.6em 0;
+}
+
+.editor-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+.editor-page th,
+.editor-page td {
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.editor-page img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.editor-page::selection,
+.editor-page *::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+body.focus-mode .editor-page {
+  width: min(900px, 100%);
+  min-height: calc(100vh - 190px);
+}
+
+@media print {
+  html,
+  body {
+    background: white;
+    color: black;
+    overflow: visible;
+  }
+
+  .topbar,
+  .sidebar,
+  .toolbar,
+  .statusbar {
+    display: none !important;
+  }
+
+  .app,
+  .main-layout,
+  .workspace,
+  .page-wrap {
+    display: block;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    background: white;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .doc-title {
+    display: none;
+  }
+
+  .editor-page {
+    width: auto;
+    min-height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: white;
+    color: black;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-wrap {
+    padding: 10px;
+  }
+
+  .editor-page {
+    min-height: 720px;
+    padding: 34px 24px;
+    border-radius: 14px;
+  }
+
+  .doc-title {
+    font-size: 22px;
+  }
+}
+.editor-page span[style*="font-size"] {
+  line-height: inherit;
+}
+
+.editor-page font {
+  line-height: inherit;
+}
+
+.editor-page [style*="background-color"] {
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.editor-page div[style*="text-align: center"],
+.editor-page p[style*="text-align: center"] {
+  text-align: center;
+}
+
+.editor-page div[style*="text-align: right"],
+.editor-page p[style*="text-align: right"] {
+  text-align: right;
+}
+/* === Stage 3: tables and images === */
+
+.editor-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  table-layout: fixed;
+}
+
+.editor-page th,
+.editor-page td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  min-width: 48px;
+  vertical-align: top;
+}
+
+.editor-page td:focus,
+.editor-page th:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -2px;
+}
+
+.editor-page table[data-navi-table-style="banded"] tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--page) 92%, var(--panel2));
+}
+
+.editor-page .image-block {
+  display: block;
+  width: min(520px, 100%);
+  max-width: 100%;
+  margin: 1.2em auto;
+  resize: both;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--page) 88%, var(--panel2));
+  padding: 8px;
+}
+
+.editor-page .image-block img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+.editor-page .image-block figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9em;
+  text-align: center;
+  outline: none;
+}
+
+.editor-page .image-block figcaption:empty::before {
+  content: "Add caption...";
+  color: color-mix(in srgb, var(--muted) 65%, transparent);
+}
+
+.editor-page .image-block:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.editor-page p {
+  text-indent: 0;
+}
+
+.editor-page {
+  max-width: 760px;
+}
+.editor-page {
+  background: #ffffff;
+  color: #111827;
+}
+/* === Wider writing paper === */
+
+.editor-page {
+  width: min(920px, 100%);
+  max-width: 920px;
+}
+
+body.focus-mode .editor-page {
+  width: min(980px, 100%);
+  max-width: 980px;
+}
+/* Cross-engine image/caption parity. */
+.editor-page .image-block{width:auto!important;max-width:100%;margin:1rem auto;padding:0!important;resize:none!important;overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important}.editor-page img.navi-editor-image,.editor-page .image-block img{display:block;max-width:100%;height:auto;margin:1rem auto .35rem;border:0;outline:0;box-shadow:none}.editor-page .image-caption,.editor-page figcaption{margin:.35rem auto 1rem;color:#6b7280;font-size:.9em;font-style:italic;line-height:1.4;text-align:center}
+
+.editor-image-figure img.navi-editor-image[src^="data:image/"]{display:block;max-width:100%;height:auto}.editor-image-figure img.navi-editor-image:not([src]),.editor-image-figure img.navi-editor-image[src=""]{min-width:180px;min-height:80px;border:1px dashed #ef4444}
+
+@media(max-width:1179px){.ProseMirror,.editor-content{min-height:100%!important}.navi-editor-image{max-width:100%!important;height:auto!important}}
+
+body[data-layout-mode="compact"] .workspace>.toolbar,body[data-layout-mode="mobile"] .workspace>.toolbar{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;max-width:100vw!important}
+
+body[data-layout-mode="compact"].compact-landscape[data-responsive-page="editor"] .workspace>.toolbar{max-width:100%!important}
+
+body[data-layout-mode="compact"].compact-landscape[data-responsive-page="editor"] .workspace,
+body[data-layout-mode="compact"].compact-landscape[data-responsive-page="editor"] .page-wrap{
+  width:100%!important;
+  max-width:none!important;
+}
+
+
+/* Editor command support: alignment, H1-H6, indentation, and styled table cells. */
+.editor-page h1,.ProseMirror h1,
+.editor-page h2,.ProseMirror h2,
+.editor-page h3,.ProseMirror h3,
+.editor-page h4,.ProseMirror h4,
+.editor-page h5,.ProseMirror h5,
+.editor-page h6,.ProseMirror h6 { text-align: inherit; }
+.editor-page h1:not([style*="text-align"]),.ProseMirror h1:not([style*="text-align"]) { text-align:left!important; }
+.editor-page h4,.ProseMirror h4{font-size:1.18em;line-height:1.35}
+.editor-page h5,.ProseMirror h5{font-size:1.05em;line-height:1.4}
+.editor-page h6,.ProseMirror h6{font-size:.95em;line-height:1.45;text-transform:uppercase;letter-spacing:.035em}
+.editor-page td[style],.editor-page th[style],.ProseMirror td[style],.ProseMirror th[style]{background-color:revert-layer;color:inherit}
+
+/* Serialized H1 alignment overrides legacy centered-title styling. */
+.editor-page h1[style*="text-align: left"],.ProseMirror h1[style*="text-align: left"]{text-align:left!important}
+.editor-page h1[style*="text-align: center"],.ProseMirror h1[style*="text-align: center"]{text-align:center!important}
+.editor-page h1[style*="text-align: right"],.ProseMirror h1[style*="text-align: right"]{text-align:right!important}
+
+/* Tiptap block alignment is authoritative. */
+.editor-page h1[style*="text-align: left"],.ProseMirror h1[style*="text-align: left"]{text-align:left!important}
+.editor-page h1[style*="text-align: center"],.ProseMirror h1[style*="text-align: center"]{text-align:center!important}
+.editor-page h1[style*="text-align: right"],.ProseMirror h1[style*="text-align: right"]{text-align:right!important}
+
+
+/* Hanging outdents may cross the normal text margin but remain visible on the page. */
+.editor-page,
+.editor-page > .ProseMirror,
+.ProseMirror {
+  overflow: visible !important;
+}
+.editor-page [data-navi-indent^="-"] {
+  position: relative;
+}
+
+
+/* Final H1-H6 hierarchy and heading font-family support. */
+.editor-page h1,.ProseMirror h1,
+.editor-page h2,.ProseMirror h2,
+.editor-page h3,.ProseMirror h3,
+.editor-page h4,.ProseMirror h4,
+.editor-page h5,.ProseMirror h5,
+.editor-page h6,.ProseMirror h6 {
+  line-height:1.22!important;
+  margin:1.15em 0 .5em!important;
+  font-family:inherit;
+}
+.editor-page h1,.ProseMirror h1{font-size:2.15em!important;font-weight:800!important}
+.editor-page h2,.ProseMirror h2{font-size:1.72em!important;font-weight:780!important}
+.editor-page h3,.ProseMirror h3{font-size:1.42em!important;font-weight:750!important}
+.editor-page h4,.ProseMirror h4{font-size:1.20em!important;font-weight:720!important}
+.editor-page h5,.ProseMirror h5{font-size:1.04em!important;font-weight:700!important}
+.editor-page h6,.ProseMirror h6{font-size:.90em!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.045em!important}
+.editor-page h1 [style*="font-family"],.ProseMirror h1 [style*="font-family"],
+.editor-page h2 [style*="font-family"],.ProseMirror h2 [style*="font-family"],
+.editor-page h3 [style*="font-family"],.ProseMirror h3 [style*="font-family"],
+.editor-page h4 [style*="font-family"],.ProseMirror h4 [style*="font-family"],
+.editor-page h5 [style*="font-family"],.ProseMirror h5 [style*="font-family"],
+.editor-page h6 [style*="font-family"],.ProseMirror h6 [style*="font-family"]{font-family:inherit}
+
+
+/* Release hierarchy: H1-H6 remain clearly distinct. */
+.editor-page h1,.ProseMirror h1{font-size:2.50em!important;font-weight:850!important}
+.editor-page h2,.ProseMirror h2{font-size:2.00em!important;font-weight:820!important}
+.editor-page h3,.ProseMirror h3{font-size:1.62em!important;font-weight:790!important}
+.editor-page h4,.ProseMirror h4{font-size:1.32em!important;font-weight:760!important}
+.editor-page h5,.ProseMirror h5{font-size:1.08em!important;font-weight:730!important}
+.editor-page h6,.ProseMirror h6{font-size:.86em!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
+.editor-page h1 span[style*="font-family"],.ProseMirror h1 span[style*="font-family"],
+.editor-page h2 span[style*="font-family"],.ProseMirror h2 span[style*="font-family"],
+.editor-page h3 span[style*="font-family"],.ProseMirror h3 span[style*="font-family"],
+.editor-page h4 span[style*="font-family"],.ProseMirror h4 span[style*="font-family"],
+.editor-page h5 span[style*="font-family"],.ProseMirror h5 span[style*="font-family"],
+.editor-page h6 span[style*="font-family"],.ProseMirror h6 span[style*="font-family"]{font-family:inherit}
+
+.editor-page h1[data-navi-indent^="-"],.ProseMirror h1[data-navi-indent^="-"],
+.editor-page h2[data-navi-indent^="-"],.ProseMirror h2[data-navi-indent^="-"],
+.editor-page h3[data-navi-indent^="-"],.ProseMirror h3[data-navi-indent^="-"],
+.editor-page h4[data-navi-indent^="-"],.ProseMirror h4[data-navi-indent^="-"],
+.editor-page h5[data-navi-indent^="-"],.ProseMirror h5[data-navi-indent^="-"],
+.editor-page h6[data-navi-indent^="-"],.ProseMirror h6[data-navi-indent^="-"]{position:relative!important;overflow:visible!important}
+
+
+/* Final heading versatility: marks remain visible and node indentation beats legacy margins. */
+.editor-page h1 strong,.editor-page h1 b,.ProseMirror h1 strong,.ProseMirror h1 b,
+.editor-page h2 strong,.editor-page h2 b,.ProseMirror h2 strong,.ProseMirror h2 b,
+.editor-page h3 strong,.editor-page h3 b,.ProseMirror h3 strong,.ProseMirror h3 b,
+.editor-page h4 strong,.editor-page h4 b,.ProseMirror h4 strong,.ProseMirror h4 b,
+.editor-page h5 strong,.editor-page h5 b,.ProseMirror h5 strong,.ProseMirror h5 b,
+.editor-page h6 strong,.editor-page h6 b,.ProseMirror h6 strong,.ProseMirror h6 b{font-weight:950!important}
+.editor-page h1 em,.ProseMirror h1 em,.editor-page h2 em,.ProseMirror h2 em,
+.editor-page h3 em,.ProseMirror h3 em,.editor-page h4 em,.ProseMirror h4 em,
+.editor-page h5 em,.ProseMirror h5 em,.editor-page h6 em,.ProseMirror h6 em{font-style:italic!important}
+.editor-page h1[data-navi-indent="-4"],
+.ProseMirror h1[data-navi-indent="-4"],
+.editor-page h2[data-navi-indent="-4"],
+.ProseMirror h2[data-navi-indent="-4"],
+.editor-page h3[data-navi-indent="-4"],
+.ProseMirror h3[data-navi-indent="-4"],
+.editor-page h4[data-navi-indent="-4"],
+.ProseMirror h4[data-navi-indent="-4"],
+.editor-page h5[data-navi-indent="-4"],
+.ProseMirror h5[data-navi-indent="-4"],
+.editor-page h6[data-navi-indent="-4"],
+.ProseMirror h6[data-navi-indent="-4"],
+.editor-page p[data-navi-indent="-4"],
+.ProseMirror p[data-navi-indent="-4"]{margin-left:-8em!important}
+.editor-page h1[data-navi-indent="-3"],
+.ProseMirror h1[data-navi-indent="-3"],
+.editor-page h2[data-navi-indent="-3"],
+.ProseMirror h2[data-navi-indent="-3"],
+.editor-page h3[data-navi-indent="-3"],
+.ProseMirror h3[data-navi-indent="-3"],
+.editor-page h4[data-navi-indent="-3"],
+.ProseMirror h4[data-navi-indent="-3"],
+.editor-page h5[data-navi-indent="-3"],
+.ProseMirror h5[data-navi-indent="-3"],
+.editor-page h6[data-navi-indent="-3"],
+.ProseMirror h6[data-navi-indent="-3"],
+.editor-page p[data-navi-indent="-3"],
+.ProseMirror p[data-navi-indent="-3"]{margin-left:-6em!important}
+.editor-page h1[data-navi-indent="-2"],
+.ProseMirror h1[data-navi-indent="-2"],
+.editor-page h2[data-navi-indent="-2"],
+.ProseMirror h2[data-navi-indent="-2"],
+.editor-page h3[data-navi-indent="-2"],
+.ProseMirror h3[data-navi-indent="-2"],
+.editor-page h4[data-navi-indent="-2"],
+.ProseMirror h4[data-navi-indent="-2"],
+.editor-page h5[data-navi-indent="-2"],
+.ProseMirror h5[data-navi-indent="-2"],
+.editor-page h6[data-navi-indent="-2"],
+.ProseMirror h6[data-navi-indent="-2"],
+.editor-page p[data-navi-indent="-2"],
+.ProseMirror p[data-navi-indent="-2"]{margin-left:-4em!important}
+.editor-page h1[data-navi-indent="-1"],
+.ProseMirror h1[data-navi-indent="-1"],
+.editor-page h2[data-navi-indent="-1"],
+.ProseMirror h2[data-navi-indent="-1"],
+.editor-page h3[data-navi-indent="-1"],
+.ProseMirror h3[data-navi-indent="-1"],
+.editor-page h4[data-navi-indent="-1"],
+.ProseMirror h4[data-navi-indent="-1"],
+.editor-page h5[data-navi-indent="-1"],
+.ProseMirror h5[data-navi-indent="-1"],
+.editor-page h6[data-navi-indent="-1"],
+.ProseMirror h6[data-navi-indent="-1"],
+.editor-page p[data-navi-indent="-1"],
+.ProseMirror p[data-navi-indent="-1"]{margin-left:-2em!important}
+.editor-page h1[data-navi-indent="1"],
+.ProseMirror h1[data-navi-indent="1"],
+.editor-page h2[data-navi-indent="1"],
+.ProseMirror h2[data-navi-indent="1"],
+.editor-page h3[data-navi-indent="1"],
+.ProseMirror h3[data-navi-indent="1"],
+.editor-page h4[data-navi-indent="1"],
+.ProseMirror h4[data-navi-indent="1"],
+.editor-page h5[data-navi-indent="1"],
+.ProseMirror h5[data-navi-indent="1"],
+.editor-page h6[data-navi-indent="1"],
+.ProseMirror h6[data-navi-indent="1"],
+.editor-page p[data-navi-indent="1"],
+.ProseMirror p[data-navi-indent="1"]{margin-left:2em!important}
+.editor-page h1[data-navi-indent="2"],
+.ProseMirror h1[data-navi-indent="2"],
+.editor-page h2[data-navi-indent="2"],
+.ProseMirror h2[data-navi-indent="2"],
+.editor-page h3[data-navi-indent="2"],
+.ProseMirror h3[data-navi-indent="2"],
+.editor-page h4[data-navi-indent="2"],
+.ProseMirror h4[data-navi-indent="2"],
+.editor-page h5[data-navi-indent="2"],
+.ProseMirror h5[data-navi-indent="2"],
+.editor-page h6[data-navi-indent="2"],
+.ProseMirror h6[data-navi-indent="2"],
+.editor-page p[data-navi-indent="2"],
+.ProseMirror p[data-navi-indent="2"]{margin-left:4em!important}
+.editor-page h1[data-navi-indent="3"],
+.ProseMirror h1[data-navi-indent="3"],
+.editor-page h2[data-navi-indent="3"],
+.ProseMirror h2[data-navi-indent="3"],
+.editor-page h3[data-navi-indent="3"],
+.ProseMirror h3[data-navi-indent="3"],
+.editor-page h4[data-navi-indent="3"],
+.ProseMirror h4[data-navi-indent="3"],
+.editor-page h5[data-navi-indent="3"],
+.ProseMirror h5[data-navi-indent="3"],
+.editor-page h6[data-navi-indent="3"],
+.ProseMirror h6[data-navi-indent="3"],
+.editor-page p[data-navi-indent="3"],
+.ProseMirror p[data-navi-indent="3"]{margin-left:6em!important}
+.editor-page h1[data-navi-indent="4"],
+.ProseMirror h1[data-navi-indent="4"],
+.editor-page h2[data-navi-indent="4"],
+.ProseMirror h2[data-navi-indent="4"],
+.editor-page h3[data-navi-indent="4"],
+.ProseMirror h3[data-navi-indent="4"],
+.editor-page h4[data-navi-indent="4"],
+.ProseMirror h4[data-navi-indent="4"],
+.editor-page h5[data-navi-indent="4"],
+.ProseMirror h5[data-navi-indent="4"],
+.editor-page h6[data-navi-indent="4"],
+.ProseMirror h6[data-navi-indent="4"],
+.editor-page p[data-navi-indent="4"],
+.ProseMirror p[data-navi-indent="4"]{margin-left:8em!important}
+.editor-page h1[data-navi-indent="5"],
+.ProseMirror h1[data-navi-indent="5"],
+.editor-page h2[data-navi-indent="5"],
+.ProseMirror h2[data-navi-indent="5"],
+.editor-page h3[data-navi-indent="5"],
+.ProseMirror h3[data-navi-indent="5"],
+.editor-page h4[data-navi-indent="5"],
+.ProseMirror h4[data-navi-indent="5"],
+.editor-page h5[data-navi-indent="5"],
+.ProseMirror h5[data-navi-indent="5"],
+.editor-page h6[data-navi-indent="5"],
+.ProseMirror h6[data-navi-indent="5"],
+.editor-page p[data-navi-indent="5"],
+.ProseMirror p[data-navi-indent="5"]{margin-left:10em!important}
+.editor-page h1[data-navi-indent="6"],
+.ProseMirror h1[data-navi-indent="6"],
+.editor-page h2[data-navi-indent="6"],
+.ProseMirror h2[data-navi-indent="6"],
+.editor-page h3[data-navi-indent="6"],
+.ProseMirror h3[data-navi-indent="6"],
+.editor-page h4[data-navi-indent="6"],
+.ProseMirror h4[data-navi-indent="6"],
+.editor-page h5[data-navi-indent="6"],
+.ProseMirror h5[data-navi-indent="6"],
+.editor-page h6[data-navi-indent="6"],
+.ProseMirror h6[data-navi-indent="6"],
+.editor-page p[data-navi-indent="6"],
+.ProseMirror p[data-navi-indent="6"]{margin-left:12em!important}
+.editor-page h1[data-navi-indent="7"],
+.ProseMirror h1[data-navi-indent="7"],
+.editor-page h2[data-navi-indent="7"],
+.ProseMirror h2[data-navi-indent="7"],
+.editor-page h3[data-navi-indent="7"],
+.ProseMirror h3[data-navi-indent="7"],
+.editor-page h4[data-navi-indent="7"],
+.ProseMirror h4[data-navi-indent="7"],
+.editor-page h5[data-navi-indent="7"],
+.ProseMirror h5[data-navi-indent="7"],
+.editor-page h6[data-navi-indent="7"],
+.ProseMirror h6[data-navi-indent="7"],
+.editor-page p[data-navi-indent="7"],
+.ProseMirror p[data-navi-indent="7"]{margin-left:14em!important}
+.editor-page h1[data-navi-indent="8"],
+.ProseMirror h1[data-navi-indent="8"],
+.editor-page h2[data-navi-indent="8"],
+.ProseMirror h2[data-navi-indent="8"],
+.editor-page h3[data-navi-indent="8"],
+.ProseMirror h3[data-navi-indent="8"],
+.editor-page h4[data-navi-indent="8"],
+.ProseMirror h4[data-navi-indent="8"],
+.editor-page h5[data-navi-indent="8"],
+.ProseMirror h5[data-navi-indent="8"],
+.editor-page h6[data-navi-indent="8"],
+.ProseMirror h6[data-navi-indent="8"],
+.editor-page p[data-navi-indent="8"],
+.ProseMirror p[data-navi-indent="8"]{margin-left:16em!important}
+
+/* Asset-backed image and table fidelity */
+.editor-page table:not([data-navi-table-style="banded"]) td:not([style*="background"]),.editor-page table:not([data-navi-table-style="banded"]) th:not([style*="background"]),.ProseMirror table:not([data-navi-table-style="banded"]) td:not([style*="background"]),.ProseMirror table:not([data-navi-table-style="banded"]) th:not([style*="background"]){background:transparent}
+.editor-page .tableWrapper,.ProseMirror .tableWrapper{max-width:100%;overflow-x:auto;margin:1.2em 0}.editor-page table,.ProseMirror table{table-layout:auto;max-width:100%;background:transparent}.editor-page td,.editor-page th,.ProseMirror td,.ProseMirror th{background-clip:padding-box;overflow-wrap:anywhere}.editor-page img[data-navi-asset-missing=true],.ProseMirror img[data-navi-asset-missing=true]{min-width:180px;min-height:90px;border:2px dashed #ef4444;background:#fee2e2}.editor-page img[data-navi-asset-id],.ProseMirror img[data-navi-asset-id]{max-width:100%;height:auto}
+
+
+/* NaviWriter image rows v1 */
+.ProseMirror figure.editor-image-figure.navi-image-group-member{display:inline-grid!important;vertical-align:top;box-sizing:border-box;margin:10px 6px!important;gap:6px;break-inside:avoid}.ProseMirror figure.navi-image-group-columns-2{width:calc(50% - 14px)!important}.ProseMirror figure.navi-image-group-columns-3{width:calc(33.333% - 14px)!important}.ProseMirror figure.navi-image-group-columns-4{width:calc(50% - 14px)!important}.ProseMirror figure.navi-image-group-member img{width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain}.ProseMirror figure.navi-image-group-member figcaption{width:100%;min-width:0}.ProseMirror figure[data-image-group-id]+p:has(+ figure[data-image-group-id]){display:none!important}.ProseMirror img.selected-image-group-member{outline:3px solid var(--accent)!important;outline-offset:3px}.image-resize-divider{width:1px;align-self:stretch;background:var(--line);margin:0 2px}.image-group-count{padding:0 5px;color:var(--muted);font-size:9px;white-space:nowrap}.image-resize-panel [data-image-group-action]:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:720px){.ProseMirror figure.editor-image-figure.navi-image-group-member{display:grid!important;width:100%!important;margin:10px 0!important}.ProseMirror figure[data-image-group-id]+p:has(+ figure[data-image-group-id]){display:block!important;min-height:0!important;margin:0!important}}
+
+.navi-cover-figure img{border-radius:0!important;margin:0!important}
+
+
+/* Endnotes */
+.endnote-ref{font-size:.72em;vertical-align:super;line-height:0;margin-left:1px}
+.endnote-ref a,.endnote-backref{color:var(--accent);text-decoration:none}
+.endnotes{margin-top:2.5em;padding-top:1.25em;border-top:1px solid var(--line)}
+.endnotes>h2{margin-top:0}.endnotes li{margin:.45em 0;padding-left:.25em}
+@media print{.endnote-ref a,.endnote-backref{color:inherit;text-decoration:none}.endnotes{break-before:auto;page-break-inside:avoid}}

@@ -1,0 +1,18 @@
+{
+  "syntax": {
+    "server.js": true,
+    "auth-policy.js": true,
+    "public/browser-handoff.js": true,
+    "public/navigator-tabs.js": true,
+    "public/remote-browser.js": true,
+    "public/navibypass.js": true,
+    "public/app.js": true,
+    "bypass-site/app.js": true,
+    "public/sw.js": true
+  },
+  "remotePolicy": {
+    "exit": 0,
+    "stdout": "PASS egress policy: public address pinned at connect time, private/link-local/multicast/reserved addresses rejected before connect, credential/non-HTTPS/port/host URL restrictions. Network transport mocked; no public egress compatibility claim.\n",
+    "stderr": ""
+  }
+}

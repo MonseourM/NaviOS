@@ -1,0 +1,104 @@
+{
+  "375": {
+    "tap_menu_count": 0,
+    "writer": {
+      "viewport": 373,
+      "scrollWidth": 373,
+      "textLength": 493,
+      "buttons": 218,
+      "loaded": "Documents\nExpand\nCollapse\n0 docs\nNo documents yet.\nParagraph\nHeading 1\nHeading 2\nHeading 3\nHeading 4",
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 740,
+        "inside": true
+      }
+    },
+    "player": {
+      "viewport": 373,
+      "scrollWidth": 373,
+      "textLength": 273,
+      "buttons": 75,
+      "loaded": "Library\nContext\nLayout\nAll\nAlbums\nArtists\nGenres\nShows\nPlaylists\nAdd\n\u25a6\n\u2637\n\u2190\n\u2192\n\u266a\nLoad your music folde",
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 740,
+        "inside": true
+      }
+    },
+    "dock_page": 2,
+    "widget_toggle": 1,
+    "errors": []
+  },
+  "390": {
+    "tap_menu_count": 0,
+    "writer": {
+      "viewport": 388,
+      "scrollWidth": 388,
+      "textLength": 493,
+      "buttons": 218,
+      "loaded": "Documents\nExpand\nCollapse\n0 docs\nNo documents yet.\nParagraph\nHeading 1\nHeading 2\nHeading 3\nHeading 4",
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "inside": true
+      }
+    },
+    "player": {
+      "viewport": 388,
+      "scrollWidth": 388,
+      "textLength": 273,
+      "buttons": 75,
+      "loaded": "Library\nContext\nLayout\nAll\nAlbums\nArtists\nGenres\nShows\nPlaylists\nAdd\n\u25a6\n\u2637\n\u2190\n\u2192\n\u266a\nLoad your music folde",
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "inside": true
+      }
+    },
+    "dock_page": 2,
+    "widget_toggle": 1,
+    "errors": []
+  },
+  "768": {
+    "tap_menu_count": 0,
+    "writer": {
+      "viewport": 766,
+      "scrollWidth": 766,
+      "textLength": 493,
+      "buttons": 218,
+      "loaded": "Documents\nExpand\nCollapse\n0 docs\nNo documents yet.\nParagraph\nHeading 1\nHeading 2\nHeading 3\nHeading 4",
+      "window": {
+        "x": 0,
+        "y": 70,
+        "w": 768,
+        "h": 560,
+        "inside": true
+      }
+    },
+    "player": {
+      "viewport": 766,
+      "scrollWidth": 766,
+      "textLength": 286,
+      "buttons": 75,
+      "loaded": "Library\nContext\nLayout\nAll\nAlbums\nArtists\nGenres\nShows\nPlaylists\nAdd\n\u25a6\n\u2637\n\u2190\n\u2192\n\u266a\nLoad your music folde",
+      "window": {
+        "x": 0,
+        "y": 97,
+        "w": 768,
+        "h": 560,
+        "inside": true
+      }
+    },
+    "dock_page": 2,
+    "widget_toggle": 1,
+    "errors": []
+  }
+}

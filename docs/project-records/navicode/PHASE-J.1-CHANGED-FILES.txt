@@ -1,0 +1,19 @@
+Modified:
+- CHANGELOG.md
+- public/app.js
+- public/phase-f-settings.js
+- public/sw.js
+
+Added:
+- public/apps/navicode/index.html
+- public/apps/navicode/navicode.css
+- public/apps/navicode/navicode.js
+- tests/phase-j/navicode-j1-contract.py
+- PHASE-J.1-FOUNDATION-RELEASE.md
+- PHASE-J.1-VALIDATION.txt
+- PHASE-J.1-KNOWN-LIMITATIONS.md
+- PHASE-J.1-DEPENDENCY-SIZE-REPORT.md
+- PHASE-J.1-CHANGED-FILES.txt
+
+Removed packaging debris:
+- .DS_Store and AppleDouble metadata files

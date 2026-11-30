@@ -1,0 +1,4 @@
+cache ['navios-tote-photos-01']
+media cache True
+offline apps {'photos': 1, 'tote': 1}
+offline errors []

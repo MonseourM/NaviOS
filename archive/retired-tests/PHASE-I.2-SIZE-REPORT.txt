@@ -1,0 +1,3 @@
+Base unpacked bytes: 29950494
+NaviShare unpacked bytes: 29976246
+Added unpacked bytes: 25752

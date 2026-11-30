@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+r=Path(__file__).resolve().parents[1]; js=(r/'public/phase-f-windowing.js').read_text(); css=(r/'public/phase-f-windowing.css').read_text(); settings=(r/'public/phase-f-settings.js').read_text(); idx=(r/'public/index.html').read_text(); sw=(r/'public/sw.js').read_text()
+checks={'logical bounds':all(x in js for x in ['normal:initial','restoreBounds','constrained']), 'temporary constraints':'m.constrained' in js and 'capture(el)' in js, 'debounced resize':'setTimeout(reflow,100)' in js and 'ResizeObserver' in js, 'max recalc':"classList.contains('maximized')" in js and '...desktop()' in js, 'mobile stack':'phase-f-mobile-window' in js and '100dvh' in css, 'minimum app sizes':all(x in js for x in ["id==='writer'","id==='player'","id==='camera'"]), 'container queries':'container-type:size' in css and '@container navi-window' in css, 'titlebar app prefs':'navios.phaseF.titlebars.v1' in js and 'setTitlebarHidden' in settings, 'settings section':'Window management' in settings and 'Windows and app bars' in settings, 'reveal control':'titlebar-reveal' in js and css, 'assets loaded':'phase-f-windowing.js?v=f12' in idx and 'phase-f-settings.js?v=f12' in idx, 'worker':'navios-phase-f12-20261101' in sw}
+for n,v in checks.items():print(('PASS' if v else 'FAIL'),n)
+if not all(checks.values()):sys.exit(1)

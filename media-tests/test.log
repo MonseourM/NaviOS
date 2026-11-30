@@ -1,0 +1,43 @@
+startup []
+mounted {"tote": 1, "photos": 1, "name": "NaviPhotos"}
+errors []
+tiles 3
+viewer 1
+metadata {"id": "6870f515-db0c-419c-9705-9845cf91895f", "title": "Golden Study", "caption": "Local caption test", "keywords": ["gold", "research"], "updated": 1792592707105}
+editor preview {"width": 200, "height": 200}
+recipe {"id": "6870f515-db0c-419c-9705-9845cf91895f", "title": "Golden Study", "caption": "Local caption test", "keywords": ["gold", "research"], "updated": 1792592707830, "recipe": {"rotation": 90, "flip": false, "brightness": 120, "contrast": 100, "saturation": 100, "grayscale": 0, "sepia": 0, "crop": {"x": 18.75, "y": 0, "w": 62.5, "h": 100}, "width": 0, "height": 0}, "recipeSourceModified": 1792592704854}
+original unchanged true
+rendered dimensions {"width": 200, "height": 200, "size": 1665}
+keyword search 1
+favorites 1
+album [{"id": "dabb9c69-4e3c-403e-bc01-b725cae7d7d3", "name": "Studies", "ids": ["6870f515-db0c-419c-9705-9845cf91895f"], "smart": false, "query": "", "media": "all", "favorites": false, "created": 1792592709470}]
+duplicates 2
+dup footer "2 items in exact-byte duplicate groups. No files were deleted."
+trash count 1
+restored true
+tote pins 2
+clipboard read [{"id": "64af055a-a5b0-4cbc-88b9-710b947c4fec", "owner": "default", "created": 1792592711549, "pinned": false, "label": "clipboard sample", "kind": "text", "text": "clipboard sample", "source": "Explicit clipboard read", "signature": "text:clipboard sample"}]
+clipboard write "clipboard sample"
+checkbox defaults false
+checks before submit {"capture": true, "persist": true}
+clipboard settings {"capture": true, "persist": true, "limit": 5, "retentionHours": 24}
+retention count 6
+password excluded true
+errors before reload []
+reload clips 6
+reload albums 1
+reload metadata 1
+photo bounds 800 {"width": 782, "scroll": 782, "sidebar": 189}
+photo bounds 375 {"width": 357, "scroll": 357, "sidebar": 53}
+photo bounds 1440 {"width": 1422, "scroll": 1422, "sidebar": 189}
+multiline snippet true
+image clipboard true
+legacy shelf icon "not present in current dock; Tote app entry used"
+JPEG export to Files true
+smart album match 1
+slideshow active true
+slideshow stopped true
+compare two 2
+session cleared on reload true
+cleanup {"photos": 0, "tote": 0}
+errors final []

@@ -1,0 +1,12 @@
+NaviOS Phase C.1 validation
+
+PASS: mobile document title hierarchy and two-line clamp
+PASS: disclosure, icon, descendant count, status dot, and metadata have distinct mobile placement
+PASS: Semantic Export B.7 visible watermark removed
+PASS: B.5 runtime body watermark removed
+PASS: runtime repair behavior preserved
+PASS: NaviWriter cache generation advanced to C.1
+PASS: Phase C NaviPlayer audit report included
+PASS: every NaviPlayer JavaScript module passes syntax checking
+PASS: canonical project structure and metadata verification
+PASS: macOS metadata cleanup

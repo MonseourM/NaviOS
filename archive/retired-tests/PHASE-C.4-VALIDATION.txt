@@ -1,0 +1,15 @@
+NaviOS Phase C.4 validation
+
+PASS: local hls.js 1.6.13 asset exceeds 500 KB
+PASS: Apache-2.0 license and version pin included
+PASS: HLS loads before NaviPlayer module with no CDN
+PASS: HLS video attaches to video element
+PASS: HLS fatal network/media recovery paths
+PASS: expanded-video and TV transport pinned to bottom
+PASS: expanded-video and TV gutters/pseudo-elements hidden
+PASS: top-row 0 and Numpad0 explicitly seek to time zero
+PASS: keyboard handler runs in capture phase
+PASS: Player errors enter NaviStatus diagnostics and refresh open view
+PASS: duplicate event/message errors suppressed
+PASS: every project JavaScript file passes syntax checking
+PASS: canonical project verification

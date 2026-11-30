@@ -1,0 +1,97 @@
+{
+  "settings_sections": [
+    "overview",
+    "network",
+    "accounts",
+    "devices",
+    "appearance",
+    "next",
+    "windows",
+    "browser",
+    "security",
+    "apps",
+    "notes",
+    "media",
+    "storage",
+    "accessibility",
+    "regional",
+    "power",
+    "navispace",
+    "diagnostics"
+  ],
+  "settings_navigation": {
+    "overview": "YOUR WORKSPACE\nMake NaviOS yours.\n\nReal app controls, without pretending to be your comput",
+    "network": "Network & connections\n\nConnection status is read from the browser. Wi-Fi, Bluetooth, VPN, ",
+    "accounts": "Accounts & profiles\nWorkspace display name\nA local display label, not a login identity.\nMa",
+    "devices": "Devices & input\nAudio \u00b7 NaviOS playback\nPlayback volume\nCurrent: 100\nList available media ",
+    "appearance": "Wallpaper & theme\nChange desktop backgroundChoose profile avatar\nTheme\nDark\nLight\nAuto \u00b7 b",
+    "next": "Desktop, apps & accounts\n\nPersistent local UI preferences. System accounts share Files and",
+    "windows": "Windows & multitasking\nHover window layouts\nShow the arrangement menu when hovering over M",
+    "browser": "NaviGate\nBookmarks bar\nTop\nBottom\nHidden\nTheme\nSystem\nDark\nLight\nSidebar position\nLeft\nRig",
+    "security": "Security & privacy\nWorkspace screen lock\nSet workspace passwordLock nowRemove workspace pa",
+    "apps": "Apps & notifications\nCamera app permission\nNaviOS-level permission only. Browser permissio",
+    "notes": "Writing & notes\nBrowser spellcheck\nEnable spellchecking on native editable fields in NaviO",
+    "media": "Media & clipboard\nNaviOS media volume\nCurrent: 100\nMute NaviOS media\nCapture NaviOS copied",
+    "storage": "Storage inspector\nSaved file contents\n0 B\nTrash contents\n0 B\nWebDAV offline files\n0 B\nWall",
+    "accessibility": "Accessibility\nSpeak selected app textStop speech\nSpeech rate\nCurrent: 1\nText magnifierDock",
+    "regional": "Date, time & language\n24-hour clock\nClock time zone\nUTC\nAfrica/Abidjan\nAfrica/Accra\nAfrica",
+    "power": "Idle & performance\nIdle screen saver\nNever\nAfter 1 minute\nAfter 5 minutes\nAfter 10 minutes",
+    "navispace": "Navispace & versions\n\nBundled apps run locally inside NaviOS. Their databases remain separ",
+    "diagnostics": "Diagnostics workbench\n\nLocal source copies and shell measurements. This is not Chrome DevT"
+  },
+  "setting_persisted": {
+    "reduceMotion": false,
+    "reduceTransparency": false,
+    "focusRing": true,
+    "compactControls": false,
+    "largePointer": false,
+    "windowAnimations": true,
+    "snapHover": true,
+    "desktopClock": false,
+    "clockSeconds": false,
+    "editorSpellcheck": true,
+    "editorAutocorrect": true,
+    "editorCapitalize": true,
+    "confirmWindowClose": true
+  },
+  "new_tab_title": "My new start",
+  "new_tab_shortcuts_hidden": true,
+  "home_title": "My new start",
+  "pinned_above": true,
+  "unpinned_below": true,
+  "menu_bounds": {
+    "x": 966,
+    "y": 474,
+    "right": 1161,
+    "bottom": 593,
+    "window": {
+      "x": 322,
+      "y": 97,
+      "right": 1172,
+      "bottom": 657
+    },
+    "inside": true
+  },
+  "icon_sources": [
+    {
+      "id": "camera",
+      "html": "<span class=\"app-icon\" style=\"--app-color:#708fa1\"><img src=\"icons/navicamera.svg\" alt=\"\"></span>"
+    },
+    {
+      "id": "notes",
+      "html": "<span class=\"app-icon\" style=\"--app-color:#b89d60\"><img src=\"icons/navinotes.svg\" alt=\"\"></span>"
+    },
+    {
+      "id": "gallery",
+      "html": "<span class=\"app-icon\" style=\"--app-color:#b5a2f5\"><img src=\"icons/naviphotos.svg\" alt=\"\"></span>"
+    },
+    {
+      "id": "tote",
+      "html": "<span class=\"app-icon\" style=\"--app-color:#f1c89e\"><img src=\"icons/navitote.svg\" alt=\"\"></span>"
+    }
+  ],
+  "clipboard_capture": true,
+  "accessibility_extra": 1,
+  "reduce_motion_applied": "true",
+  "errors": []
+}

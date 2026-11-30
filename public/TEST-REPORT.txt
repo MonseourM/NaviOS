@@ -1,0 +1,4 @@
+PASS visible state, per-tab split pairs and closure, icon rail keyboard resizing/persistence, full-viewport maximize/focus/Esc, all dock edges, pin/unpin/reorder persistence, controlled live JS/forms with parent isolation and private denial, mobile bounds. No page errors.
+PASS actual dock drag without accidental modal, side launcher bounds, pointer rail resize, checked menu state, energy/protection badges, lock above focus, offline new-asset reload and preference persistence. No page errors.
+PASS WebDAV controlled HTTPS fixture: compact menu actions, profiles/auth, PROPFIND, cache to multiple destinations, MKCOL, rename, COPY/MOVE, conditional PUT conflict, DELETE with offline retention, folder navigation, tree caching, root confinement, HTML endpoint diagnosis, no persisted password, offline listing/file. Real providers not tested.
+Universal interactive proxy NOT implemented. Server unchanged; live public websites and proxy runtime not tested.

@@ -1,0 +1,15 @@
+9eeafeb1eedf87642384ec026a35a387ff36c0f6bb7048c292c79cab03c1b3a9  public/apps/naviplayer/js/vendor/jsmediatags.min.js
+542814460a593e4de7d457361c04364530396eea1bc458fc1798c35bffcfe221  public/apps/naviplayer/js/vendor/music-metadata.bundle.js
+acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e  public/apps/naviwriter/js/vendor/jszip.min.js
+e660d427ddb9aaf51cf4ca237512d0776141a58f0dfb0fd58b576721e8195e2b  public/apps/naviwriter/js/vendor/mammoth.browser.min.js
+a1d8ef4dd91749ee98e01c2eef5d108dda75161fe89a75384e14c8955a4d4950  public/apps/naviwriter/js/vendor/navitiptap.bundle.js
+b541f44d97c2b6fa614e012425f95c7d5d217c64781afe7d04cc100a374d4cf4  public/apps/naviwriter/js/vendor/officeparser/officeparser-browser.mjs
+33a4938056c2808aa8c1450391fce3f890ef6d05b45edbc78e2c76568e1d9b77  public/apps/naviwriter/js/vendor/officeparser/officeparser-buffer.js
+5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946  public/apps/naviwriter/js/vendor/pdf.min.js
+feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b  public/apps/naviwriter/js/vendor/pdf.worker.min.js
+45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91  public/apps/naviwriter/js/vendor/tesseract/tessdata/eng.traineddata.gz
+58b05848e651393861c625c9fa00ddf7a3c848d3f14b5810a3408bf8e29813e3  public/apps/naviwriter/js/vendor/tesseract/tesseract-core-lstm.wasm.min.js
+a824c1b99a19e122d87e4467fe16aabb56c495d6cc9a08bc58cb8a7342636b43  public/apps/naviwriter/js/vendor/tesseract/tesseract-core.js
+c7f5ace62ac0ad065e71e9c6725f1d7cdf82e7eda8fba532cbb9563964da7098  public/apps/naviwriter/js/vendor/tesseract/tesseract-core.wasm
+000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e  public/apps/naviwriter/js/vendor/tesseract/tesseract.min.js
+576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d  public/apps/naviwriter/js/vendor/tesseract/worker.min.js

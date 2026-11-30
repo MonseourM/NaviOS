@@ -1,0 +1,20 @@
+NaviOS Phase B.11 validation
+
+PASS: Workspace Status remains statically registered at navi://status
+PASS: Native Settings section and overview integration preserved
+PASS: release/profile and origin diagnostics
+PASS: viewport, internal desktop, and screen dimensions
+PASS: IndexedDB availability probe
+PASS: used and estimated browser storage
+PASS: service-worker controller and registration status
+PASS: backend endpoints, capability state, and service retest
+PASS: last application error and recent error capture
+PASS: recently rejected import capture
+PASS: installed versions loaded from versions.json
+PASS: timestamped JSON diagnostic report export
+PASS: address/browser toolbar hidden only on diagnostics route
+PASS: responsive diagnostics layout
+PASS: cache-busting asset revision updated
+PASS: JavaScript syntax for every project JavaScript file
+PASS: canonical project structure and metadata verification
+PASS: macOS metadata removed

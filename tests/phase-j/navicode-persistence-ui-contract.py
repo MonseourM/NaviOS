@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2]; app=root/'public/apps/navicode';js=(app/'navicode.js').read_text();css=(app/'navicode.css').read_text()
+checks={'hidden always hidden':'[hidden]{display:none!important}' in css,'active editor visible':'#editor:not([hidden]){display:block!important}' in css,'session key':"SESSION_KEY='navicode-session-v1'" in js,'draft contents persisted':'content:d.content' in js and 'sessionSnapshot' in js,'tabs restored':'restoreSession' in js and 'state.docs=new Map()' in js,'active tab restored':'state.docs.has(saved.active)' in js,'selection restored':'selection:{anchor:Math.min' in js,'persistence on edits':'persistSession()' in js[js.index('updateListener'):js.index('function setEditor')],'pagehide persistence':"addEventListener('pagehide'" in js,'NaviFS real roots':'nodes=fs.all()' in js and 'byParent=new Map()' in js,'NaviFS cache rendered safely':'fs.children(null)' not in js and 'await fs.refresh' not in js,'preview live document':'state.view.state.doc.toString()' in js,'save refreshes tree':'await refreshTree();await persistSession()' in js,'missing source recovered':"status='recovered source missing'" in js}
+for n,v in checks.items():print(('PASS' if v else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

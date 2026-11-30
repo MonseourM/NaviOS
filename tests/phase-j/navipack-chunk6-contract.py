@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2];p=root/'public/apps/navipack';a=(p/'js/asset-compiler.js').read_text();w=(p/'js/worker-compiler.js').read_text();r=(p/'js/archive-roadmap.js').read_text();app=(p/'js/app.js').read_text();sw=(root/'public/sw.js').read_text()
+checks={'asset classes':all(x in a for x in ["return'image'","return'font'","return'text'","return'wasm'","return'pdf'","return'media'"]),'small data URLs':"mode='data-url'" in a,'medium registry':"mode='registry'" in a,'large external':"mode='external'" in a,'base64 chunked':'0x8000' in a,'worker detection':'Shared)?Worker' in w,'service worker policy':'Service Worker cannot run in portable single HTML' in w,'Blob workers':'URL.createObjectURL' in w and 'URL.revokeObjectURL' in w,'PDF worker':'GlobalWorkerOptions.workerSrc' in w,'unsupported diagnostics':'unsupported.push' in w,'UI asset plan':'Asset placement plan' in app,'UI worker warnings':'worker warnings' in app,'archive roadmap':all(x in r for x in ["id:'tar'","id:'tar.gz'","id:'gz'","id:'bz2'","id:'xz'","id:'7z'","id:'rar'"]),'RAR creation honest':"id:'rar',create:false" in r,'offline modules':all(x in sw for x in ['asset-compiler.js','worker-compiler.js','archive-roadmap.js'])}
+for n,v in checks.items():print(('PASS' if v else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

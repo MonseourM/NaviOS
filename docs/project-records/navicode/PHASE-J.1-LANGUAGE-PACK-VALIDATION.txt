@@ -1,0 +1,25 @@
+NaviCode executable language-pack validation
+============================================
+PASS - language-pack manager and NaviCode source parse
+PASS - manifest compatibility and semantic-version validation
+PASS - extension normalization
+PASS - forbidden-capability rejection
+PASS - source registration requirement
+PASS - explicit network/storage/DOM/eval/duplicate-core source rejection
+PASS - SHA-256 known-vector test
+PASS - obsolete find panel removed
+PASS - CodeMirror closeSearchPanel wired to Escape
+PASS - ZIP reader load order and offline-core inclusion
+PASS - 10 MB compressed, 12 MB expanded, 20 entry, and 5 MB per-entry bounds
+PASS - path traversal rejection contract
+PASS - install-time and startup integrity checks
+PASS - duplicate and extension-conflict paths
+PASS - failed-update rollback contract
+PASS - demonstration pack exact-file and SHA-256 validation
+PASS - existing NaviCode CodeMirror and base contracts
+PASS - canonical project verifier
+PASS - final archive integrity
+
+NOT RUN - rendered browser automation because Playwright has no installed browser executable in this isolated environment.
+NOT RUN - physical Safari, Firefox, iOS/iPadOS, Android, or installed-PWA validation.
+SECURITY LIMIT - executable pack source inspection is defense in depth, not a complete JavaScript sandbox. Installation requires explicit user consent.

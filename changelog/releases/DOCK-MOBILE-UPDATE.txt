@@ -1,0 +1,7 @@
+Dock, wallpaper and mobile update
+
+Dock reveal/hide delays in Settings > Dock & workspace; lower milliseconds are faster. Complete autohide independent of stale focus. Full edge length at top, bottom, left and right. Primary click/tap activates apps; right-click/touch long-press opens app menus. Bookmarks placement uses explicit window row ordering. Wallpaper upload, fill/fit/stretch/actual size/scale-down, position, background colour and opacity; separate persisted image copy. Desktop clock layered above wallpaper. Duplicate motion/clock/audio controls consolidated.
+
+Validation: JavaScript syntax, entry-page and service-worker assets, Chromium desktop dock geometry and hidden state, click/context separation, bookmark position, image upload and placement, clock visibility; fresh touch contexts at 375, 390 and 768 px with loaded NaviWriter/NaviPlayer and bounded windows/no document horizontal overflow.
+
+Not certified on physical mobile devices or every browser. Real keyboard, media playback, camera, OS autocorrect and Grammarly require device-specific testing. Static Cloudflare ZIP has index.html at root and does not deploy the optional backend.

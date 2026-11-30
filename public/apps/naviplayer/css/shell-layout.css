@@ -1,0 +1,219 @@
+/* NaviPlayer Pro v12.13 final shell ownership. Loaded last. */
+html,body{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+.app{height:100dvh!important;min-height:0!important;display:grid!important;grid-template-rows:minmax(0,1fr) 72px!important;overflow:hidden!important}
+.main{height:100%!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(520px,1fr) 14px var(--right-width)!important;padding:var(--space) var(--space) 0!important;overflow:hidden!important}
+.mid{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;overflow:hidden!important;position:relative!important}
+.libraryUpper{flex:0 0 auto!important;display:block!important;min-height:0!important;overflow:visible!important}
+.selectionToolbar{flex:0 0 auto!important;position:relative!important;inset:auto!important}
+.selectionToolbar.hidden{display:none!important}
+.collectionBrowser{display:none!important}
+.rowsWrap{flex:1 1 auto!important;height:auto!important;min-height:0!important;overflow:auto!important}
+.status{flex:0 0 40px!important;position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;padding:8px 12px!important;background:var(--panel)!important;border-top:1px solid var(--line)!important;z-index:45!important}
+.contextPanel{height:100%!important;min-height:0!important}
+@media(max-width:1050px){.app{grid-template-rows:minmax(0,1fr) 64px!important}.main{display:block!important;padding:8px 8px 0!important}.mid{display:flex!important;height:100%!important}.pane{height:100%!important}.player{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important}.mobileNav{display:none!important}}
+
+
+/* v12.13.1 full-width Library status surface */
+.status{width:100%!important;max-width:none!important;box-sizing:border-box!important;isolation:isolate!important;overflow:hidden!important;background:var(--panel)!important}
+.status::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--panel)!important;border-top:1px solid var(--line)!important}
+.status>span{position:relative;z-index:1;background:transparent!important}
+
+/* v12.13.3 top docking: panels meet the application ceiling. */
+.main{
+  padding-top:0!important;
+}
+.mid,.contextPanel{
+  align-self:stretch!important;
+  margin-top:0!important;
+}
+@media(max-width:1050px){
+  .main{padding-top:0!important}
+}
+
+
+/* v12.13.4 Multi-select toolbar remains a fixed-height pane child. */
+.selectionToolbar{flex:0 0 auto!important;position:relative!important;inset:auto!important}
+
+/* v12.13.6 density-aware footer contract. */
+.app{grid-template-rows:minmax(0,1fr) var(--footer-size,72px)!important}
+
+/* v12.14 workspace-mode ownership overrides legacy viewport-only shell switching. */
+body[data-workspace-layout="desktop"] .main,body[data-workspace-layout="compact"] .main{display:grid!important}
+body[data-workspace-layout="desktop"] .mobileNav,body[data-workspace-layout="compact"] .mobileNav{display:none!important}
+body[data-workspace-layout="desktop"] #midPane,body[data-workspace-layout="desktop"] #rightPane,body[data-workspace-layout="compact"] #midPane,body[data-workspace-layout="compact"] #rightPane{display:flex!important;height:100%!important}
+
+/* v12.14.1 neutralize shell-layout's historical <=1050px ownership. */
+@media(max-width:1050px){
+  body[data-workspace-layout="desktop"] .main,
+  body[data-workspace-layout="compact"] .main{display:grid!important;padding-top:0!important}
+  body[data-workspace-layout="desktop"] .pane,
+  body[data-workspace-layout="compact"] .pane{display:flex!important;height:100%!important}
+  body[data-workspace-layout="desktop"] .mobileNav,
+  body[data-workspace-layout="compact"] .mobileNav{display:none!important}
+}
+
+/* v12.14.2 extended desktop workspace ownership. */
+body[data-workspace-layout="browse"] .main,body[data-workspace-layout="playback"] .main{display:grid!important}
+body[data-workspace-layout="browse"] .mobileNav,body[data-workspace-layout="playback"] .mobileNav{display:none!important}
+@media(max-width:1050px){body[data-workspace-layout="browse"] .pane,body[data-workspace-layout="playback"] #rightPane{display:flex!important;height:100%!important}}
+
+
+/* v12.14.2 Pane Recovery and empty Desktop Playback ownership. */
+body[data-workspace-layout="playback"].playbackEmpty .main{grid-template-columns:minmax(580px,1fr) 10px var(--playback-context-width,380px)!important}
+body[data-workspace-layout="playback"].playbackEmpty #midPane{display:flex!important;position:relative!important;inset:auto!important;width:auto!important;height:100%!important;grid-column:1!important;grid-row:1!important;z-index:auto!important;box-shadow:none!important}
+body[data-workspace-layout="playback"].playbackEmpty .desktopPlaybackStage{display:none!important}
+body[data-workspace-layout="playback"].playbackEmpty .workspaceLibraryToggle{display:none!important}
+body[data-workspace-layout="playback"].playbackEmpty.playbackLibraryOpen #midPane{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;width:auto!important}
+body[data-workspace-layout="playback"]:not(.playbackEmpty) .workspaceLibraryToggle{display:block!important;position:fixed!important;left:14px!important;top:14px!important;z-index:980!important;min-width:116px!important;width:auto!important;writing-mode:horizontal-tb!important}
+body[data-workspace-layout="playback"].playbackLibraryOpen #midPane{z-index:960!important}
+body[data-workspace-layout="browse"] .workspaceContextToggle{display:block!important;position:fixed!important;right:14px!important;top:50%!important;transform:translateY(-50%)!important;z-index:980!important;width:auto!important;min-width:40px!important;min-height:120px!important}
+body[data-workspace-layout="browse"].browseContextCollapsed .workspaceContextToggle{right:0!important;border-radius:10px 0 0 10px!important}
+
+
+/* v12.14.3 persistent Workspace Rail and queue interaction. */
+.workspaceRail{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1100;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 12px 34px rgba(0,0,0,.28);backdrop-filter:blur(16px)}
+.workspaceRail button{min-height:34px;padding:0 11px}.workspaceRail button[hidden]{display:none!important}
+body[data-workspace-layout="desktop"] .workspaceRail{top:8px;left:auto;right:10px;transform:none}
+body[data-workspace-layout="mobile"] .workspaceRail{top:8px;right:8px;left:auto;transform:none}.drawerCloseBtn{display:none}
+body[data-workspace-layout="playback"] .desktopPlaybackStage{display:grid!important}
+body[data-workspace-layout="playback"] #midPane{display:none!important}
+body[data-workspace-layout="playback"].playbackLibraryOpen #midPane{display:flex!important;position:fixed!important;left:6px!important;top:0!important;bottom:64px!important;width:min(680px,78vw)!important;z-index:1050!important;box-shadow:22px 0 74px rgba(0,0,0,.55)!important}
+body[data-workspace-layout="playback"].playbackLibraryOpen #midPane .drawerCloseBtn{display:block!important;position:absolute;right:10px;top:10px;z-index:1080}
+body[data-workspace-layout="playback"].playbackContextCollapsed .main{grid-template-columns:minmax(0,1fr)!important;padding-right:0!important}
+body[data-workspace-layout="playback"].playbackContextCollapsed #rightPane,body[data-workspace-layout="playback"].playbackContextCollapsed #rightGutter{display:none!important}
+body[data-workspace-layout="playback"].playbackEmpty .desktopPlaybackStage{display:grid!important;visibility:visible!important;pointer-events:auto!important}
+body[data-workspace-layout="playback"].playbackEmpty #midPane{display:none!important}
+body[data-workspace-layout="playback"].playbackEmpty .desktopPlaybackInfo::before{content:"Nothing loaded";font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:800}
+.workspaceChoiceGrid>button,.workspaceOptions,.toolLauncherList>button,.toolActionGrid>*{min-width:0!important;overflow:hidden!important}
+.workspaceChoiceGrid>button strong,.toolLauncherList strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspaceChoiceGrid>button span,.toolLauncherList span,.workspaceOptions label,.toolSetting{min-width:0;overflow-wrap:anywhere;word-break:break-word;white-space:normal!important}
+.ctxPlaylistSearch{width:100%;min-width:0;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text)}
+.ctxPlaylistEmpty,.ctxPlaylistNoMatch{padding:10px;text-align:center;color:var(--muted)}
+.queueFollow{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}.queueFollow input{margin:0}
+.queueArtwork{cursor:grab;touch-action:none}.queueArtwork:active{cursor:grabbing}.contextMediaRow.dragging{opacity:.45}.contextMediaRow.queueDropTarget{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1320px){body[data-workspace-layout="desktop"] .middleLibraryNav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}.primaryNavLeft{min-width:0;overflow-x:auto;flex-wrap:nowrap}.primaryNavLeft>*{flex:0 0 auto}.primaryNavRight{min-width:0;width:100%;display:grid!important;grid-template-columns:minmax(160px,1fr) auto auto auto!important}.primaryNavRight #search{min-width:0;width:100%!important}}
+
+
+/* v12.14.4 conditional vertical workspace rail. */
+.workspaceRail[hidden]{display:none!important}
+.workspaceRail{left:8px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;display:grid!important;grid-template-columns:38px!important;gap:5px!important;padding:5px!important;border-radius:0 11px 11px 0!important}
+.workspaceRail button{width:38px!important;min-width:38px!important;min-height:92px!important;padding:7px 3px!important;writing-mode:vertical-rl!important;transform:rotate(180deg)!important;white-space:nowrap!important}
+body[data-workspace-layout="desktop"] .workspaceRail,body[data-workspace-layout="compact"] .workspaceRail,body[data-workspace-layout="mobile"] .workspaceRail{display:none!important}
+.playlistPicker{display:grid;gap:5px;min-width:0}.playlistPicker .ctxPlaylistList{max-height:260px;overflow:auto}.playlistPicker [data-playlist-option].hidden{display:none!important}
+.audioLevelSettings{display:grid;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}.audioLevelSettings legend{padding:0 6px;font-weight:800}.audioLevelSettings label{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,1fr) auto;gap:8px;align-items:center}.audioLevelSettings p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}.audioLevelSettings output{color:var(--accent);font-weight:800}
+
+
+/* v12.14.5 toolbar recovery, footer volume, and optional rail auto-hide. */
+.workspaceToolbar{display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;scrollbar-width:thin!important}
+.workspaceToolbar>#viewBtn,.workspaceToolbar>#filterBtn,.workspaceToolbar>#sortBtn,.workspaceToolbar>#newPlaylistBtn,.workspaceToolbar>#queueVisibleBtn,.workspaceToolbar>#moreActionsBtn{display:inline-flex!important;flex:0 0 auto!important;visibility:visible!important;opacity:1!important}
+.workspaceToolbar>.workspaceSummary{display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important}.workspaceToolbar>.toolbarSpacer{display:block!important;flex:1 0 18px!important}
+body[data-workspace-layout="mobile"] .workspaceToolbar>.workspaceSummary,body[data-workspace-layout="mobile"] .workspaceToolbar>.toolbarSpacer{display:none!important}
+body[data-workspace-layout="desktop"] .player .vol,body[data-workspace-layout="browse"] .player .vol,body[data-workspace-layout="playback"] .player .vol{display:flex!important;min-width:110px!important}
+body[data-workspace-layout="compact"] .player .vol{display:flex!important;min-width:72px!important;max-width:105px!important}.player .vol input{display:block!important;min-width:50px!important}
+.workspaceRail[data-autohide="true"]{transform:translate(calc(-100% + 11px),-50%)!important;transition:transform .18s ease!important}.workspaceRail[data-autohide="true"]:hover,.workspaceRail[data-autohide="true"]:focus-within{transform:translate(0,-50%)!important}.workspaceRail[data-autohide="true"]::after{content:"";position:absolute;right:-8px;top:34%;width:8px;height:32%;border-radius:0 7px 7px 0;background:var(--accent)}
+.volumeBoostWarning{display:grid;gap:7px;padding:10px;border:2px solid #ff5b5b;border-radius:10px;background:color-mix(in srgb,#7f1d1d 65%,var(--panel));color:#fff}.volumeBoostWarning strong{font-size:14px}.volumeBoostWarning span{font-size:12px;line-height:1.4}.volumeBoostWarning button{border-color:#fff;color:#fff;background:rgba(0,0,0,.22)}
+.audioLevelSettings label{grid-template-columns:minmax(0,1fr) minmax(100px,1fr) auto!important}
+
+/* v12.15 shell performance, navigation safety, vertical volume, and true waveform ownership. */
+.middleLibraryNav{container-type:inline-size!important}.primaryNavLeft,.primaryNavRight{min-width:0!important}.primaryNavLeft{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important}.primaryNavLeft>*{flex:0 0 auto!important}.primaryNavRight{overflow:visible!important}.primaryNavRight #search{min-width:140px!important}
+@media(max-width:1380px){body[data-workspace-layout="desktop"] .middleLibraryNav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important}.primaryNavLeft{grid-row:1;width:100%!important}.primaryNavRight{grid-row:2;width:100%!important;display:grid!important;grid-template-columns:minmax(140px,1fr) auto auto auto!important;margin:0!important}.primaryNavRight #search{width:100%!important;max-width:none!important}}
+body.resizingContext #rows .row,body.resizingContext .contextMediaRow{pointer-events:none!important}body.resizingContext #rows{content-visibility:auto!important}body.resizingContext *{transition:none!important}.resizeGutter.dragging{cursor:col-resize!important}
+.player{grid-template-columns:minmax(150px,1fr) auto minmax(180px,1.7fr) 48px!important;overflow:visible!important}.vol{position:relative!important;display:grid!important;place-items:center!important;min-width:42px!important;max-width:48px!important}.vol>button{width:38px!important;height:38px!important;min-height:38px!important;padding:0!important}.volumePopover{position:absolute;right:0;bottom:calc(100% + 10px);z-index:1200;width:92px;height:250px;padding:10px;display:grid;grid-template-rows:auto minmax(120px,1fr) auto auto;justify-items:center;gap:8px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--panel) 96%,transparent);box-shadow:0 18px 48px rgba(0,0,0,.45);backdrop-filter:blur(16px)}.volumePopover[hidden]{display:none!important}.volumePopover input{writing-mode:vertical-lr;direction:rtl;width:24px!important;height:145px!important;min-width:24px!important}.volumePopover output{font-weight:800;color:var(--accent)}.volumePopover small{text-align:center;color:var(--muted);font-size:10px}
+.workspaceRail[data-autohide="true"]{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;width:7px!important;grid-template-columns:7px!important;overflow:visible!important;transform:translate(0,-50%)!important}.workspaceRail[data-autohide="true"] button{opacity:0!important;pointer-events:none!important}.workspaceRail[data-autohide="true"]::after{right:0!important;top:0!important;width:7px!important;height:100%!important;border-radius:0 6px 6px 0!important}.workspaceRail[data-autohide="true"]:hover,.workspaceRail[data-autohide="true"]:focus-within{width:auto!important;grid-template-columns:38px!important;padding:5px!important;background:color-mix(in srgb,var(--panel) 92%,transparent)!important;border:1px solid var(--line)!important;box-shadow:0 12px 34px rgba(0,0,0,.28)!important}.workspaceRail[data-autohide="true"]:hover button,.workspaceRail[data-autohide="true"]:focus-within button{opacity:1!important;pointer-events:auto!important}.workspaceRail[data-autohide="true"]:hover::after,.workspaceRail[data-autohide="true"]:focus-within::after{display:none!important}
+.contextPage:has(>.waveformPanel.vertical){padding:0!important}.contextPage>.waveformPanel.vertical{position:absolute!important;inset:0!important;padding:0!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;width:100%!important;height:100%!important}.contextPage>.waveformPanel.vertical .waveformTools,.contextPage>.waveformPanel.vertical p{margin:0!important;padding:10px!important}.contextPage>.waveformPanel.vertical canvas{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border-inline:0!important;border-radius:0!important}
+.eqBands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.eqBands label{display:grid!important;grid-template-columns:1fr!important;text-align:center}.eqBands span,.eqBands output{font-size:11px}.audioEnhancements>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,1.5fr) auto;gap:8px;align-items:center}.healthSummary{display:flex;align-items:baseline;gap:9px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.healthSummary strong{font-size:30px}.healthChips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.healthChips span{padding:5px 8px;border-radius:999px;background:var(--soft);font-size:11px}.healthList{display:grid;gap:6px}.healthList article{display:grid;gap:3px;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.healthList article span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+/* v12.15.1 consolidation and root overlays. */
+body>.volumePopover{position:fixed!important;z-index:5000!important;right:auto!important;bottom:auto!important;isolation:isolate!important}
+.healthControls{display:grid;grid-template-columns:minmax(160px,1fr) auto auto;gap:7px;margin:10px 0}.healthControls>*{min-width:0}.healthList{max-height:470px;overflow:auto}.healthIssue{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:3px 8px!important;width:100%!important;text-align:left!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--panel2)!important}.healthIssue span{grid-row:1/3;align-self:start;padding:3px 6px;border-radius:999px;background:var(--soft);font-size:10px;text-transform:uppercase}.healthIssue small{color:var(--muted);overflow-wrap:anywhere}.healthIssue.error{border-color:color-mix(in srgb,#ef4444 55%,var(--line))!important}.healthIssue.warning{border-color:color-mix(in srgb,#f59e0b 45%,var(--line))!important}.healthIssue:hover{background:var(--soft)!important}
+.moduleSection,fieldset#smartQueueRules{display:grid;gap:8px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.moduleSection h3,fieldset#smartQueueRules legend{margin:0;font-weight:800}.moduleSection label,fieldset#smartQueueRules label{min-width:0}fieldset#smartQueueRules:disabled{opacity:.48}fieldset#smartQueueRules:disabled *{pointer-events:none}.helpSection{border:1px solid var(--line);border-radius:9px;margin:7px 0;padding:0!important;background:var(--panel2)}.helpSection summary{padding:10px;font-weight:800}.helpSection p{padding:0 10px 10px;margin:0!important;line-height:1.55}.shortcutGrid [hidden]{display:none!important}
+@media(max-width:520px){.healthControls{grid-template-columns:1fr}.healthList{max-height:none}}
+
+/* v12.15.2 final UI and Queue polish. */
+.workspaceToolbar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important}.workspaceToolbarLeft,.workspaceToolbarRight{display:flex!important;align-items:center!important;gap:6px!important;min-width:max-content!important}.workspaceToolbarRight{justify-self:end!important}.workspaceToolbar>.workspaceSummary{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-align:left!important}.workspaceToolbar>.toolbarSpacer{display:none!important}.workspaceToolbarLeft>button,.workspaceToolbarRight>button{flex:0 0 auto!important}
+body>.volumePopover{width:86px!important;height:238px!important;padding:9px 8px!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;row-gap:7px!important;overflow:hidden!important}.volumePopover input{height:126px!important;max-height:126px!important;min-height:0!important;margin:0!important;align-self:center!important}.volumePopover #muteButton{width:auto!important;min-width:54px!important;height:30px!important;min-height:30px!important;padding:0 10px!important;justify-self:center!important;font-size:11px!important}.volumePopover small{max-width:72px!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+.healthIssue{min-width:0!important;overflow:hidden!important}.healthIssue>*{min-width:0!important}.healthIssue strong{white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;overflow-wrap:anywhere!important;word-break:break-word!important}.healthIssue small{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}.healthIssue span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.ctx:has(.playlistPicker){width:min(360px,calc(100vw - 16px))!important;max-width:min(360px,calc(100vw - 16px))!important}.ctxBackBtn{width:34px!important;min-width:34px!important;text-align:center!important;padding:0!important}.ctxHead:has(.ctxBackBtn){grid-template-columns:auto minmax(0,1fr) auto!important}.playlistPicker,.ctxPlaylistList,.ctxPlaylistList button{min-width:0!important;max-width:100%!important}.ctxPlaylistList button{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+/* v12.15.4 final Metadata state and toolbar ownership. */
+body .libraryUpper .workspaceToolbar{display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;grid-template-rows:auto!important;align-items:center!important;justify-content:stretch!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important}
+body .libraryUpper .workspaceToolbarLeft,body .libraryUpper .workspaceToolbarRight{display:flex!important;align-items:center!important;gap:6px!important;width:max-content!important;min-width:max-content!important;max-width:none!important;flex:none!important}
+body .libraryUpper .workspaceToolbarLeft{grid-column:1!important;justify-self:start!important}
+body .libraryUpper .workspaceToolbar>.workspaceSummary{grid-column:2!important;justify-self:stretch!important;min-width:0!important;width:auto!important;text-align:left!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+body .libraryUpper .workspaceToolbarRight{grid-column:3!important;justify-self:end!important;margin-left:0!important}
+body .libraryUpper .workspaceToolbarLeft>button,body .libraryUpper .workspaceToolbarRight>button{display:inline-flex!important;flex:0 0 auto!important;visibility:visible!important;opacity:1!important}
+body .libraryUpper .workspaceToolbar::after,body .libraryUpper .workspaceToolbar>.toolbarSpacer{display:none!important;content:none!important}
+@media(max-width:720px){body .libraryUpper .workspaceToolbar{grid-template-columns:max-content minmax(32px,1fr) max-content!important}body .libraryUpper .workspaceToolbar>.workspaceSummary{font-size:11px!important}}
+
+
+/* v12.15.5 final navigation and linked-playlist cleanup. */
+.linkedPlaylistOverflowAction{display:none!important}
+.libraryUpper{container-type:inline-size!important;container-name:library-surface!important}
+.middleLibraryNav{position:relative!important;min-width:0!important}
+.primaryNavLeft,.primaryNavRight{min-width:0!important}
+body[data-workspace-layout="playback"].playbackLibraryOpen #midPane .drawerCloseBtn{
+  display:block!important;
+  position:absolute!important;
+  top:8px!important;
+  right:8px!important;
+  z-index:1400!important;
+  width:auto!important;
+  min-width:max-content!important;
+  height:34px!important;
+  padding:0 10px!important;
+}
+body[data-workspace-layout="playback"].playbackLibraryOpen #midPane .libraryUpper{
+  padding-top:44px!important;
+}
+@container library-surface (max-width: 820px){
+  .middleLibraryNav{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    gap:6px!important;
+    overflow:hidden!important;
+    padding:6px!important;
+  }
+  .primaryNavLeft{
+    grid-row:1!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    width:100%!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scrollbar-width:thin!important;
+    padding:0!important;
+  }
+  .primaryNavLeft>*{flex:0 0 auto!important}
+  .primaryNavRight{
+    grid-row:2!important;
+    display:grid!important;
+    grid-template-columns:minmax(120px,1fr) auto auto auto!important;
+    align-items:center!important;
+    width:100%!important;
+    min-width:0!important;
+    gap:5px!important;
+    margin:0!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+  .primaryNavRight #search{
+    grid-column:1!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+  .primaryNavRight .viewModeControl{grid-column:2!important}
+  .primaryNavRight #browseBackBtn{grid-column:3!important}
+  .primaryNavRight #browseForwardBtn{grid-column:4!important}
+  .workspaceBrand{display:none!important}
+}
+@container library-surface (max-width: 560px){
+  .primaryNavRight{grid-template-columns:minmax(96px,1fr) auto auto auto!important}
+  .primaryNavLeft button{padding-inline:9px!important}
+}
+
+/* v12.15.8 linked-menu detection and right-edge trim. */
+body .libraryUpper .workspaceToolbar{padding-right:4px!important}
+body .libraryUpper .workspaceToolbarRight{padding-right:0!important;margin-right:0!important}
+body .libraryUpper .workspaceToolbarRight>#moreActionsBtn{margin-right:0!important}

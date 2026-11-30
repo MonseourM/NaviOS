@@ -1,0 +1,208 @@
+{
+  "main": [
+    {
+      "test": "startup",
+      "result": {
+        "name": "NaviGate",
+        "gate": 1,
+        "notes": 1
+      }
+    },
+    {
+      "test": "errors",
+      "result": []
+    },
+    {
+      "test": "menu",
+      "result": 7
+    },
+    {
+      "test": "zoom",
+      "result": 110
+    },
+    {
+      "test": "panel",
+      "result": true
+    },
+    {
+      "test": "panel resize",
+      "result": 380
+    },
+    {
+      "test": "background",
+      "result": {
+        "blob": true,
+        "style": "linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url(\"blob:http://127.0.0.1:35425/d47d116d-2f5a-4336-acf8-214d75a7f11f\")",
+        "title": "My NaviGate"
+      }
+    },
+    {
+      "test": "quick note",
+      "result": true
+    },
+    {
+      "test": "profiles",
+      "result": [
+        {
+          "id": "default",
+          "name": "Personal",
+          "color": "#a99bff"
+        },
+        {
+          "id": "0c471189-b80f-4f0b-973a-9dd79b5ce69b",
+          "name": "Research",
+          "color": "#a99bff",
+          "avatar": "N"
+        }
+      ]
+    },
+    {
+      "test": "migration",
+      "result": "Old note"
+    },
+    {
+      "test": "safe markdown",
+      "result": {
+        "heading": true,
+        "script": false,
+        "checkbox": true
+      }
+    },
+    {
+      "test": "checklist save",
+      "result": true
+    },
+    {
+      "test": "search",
+      "result": 1
+    },
+    {
+      "test": "pin",
+      "result": true
+    },
+    {
+      "test": "Files export",
+      "result": true
+    },
+    {
+      "test": "trashed",
+      "result": true
+    },
+    {
+      "test": "restored",
+      "result": true
+    },
+    {
+      "test": "split regression",
+      "result": 4
+    },
+    {
+      "test": "gate width 800",
+      "result": {
+        "w": 782,
+        "scroll": 782
+      }
+    },
+    {
+      "test": "notes width 800",
+      "result": {
+        "w": 782,
+        "scroll": 782
+      }
+    },
+    {
+      "test": "gate width 375",
+      "result": {
+        "w": 357,
+        "scroll": 357
+      }
+    },
+    {
+      "test": "notes width 375",
+      "result": {
+        "w": 357,
+        "scroll": 357
+      }
+    },
+    {
+      "test": "gate width 1440",
+      "result": {
+        "w": 1422,
+        "scroll": 1422
+      }
+    },
+    {
+      "test": "notes width 1440",
+      "result": {
+        "w": 1422,
+        "scroll": 1422
+      }
+    },
+    {
+      "test": "reload",
+      "result": {
+        "background": true,
+        "title": "My NaviGate",
+        "notes": 2,
+        "profiles": 2
+      }
+    },
+    {
+      "test": "errors final",
+      "result": []
+    }
+  ],
+  "additional": [
+    {
+      "test": "start customization one panel",
+      "result": {
+        "panel": true,
+        "dialogs": 0
+      }
+    },
+    {
+      "test": "bypass toggle",
+      "result": true
+    },
+    {
+      "test": "system accounts",
+      "result": 1
+    },
+    {
+      "test": "web panel saved",
+      "result": 1
+    },
+    {
+      "test": "bookmark panel",
+      "result": "Fixture bookmark\nnavi://home"
+    },
+    {
+      "test": "revision restored",
+      "result": "Original text"
+    },
+    {
+      "test": "folder created",
+      "result": 2
+    },
+    {
+      "test": "backup import",
+      "result": 2
+    },
+    {
+      "test": "close flush",
+      "result": true
+    },
+    {
+      "test": "profile switched",
+      "result": "Switch fixture"
+    },
+    {
+      "test": "separate profile appearance",
+      "result": true
+    },
+    {
+      "test": "errors final",
+      "result": []
+    }
+  ]
+}

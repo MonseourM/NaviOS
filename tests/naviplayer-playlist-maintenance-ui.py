@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+r=Path(__file__).resolve().parents[1];idx=(r/'public/apps/naviplayer/index.html').read_text();state=(r/'public/apps/naviplayer/js/state.js').read_text();ui=(r/'public/apps/naviplayer/js/ui.js').read_text();css=(r/'public/apps/naviplayer/css/base.css').read_text();shell=(r/'public/app.js').read_text();sw=(r/'public/sw.js').read_text()
+checks={'button removed from toolbar':'id="clearPlaylistsToolBtn"' not in idx,'library tools placement':'Playlist Maintenance' in ui and 'id="clearPlaylistsToolBtn"' in ui,'count label':'updatePlaylistMaintenance' in ui and 'Clear Playlists (${count})' in ui,'safe confirmation':'Media files, likes, queue, watch progress, and settings will not be deleted.' in ui,'await bulk clear':'await clearPlaylistsPersistently()' in ui,'legacy normalization':'normalizePlaylists' in state and 'legacy-${hashText' in state,'robust delete':'const removed=[]' in state,'tombstones':'playlistPersistence.deleted' in state,'immediate flush':'await flushPersistenceSnapshot()' in state,'compact styling':'.playlistMaintenanceBtn' in css and 'font-size:10px' in css,'cache revision':'playlistfix4' in idx and 'playlistfix4' in shell and 'playlistfix4' in sw}
+for n,v in checks.items():print(('PASS' if v else 'FAIL'),n)
+if not all(checks.values()):sys.exit(1)

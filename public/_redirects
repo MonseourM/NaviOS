@@ -1,0 +1,4 @@
+# Cloudflare Pages routing. Static assets are resolved first.
+/update-reset.html /update-reset.html 200
+/static-diagnostics.html /static-diagnostics.html 200
+/* /index.html 200

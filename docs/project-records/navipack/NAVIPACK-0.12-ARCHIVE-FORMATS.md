@@ -1,0 +1,2 @@
+# NaviPack 0.12 archive formats
+Added deterministic USTAR/PAX TAR creation and extraction, GZIP compression/decompression through browser streams, TAR.GZ/TGZ composition, safe path validation, Unicode and long-path support, archive intake, Bundle Contract format selection, progress/cancellation hooks, and one-file GZIP validation. Added compact responsive action bars and NaviCode/NaviPack version cards and launch controls in Navispace settings.

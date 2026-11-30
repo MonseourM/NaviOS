@@ -1,0 +1,15 @@
+NaviOS Phase D.1 validation
+
+PASS: NaviCamera first-class naming
+PASS: desktop preview/capture/modes-settings/recent layers
+PASS: collapsible desktop recent strip
+PASS: mobile full-bleed preview and safe areas
+PASS: mobile settings sheet
+PASS: portrait and landscape control placement
+PASS: screenshot mode with display capture and PNG storage
+PASS: screen recording with MediaRecorder and WebM storage
+PASS: all required visible states
+PASS: Files / Camera persistence
+PASS: NaviStatus error reporting
+PASS: all project JavaScript syntax
+PASS: canonical project verification

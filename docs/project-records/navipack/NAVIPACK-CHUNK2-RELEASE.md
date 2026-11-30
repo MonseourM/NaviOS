@@ -1,0 +1,2 @@
+# NaviPack Chunk 2 workspace
+Replaced the oversized foundation presentation with a practical three-pane project workspace. Added file, folder, drag/drop, and ZIP intake; stable virtual-file IDs; hierarchy; SHA-256 and required metadata; text editing; binary inspection; search/sort/filter; rename, path move, duplicate, delete and undo; and IndexedDB workspace save/reopen with separate Blob storage.

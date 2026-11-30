@@ -1,0 +1,442 @@
+{
+  "stage": 0,
+  "policy": "Only unmistakable non-runtime records at repository root were moved. Runtime, scripts, configuration, active test directories, and unknown files were left in place.",
+  "moves": [
+    {
+      "from": "NaviBypass-browser-tests.txt",
+      "to": "archive/retired-tests/NaviBypass-browser-tests.txt"
+    },
+    {
+      "from": "BACKEND-RELAY-TESTS.txt",
+      "to": "archive/retired-tests/BACKEND-RELAY-TESTS.txt"
+    },
+    {
+      "from": "NAVIPLAYER-RESCAN-INTEGRITY-REPAIR.md",
+      "to": "archive/repair-notes/NAVIPLAYER-RESCAN-INTEGRITY-REPAIR.md"
+    },
+    {
+      "from": "NAVIPLAYER-PLAYLIST-DELETION-REPAIR.md",
+      "to": "archive/repair-notes/NAVIPLAYER-PLAYLIST-DELETION-REPAIR.md"
+    },
+    {
+      "from": "BROWSER-TEST-RESULTS.json",
+      "to": "archive/retired-tests/BROWSER-TEST-RESULTS.json"
+    },
+    {
+      "from": "NAVICOMICS-1.0-RELEASE.md",
+      "to": "changelog/releases/NAVICOMICS-1.0-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.1.1-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.1.1-VALIDATION.txt"
+    },
+    {
+      "from": "TOUCH-APP-TESTS.json",
+      "to": "archive/retired-tests/TOUCH-APP-TESTS.json"
+    },
+    {
+      "from": "NAVIPLAYER-PLAYLIST-RECOVERY-REPAIR.md",
+      "to": "archive/repair-notes/NAVIPLAYER-PLAYLIST-RECOVERY-REPAIR.md"
+    },
+    {
+      "from": "PHASE-B.13-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-B.13-VALIDATION.txt"
+    },
+    {
+      "from": "POLISH-TEST-RESULTS.json",
+      "to": "archive/retired-tests/POLISH-TEST-RESULTS.json"
+    },
+    {
+      "from": "PHASE-E.1-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-E.1-VALIDATION.txt"
+    },
+    {
+      "from": "BYOB-TEST-RESULTS.json",
+      "to": "archive/retired-tests/BYOB-TEST-RESULTS.json"
+    },
+    {
+      "from": "PHASE-C.1.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.1.1-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.5-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.5-VALIDATION.txt"
+    },
+    {
+      "from": "PHASE-G-H-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-G-H-VALIDATION.txt"
+    },
+    {
+      "from": "PHASE-C.6-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.6-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.1-NAVIPLAYER-AUDIT.md",
+      "to": "archive/superseded-docs/PHASE-C.1-NAVIPLAYER-AUDIT.md"
+    },
+    {
+      "from": "PHASE-I-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-I-VALIDATION.txt"
+    },
+    {
+      "from": "PHASE-C.1.3-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.1.3-RELEASE.md"
+    },
+    {
+      "from": "PHASE-F.1-F.2-RELEASE.md",
+      "to": "changelog/releases/PHASE-F.1-F.2-RELEASE.md"
+    },
+    {
+      "from": "NaviOS _Implementation_Phases.md",
+      "to": "archive/superseded-docs/NaviOS _Implementation_Phases.md"
+    },
+    {
+      "from": "PHASE-C.6-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.6-VALIDATION.txt"
+    },
+    {
+      "from": "GATE-NOTES-TEST-REPORT.txt",
+      "to": "archive/retired-tests/GATE-NOTES-TEST-REPORT.txt"
+    },
+    {
+      "from": "ACCOUNT-TESTS.json",
+      "to": "archive/retired-tests/ACCOUNT-TESTS.json"
+    },
+    {
+      "from": "PHASE-I.2-NAVISHARE-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-I.2-NAVISHARE-VALIDATION.txt"
+    },
+    {
+      "from": "CLOCK-REFINEMENT-RELEASE.txt",
+      "to": "changelog/releases/CLOCK-REFINEMENT-RELEASE.txt"
+    },
+    {
+      "from": "CHANGELOG-MERGE.md",
+      "to": "changelog/releases/CHANGELOG-MERGE.md"
+    },
+    {
+      "from": "DOCK-MOBILE-UPDATE.txt",
+      "to": "changelog/releases/DOCK-MOBILE-UPDATE.txt"
+    },
+    {
+      "from": "FILES-REPAIR-RELEASE.txt",
+      "to": "archive/repair-notes/FILES-REPAIR-RELEASE.txt"
+    },
+    {
+      "from": "BROWSER-REPAIR-NOTES.md",
+      "to": "archive/repair-notes/BROWSER-REPAIR-NOTES.md"
+    },
+    {
+      "from": "ACCESS-POLICY-TESTS.json",
+      "to": "archive/retired-tests/ACCESS-POLICY-TESTS.json"
+    },
+    {
+      "from": "BACKEND-CONNECTIONS-RELEASE.md",
+      "to": "changelog/releases/BACKEND-CONNECTIONS-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.2-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.2-VALIDATION.txt"
+    },
+    {
+      "from": "PHASE-I-RELEASE.md",
+      "to": "changelog/releases/PHASE-I-RELEASE.md"
+    },
+    {
+      "from": "NAVICOMICS-1.2-RELEASE.md",
+      "to": "changelog/releases/NAVICOMICS-1.2-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.1-RELEASE.md"
+    },
+    {
+      "from": "PACKAGING-RETRY.txt",
+      "to": "archive/repair-notes/PACKAGING-RETRY.txt"
+    },
+    {
+      "from": "PHASE-C.2-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.2-RELEASE.md"
+    },
+    {
+      "from": "PHASE-G-H.1.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-G-H.1.1-RELEASE.md"
+    },
+    {
+      "from": "PHASE-B.10-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-B.10-VALIDATION.txt"
+    },
+    {
+      "from": "GATE-NOTES-TEST-RESULTS.json",
+      "to": "archive/retired-tests/GATE-NOTES-TEST-RESULTS.json"
+    },
+    {
+      "from": "EMERGENCY-STABILITY-REPAIR.md",
+      "to": "archive/repair-notes/EMERGENCY-STABILITY-REPAIR.md"
+    },
+    {
+      "from": "NAVICOMICS-1.2.4-RELEASE.md",
+      "to": "changelog/releases/NAVICOMICS-1.2.4-RELEASE.md"
+    },
+    {
+      "from": "PHASE-B.13-RELEASE.md",
+      "to": "changelog/releases/PHASE-B.13-RELEASE.md"
+    },
+    {
+      "from": "WORKSPACE-PREVIEW-RELEASE.txt",
+      "to": "changelog/releases/WORKSPACE-PREVIEW-RELEASE.txt"
+    },
+    {
+      "from": "ACCOUNT-DESKTOP-RELEASE.txt",
+      "to": "changelog/releases/ACCOUNT-DESKTOP-RELEASE.txt"
+    },
+    {
+      "from": "BACKEND-VALIDATION.json",
+      "to": "archive/retired-tests/BACKEND-VALIDATION.json"
+    },
+    {
+      "from": "PHASE-D.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-D.1-RELEASE.md"
+    },
+    {
+      "from": "WORKSPACE-LIVE-TESTS.json",
+      "to": "archive/retired-tests/WORKSPACE-LIVE-TESTS.json"
+    },
+    {
+      "from": "NaviBypass-unit-tests.txt",
+      "to": "archive/retired-tests/NaviBypass-unit-tests.txt"
+    },
+    {
+      "from": "BYOB-RELEASE.md",
+      "to": "changelog/releases/BYOB-RELEASE.md"
+    },
+    {
+      "from": "STABILIZATION-RELEASE.md",
+      "to": "changelog/releases/STABILIZATION-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.6.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.6.1-RELEASE.md"
+    },
+    {
+      "from": "REPAIR-OFFLINE-TESTS.json",
+      "to": "archive/retired-tests/REPAIR-OFFLINE-TESTS.json"
+    },
+    {
+      "from": "NAVICOMICS-1.0.1-RELEASE.md",
+      "to": "changelog/releases/NAVICOMICS-1.0.1-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.1.2-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.1.2-RELEASE.md"
+    },
+    {
+      "from": "NAVICOMICS-1.2.1-RELEASE.md",
+      "to": "changelog/releases/NAVICOMICS-1.2.1-RELEASE.md"
+    },
+    {
+      "from": "NaviDate-NaviCamera-Test-Report.json",
+      "to": "archive/retired-tests/NaviDate-NaviCamera-Test-Report.json"
+    },
+    {
+      "from": "PHASE-B.12-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-B.12-VALIDATION.txt"
+    },
+    {
+      "from": "HARDENING-TESTS.json",
+      "to": "archive/retired-tests/HARDENING-TESTS.json"
+    },
+    {
+      "from": "PHASE-C.1.4-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.1.4-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.4-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.4-RELEASE.md"
+    },
+    {
+      "from": "DOCK-MOBILE-TESTS.json",
+      "to": "archive/retired-tests/DOCK-MOBILE-TESTS.json"
+    },
+    {
+      "from": "PHASE-F.1.2.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-F.1.2.1-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.1-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.1-VALIDATION.txt"
+    },
+    {
+      "from": "ACCOUNT-MOBILE-TESTS.json",
+      "to": "archive/retired-tests/ACCOUNT-MOBILE-TESTS.json"
+    },
+    {
+      "from": "MAINTENANCE-2026-11-02-RELEASE.md",
+      "to": "changelog/releases/MAINTENANCE-2026-11-02-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.4-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.4-VALIDATION.txt"
+    },
+    {
+      "from": "Navispace-Test-Report.txt",
+      "to": "archive/retired-tests/Navispace-Test-Report.txt"
+    },
+    {
+      "from": "MAINTENANCE-2026-11-02-VALIDATION.txt",
+      "to": "archive/retired-tests/MAINTENANCE-2026-11-02-VALIDATION.txt"
+    },
+    {
+      "from": "PHASE-G-H-RELEASE.md",
+      "to": "changelog/releases/PHASE-G-H-RELEASE.md"
+    },
+    {
+      "from": "WORKSPACE-HARDENING-RELEASE.txt",
+      "to": "changelog/releases/WORKSPACE-HARDENING-RELEASE.txt"
+    },
+    {
+      "from": "PHASE-D.1-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-D.1-VALIDATION.txt"
+    },
+    {
+      "from": "NAVICOMICS-1.2.2-RELEASE.md",
+      "to": "changelog/releases/NAVICOMICS-1.2.2-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.3-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.3-RELEASE.md"
+    },
+    {
+      "from": "REPAIR-VALIDATION.json",
+      "to": "archive/retired-tests/REPAIR-VALIDATION.json"
+    },
+    {
+      "from": "CLOCK-REFINEMENT-TESTS.json",
+      "to": "archive/retired-tests/CLOCK-REFINEMENT-TESTS.json"
+    },
+    {
+      "from": "BROWSER-REPAIR-VALIDATION.txt",
+      "to": "archive/retired-tests/BROWSER-REPAIR-VALIDATION.txt"
+    },
+    {
+      "from": "OFFLINE-CHECK.md",
+      "to": "archive/retired-tests/OFFLINE-CHECK.md"
+    },
+    {
+      "from": "PHASE-B.10-RELEASE.md",
+      "to": "changelog/releases/PHASE-B.10-RELEASE.md"
+    },
+    {
+      "from": "NAVIPLAYER-PLAYLIST-MAINTENANCE-REPAIR.md",
+      "to": "archive/repair-notes/NAVIPLAYER-PLAYLIST-MAINTENANCE-REPAIR.md"
+    },
+    {
+      "from": "REPAIR-TESTS.json",
+      "to": "archive/retired-tests/REPAIR-TESTS.json"
+    },
+    {
+      "from": "PHASE-B.11-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-B.11-VALIDATION.txt"
+    },
+    {
+      "from": "PHASE-I.2-NAVISHARE-RELEASE.md",
+      "to": "changelog/releases/PHASE-I.2-NAVISHARE-RELEASE.md"
+    },
+    {
+      "from": "PHASE-D.2-RELEASE.md",
+      "to": "changelog/releases/PHASE-D.2-RELEASE.md"
+    },
+    {
+      "from": "PHASE-B.11-RELEASE.md",
+      "to": "changelog/releases/PHASE-B.11-RELEASE.md"
+    },
+    {
+      "from": "HARDENING-STORAGE-TESTS.json",
+      "to": "archive/retired-tests/HARDENING-STORAGE-TESTS.json"
+    },
+    {
+      "from": "PHASE-C.1.2-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-C.1.2-VALIDATION.txt"
+    },
+    {
+      "from": "FINAL-SETTINGS-TESTS.json",
+      "to": "archive/retired-tests/FINAL-SETTINGS-TESTS.json"
+    },
+    {
+      "from": "SECURITY-PATCH-STATUS.txt",
+      "to": "changelog/releases/SECURITY-PATCH-STATUS.txt"
+    },
+    {
+      "from": "PHASE-B.12-RELEASE.md",
+      "to": "changelog/releases/PHASE-B.12-RELEASE.md"
+    },
+    {
+      "from": "PHASE-E.1-RELEASE.md",
+      "to": "changelog/releases/PHASE-E.1-RELEASE.md"
+    },
+    {
+      "from": "PHASE-I.2-SIZE-REPORT.txt",
+      "to": "archive/retired-tests/PHASE-I.2-SIZE-REPORT.txt"
+    },
+    {
+      "from": "PHASE-F.1-F.2.3-VALIDATION.txt",
+      "to": "archive/retired-tests/PHASE-F.1-F.2.3-VALIDATION.txt"
+    },
+    {
+      "from": "SHELL-REVISION-TESTS.json",
+      "to": "archive/retired-tests/SHELL-REVISION-TESTS.json"
+    },
+    {
+      "from": "PHASE-F.1-F.2.2-RELEASE.md",
+      "to": "changelog/releases/PHASE-F.1-F.2.2-RELEASE.md"
+    },
+    {
+      "from": "PHASE-C.5-RELEASE.md",
+      "to": "changelog/releases/PHASE-C.5-RELEASE.md"
+    },
+    {
+      "from": "WEBDAV-AUTH-TESTS.json",
+      "to": "archive/retired-tests/WEBDAV-AUTH-TESTS.json"
+    },
+    {
+      "from": "SETTINGS-UPDATE.txt",
+      "to": "changelog/releases/SETTINGS-UPDATE.txt"
+    },
+    {
+      "from": "HOSTED-BACKEND-GUIDE.md",
+      "to": "docs/features/HOSTED-BACKEND-GUIDE.md"
+    },
+    {
+      "from": "CLOUDFLARE-PAGES.md",
+      "to": "docs/features/CLOUDFLARE-PAGES.md"
+    },
+    {
+      "from": "NaviBypass-Guide.md",
+      "to": "docs/features/NaviBypass-Guide.md"
+    },
+    {
+      "from": "Navispace-README.md",
+      "to": "docs/features/Navispace-README.md"
+    },
+    {
+      "from": "TOTE-NAVIPHOTOS-README.md",
+      "to": "docs/features/TOTE-NAVIPHOTOS-README.md"
+    },
+    {
+      "from": "NaviDate-NaviCamera-Notes.md",
+      "to": "docs/features/NaviDate-NaviCamera-Notes.md"
+    },
+    {
+      "from": "NAVIGATE-NAVINOTES-UPGRADE.md",
+      "to": "docs/features/NAVIGATE-NAVINOTES-UPGRADE.md"
+    },
+    {
+      "from": "UI-REFINEMENT-README.md",
+      "to": "docs/features/UI-REFINEMENT-README.md"
+    },
+    {
+      "from": "SHELL-REVISION-README.txt",
+      "to": "docs/features/SHELL-REVISION-README.txt"
+    }
+  ]
+}

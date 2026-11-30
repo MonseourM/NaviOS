@@ -1,0 +1,13 @@
+PASS - NaviPack registration and navi://pack route
+PASS - native application window without Navigator chrome
+PASS - relative same-origin integrated iframe
+PASS - all NaviPack assets included in NaviOS offline core
+PASS - no nested NaviPack service worker or manifest
+PASS - NaviOS theme bridge and live mutation observation
+PASS - IndexedDB workspace metadata and recovery
+PASS - responsive and accessibility foundation contracts
+PASS - no Chunk 2+ intake, VFS, scanner, compiler, or archive functions
+PASS - JavaScript syntax and NaviOS canonical verifier
+PASS - final ZIP integrity
+
+NOT RUN - rendered browser and physical-device testing; no browser executable is installed.

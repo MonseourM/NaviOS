@@ -1,0 +1,27 @@
+{
+  "world_default": "true",
+  "address_hidden": "none",
+  "current_section": 1,
+  "zone_count": 419,
+  "zone_saved": "Asia/Tokyo",
+  "date_open": true,
+  "input_selection": "Choice.txt",
+  "device_import": [
+    "Device.txt"
+  ],
+  "detach_button": 2,
+  "detach_preserved": true,
+  "source_tabs": 1,
+  "main_hidden": true,
+  "main_volume": 73,
+  "other_hidden": true,
+  "main_restored": true,
+  "lock_visible": 1,
+  "switch_from_locked": true,
+  "wrong_pin": "Incorrect workspace credential.",
+  "unlock_success": true,
+  "delete_closed": true,
+  "signout_locked": true,
+  "lock_survives_signout": true,
+  "errors": []
+}

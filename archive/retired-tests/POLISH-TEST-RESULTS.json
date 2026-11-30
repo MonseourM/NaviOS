@@ -1,0 +1,37 @@
+{
+  "startup_errors": [],
+  "pins": 0,
+  "menu": "NaviNotes\nOpen\nOpen new window\nPin to dock\nDock settings",
+  "notes_editor": 1,
+  "notes_errors": [],
+  "editor_html": "<p><b>Hello rich world</b></p>",
+  "saved_note": {
+    "id": "64008075-2afc-4ea4-a7e6-94fe324adaec",
+    "title": "Untitled",
+    "text": "Hello rich world",
+    "html": "<p><b>Hello rich world</b></p>",
+    "folder": "notes",
+    "tags": [],
+    "pinned": false,
+    "archived": false,
+    "deleted": false,
+    "attachments": [],
+    "revisions": [
+      {
+        "time": 1792602592572,
+        "snapshotAt": 1792602593388,
+        "title": "Untitled",
+        "text": "",
+        "html": null
+      }
+    ],
+    "created": 1792602592572,
+    "modified": 1792602593560
+  },
+  "sanitizer": "<p>ok<a>bad</a><strong>bold</strong></p>",
+  "writer_more": 1,
+  "writer_options_display": "none",
+  "home_mutations": 4,
+  "home_same": true,
+  "errors": []
+}

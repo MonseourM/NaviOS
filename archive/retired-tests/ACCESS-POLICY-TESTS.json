@@ -1,0 +1,40 @@
+{
+  "access_controls": 9,
+  "osk_password": "ab",
+  "login": true,
+  "compact_bar": "none",
+  "bookmarks_route": "navi://bookmarks",
+  "tote_to_dock": true,
+  "dock_to_tote": true,
+  "unpin_synced": true,
+  "guest": "406d1037-bf47-4162-a8a6-5d3cf1d8ab8a",
+  "main_accessibility": 1,
+  "contrast": "yellow",
+  "zoom": 1.5,
+  "menu_font": "13px",
+  "logout_kept_windows": true,
+  "resume_kept_windows": true,
+  "guest_password_hidden": true,
+  "guest_entered": true,
+  "guest_policy": {
+    "allowLock": false,
+    "bypass": false,
+    "blockedApps": [
+      "camera"
+    ],
+    "filesMiB": 1,
+    "writerMiB": 1,
+    "playerMiB": 1,
+    "filesStorageMiB": 1
+  },
+  "open_impl": "function(...args){A.requireSession();AccountPolicies.allowApp(args[0]);return open(...args)}",
+  "blocked_app": "This app is blocked for your account.",
+  "lock_denied": "Workspace locking is disabled for this account.",
+  "bypass_denied": "NaviBypass access is disabled for this account.",
+  "upload_denied": "Account upload limit for files: 1 MiB per file.",
+  "allocation_denied": "Files allocation exceeded. Empty Trash or ask an administrator to increase it.",
+  "brief_key_ignored": true,
+  "held_key": "b",
+  "admin_back": true,
+  "errors": []
+}

@@ -1,0 +1,2 @@
+# NaviCode J.2.2
+Project Search, Problems and History now behave as toggle panels. Problems normalizes project paths and sends only JavaScript/TypeScript-family files into the TypeScript language service while Project Search retains all text files. History replaces the redundant current-versus-saved view with up to 20 deduplicated previous per-file states captured after an editing pause, including timestamps, labels, sizes and expandable source snapshots.

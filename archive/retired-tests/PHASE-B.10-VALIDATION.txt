@@ -1,0 +1,15 @@
+NaviOS Phase B.10 validation
+
+PASS: Workspace Status statically registered in app.js
+PASS: Native Settings section present
+PASS: Overview card description present
+PASS: Dock status opens Workspace Status
+PASS: Time/date opens NaviTime
+PASS: Dynamic app registration removed
+PASS: Dynamic Settings card injection removed
+PASS: Desktop-only NaviWriter header restoration present
+PASS: Compact/mobile responsive rules preserved
+
+PASS: npm run verify
+PASS: JavaScript syntax check for every project .js file
+PASS: macOS metadata cleanup

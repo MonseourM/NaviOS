@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2];app=root/'public/apps/navicode';js=(app/'navicode.js').read_text();css=(app/'navicode.css').read_text();hard=(root/'public/workspace-hardening.js').read_text()
+checks={'tree uses supported all API':'nodes=fs.all()' in js,'tree no forbidden null children':'fs.children(null)' not in js,'tree reconstructs parents':'byParent=new Map()' in js and 'byParent.get(n.id)' in js,'workspace all is filtered':'FS.all=()=>locked()?[]:raw.all().filter' in hard,'autosave preserves editor state':"d.status='saved locally';renderStatus();await checkpoint" in js,'autosave no full rerender':"d.status='saved locally';renderDocs();await checkpoint" not in js,'completion surface themed':'.cm-tooltip-autocomplete' in css and 'background:var(--panel2)!important' in css,'selected completion themed':'li[aria-selected]' in css,'completion matched text themed':'.cm-completionMatchedText' in css,'scrollbar firefox themed':'scrollbar-color:' in css,'scrollbar webkit themed':'*::-webkit-scrollbar-thumb' in css,'scrollbar corner themed':'*::-webkit-scrollbar-corner' in css,'scroller stable gutter':'scrollbar-gutter:stable' in css}
+for n,v in checks.items():print(('PASS' if v else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

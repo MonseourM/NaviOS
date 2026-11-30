@@ -1,0 +1,20 @@
+
+> navibypass-relay@0.1.0 test
+> node --test test.mjs
+
+✔ public address guard blocks local, reserved and mapped private IPs (4.515847ms)
+✔ destination denies nonallowlisted hosts and non-web ports (0.519028ms)
+✔ time reservations and byte counters persist and UTC windows reset (16.007661ms)
+✔ origin and access-key authorization fail closed (108.999577ms)
+✔ server closes socket on expiry and reconnect does not reset daily time (262.272919ms)
+✔ byte limit closes the relay even without browser countdown (42.797028ms)
+✔ one-time ticket cannot be replayed; explicit delete closes active session (65.723949ms)
+✔ health and capability probes consume no lease (27.316096ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11865.205166

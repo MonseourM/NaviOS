@@ -1,0 +1,5 @@
+hls.js 1.6.13
+Package: hls.js@1.6.13
+Asset: dist/hls.min.js
+License: Apache-2.0
+Pinned for NaviOS Phase C.4; no CDN dependency.

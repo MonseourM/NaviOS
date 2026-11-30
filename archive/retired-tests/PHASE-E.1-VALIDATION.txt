@@ -1,0 +1,13 @@
+NaviOS Phase E.1 validation
+
+PASS: canonical shared file record
+PASS: stable broker job identifiers
+PASS: complete import state machine
+PASS: per-item retry and cancellation
+PASS: replace / keep both / cancel collision policies
+PASS: intent-style NaviOS.files.open API
+PASS: download / Files / target-app export paths
+PASS: NaviPlayer established import-pipeline bridge
+PASS: NaviWriter canonical intent bridge
+PASS: responsive Transfer Center
+PASS: JavaScript syntax and canonical project verification

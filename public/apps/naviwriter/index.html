@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head><script src="../../account-bootstrap.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NaviWriter</title>
+<!-- Styles -->
+<link href="css/themes.css?v=20260927-document-tree-visual-v1" rel="stylesheet"/>
+<link href="css/app.css?build=c14" rel="stylesheet"/>
+<link href="css/reader.css?v=20261001-reader-shell-v4-4" rel="stylesheet"/>
+<link href="css/editor.css?v=20260930-cover-workflow-v9" rel="stylesheet"/>
+<link href="css/naviwriter-polish-modal-fixed.css?v=20260925-flat-native-files-v2" rel="stylesheet"/>
+<link href="css/naviwriter-import-v2.css?v=20261002-pdf-progress-v1" rel="stylesheet">
+<style id="naviwriter-files-flat-layout">
+#compileModal #naviwriterFilesSection{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:max-content!important;gap:9px!important;height:auto!important;min-height:430px!important;overflow:visible!important;visibility:visible!important;opacity:1!important}
+#compileModal #naviwriterFilesSection>*{position:static!important;float:none!important;transform:none!important;visibility:visible!important;opacity:1!important;max-height:none!important}
+#compileModal #naviwriterFilesSection .field-label{display:grid!important;gap:3px!important;margin:0!important;height:auto!important}
+#compileModal #naviwriterFilesSection .field-label strong{color:var(--text)!important;font-size:12px!important}
+#compileModal #naviwriterFilesSection .field-label .sidebar-hint{display:block!important;margin:0!important;padding:0!important}
+#compileModal #naviwriterFilesSection .compile-button-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important;gap:8px!important;width:100%!important;height:auto!important;margin:0!important;overflow:visible!important}
+#compileModal #naviwriterFilesSection .compile-native-divider{display:block!important;width:100%!important;height:1px!important;margin:3px 0!important;border:0!important;background:var(--line)!important}
+#compileModal #naviwriterFilesSection button,#compileModal #naviwriterFilesSection select{display:block!important;visibility:visible!important;opacity:1!important;min-height:36px!important}
+@media(max-width:620px){#compileModal #naviwriterFilesSection{min-height:650px!important}#compileModal #naviwriterFilesSection .compile-button-grid{grid-template-columns:1fr!important}}
+#compileModal #naviwriterFilesSection + .compile-section{position:relative!important;z-index:0!important;clear:both!important;grid-row:auto!important;align-self:start!important;margin-top:10px!important}
+</style>
+<script src="../navispace-bridge.js"></script><link rel="stylesheet" href="../../bundled-mobile.css"><link rel="stylesheet" href="css/phase-b-fixes.css?build=c14">
+<link rel="stylesheet" href="css/board-viewer-small-display-fix.css?v=20261102-maint2">
+</head>
+<body data-navios-build="phase-b7" class="theme-purple">
+<main class="app">
+<!-- Top Bar -->
+<!-- Main Layout -->
+<section class="main-layout">
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+<div class="documents-sticky-controls"><div class="sidebar-head">
+<strong>Documents</strong>
+<div class="sidebar-head-actions">
+<div class="document-tree-controls" role="group" aria-label="Document tree controls"><button id="expandAllDocumentsBtn" type="button" title="Expand every document tree">Expand</button><button id="collapseAllDocumentsBtn" type="button" title="Collapse every document tree">Collapse</button><span id="docCount">0 docs</span></div>
+</div>
+</div><div class="documents-header-search-gap" aria-hidden="true"></div><input class="doc-search" id="docSearch" placeholder="Search docs, tags, status..." type="search"/></div>
+<div class="document-list" id="documentList">
+<div class="empty-note">No documents yet.</div>
+</div>
+</aside>
+<div class="resize-gutter" id="leftResize"></div>
+<!-- Editor Area -->
+<section class="workspace">
+<button class="exit-focus-btn" id="exitFocusBtn">Exit Focus</button>
+<!-- Toolbar -->
+<nav class="toolbar" id="toolbar">
+<select id="paragraphSelect" title="Paragraph style">
+<option value="p">Paragraph</option>
+<option value="h1">Heading 1</option>
+<option value="h2">Heading 2</option>
+<option value="h3">Heading 3</option>
+<option value="h4">Heading 4</option>
+<option value="h5">Heading 5</option>
+<option value="h6">Heading 6</option>
+<option value="blockquote">Quote</option>
+</select>
+<select id="fontSelect" title="Font">
+<option value="Arial">Arial</option>
+<option value="Helvetica">Helvetica</option>
+<option value="Verdana">Verdana</option>
+<option value="Trebuchet MS">Trebuchet MS</option>
+<option value="Tahoma">Tahoma</option>
+<option value="Georgia">Georgia</option>
+<option value="Times New Roman">Times New Roman</option>
+<option value="Garamond">Garamond</option>
+<option value="Palatino Linotype">Palatino</option>
+<option value="Book Antiqua">Book Antiqua</option>
+<option value="Courier New">Courier New</option>
+<option value="Lucida Console">Lucida Console</option>
+<option value="Consolas">Consolas</option>
+<option value="Monaco">Monaco</option>
+<option value="system-ui">System UI</option>
+<option value="serif">Serif</option>
+<option value="sans-serif">Sans Serif</option>
+<option value="monospace">Monospace</option>
+</select>
+<label class="toolbar-size-control" title="Font size in pixels"><span class="sr-only">Font size</span><input id="fontSizeSelect" type="number" inputmode="numeric" min="1" max="400" step="1" value="16" aria-label="Font size in pixels"/><span aria-hidden="true">px</span></label>
+<span class="toolbar-divider"></span>
+<button data-command="bold" title="Bold"><b>B</b></button>
+<button data-command="italic" title="Italic"><i>I</i></button>
+<button data-command="underline" title="Underline"><u>U</u></button>
+<button data-command="strikeThrough" title="Strikethrough"><s>S</s></button>
+<span class="toolbar-divider"></span>
+<label class="color-tool" title="Text color">
+    Text
+    <input id="textColorPicker" type="color" value="#f4f5f7"/>
+</label>
+<label class="color-tool" title="Highlight color">
+    Highlight
+    <input id="highlightColorPicker" type="color" value="#8b5cf6"/>
+</label>
+<span class="toolbar-divider"></span>
+<button data-command="insertUnorderedList" title="Bulleted list">• List</button>
+<button data-command="insertOrderedList" title="Numbered list">1. List</button>
+<button data-command="justifyLeft" title="Align left">Left</button>
+<button data-command="justifyCenter" title="Align center">Center</button>
+<button data-command="justifyRight" title="Align right">Right</button>
+<button data-command="indent" title="Indent">Indent</button>
+<button data-command="outdent" title="Outdent">Outdent</button>
+<span class="toolbar-divider"></span>
+<button id="quoteBtn" title="Block quote">Quote</button>
+<button id="hrBtn" title="Horizontal rule">HR</button>
+<button id="clearFormatBtn" title="Clear formatting">Clear</button>
+<span class="toolbar-divider"></span>
+<button id="insertTableBtn" title="Insert table">Table</button>
+<button id="addRowBtn" title="Add row below">+ Row</button>
+<button id="deleteRowBtn" title="Delete row">− Row</button>
+<button id="addColBtn" title="Add column right">+ Col</button>
+<button id="deleteColBtn" title="Delete column">− Col</button>
+<label class="color-tool" title="Cell background">
+  Cell
+  <input id="cellBgPicker" type="color" value="#1e2430"/>
+</label>
+<label class="color-tool" title="Cell text color">
+  Cell Text
+  <input id="cellTextPicker" type="color" value="#f4f5f7"/>
+</label>
+<span class="toolbar-divider"></span>
+<button data-command="undo" title="Undo">Undo</button>
+<button data-command="redo" title="Redo">Redo</button>
+</nav>
+<div class="board-mode-bar" id="boardModeBar">
+<div class="board-toolbar-primary">
+<button id="writeModeBtn">Write</button>
+<button id="boardModeBtn">Board</button>
+<button id="sourcesModeBtn" title="Open structured sources attached to this research document">Sources</button>
+<span class="board-toolbar-divider"></span>
+<button id="addBoardNoteBtn">+ Note</button>
+<button id="addBoardImageBtn" title="Quickly add an image attachment to the board">+ Image</button>
+<button id="addBoardLinkBtn">+ Link</button>
+<button id="addBoardDocumentViewBtn" title="Add a PDF, image, text file, or existing retained attachment">+ Attachment</button>
+<button id="addBoardAudioBtn" title="Record an audio memo for this board">+ Audio</button>
+<button id="addBoardPersonBtn">+ Person</button>
+<span class="board-toolbar-divider"></span>
+<button id="connectBoardItemsBtn">Connect</button>
+</div>
+<div class="board-toolbar-secondary">
+<details class="board-more-menu">
+<summary>More</summary>
+<div class="board-more-panel">
+<button id="familyConnectorBtn">Family Link</button>
+<button id="colorBoardItemBtn">Color</button>
+<button id="decreaseBoardFontBtn">Font −</button>
+<button id="increaseBoardFontBtn">Font +</button>
+<button id="resetBoardFontBtn">Reset Font</button>
+<button id="duplicateBoardItemBtn">Duplicate</button>
+<button id="bringBoardItemFrontBtn">Bring to Front</button>
+<button id="sendBoardItemBackBtn">Send to Back</button>
+<button id="undoBoardBtn">Undo</button>
+<button id="redoBoardBtn">Redo</button>
+<button id="exportBoardBtn">Export Board</button>
+<button id="resetBoardZoomBtn">Reset Zoom</button>
+<button id="showBoardMinimapBtn" type="button">Minimap</button>
+</div>
+</details>
+<div class="board-zoom-controls">
+<button id="zoomOutBoardBtn">−</button>
+<span id="boardZoomLabel">100%</span>
+<button id="zoomInBoardBtn">+</button>
+</div>
+</div>
+</div>
+<section class="sources-panel hidden" id="sourcesPanel">
+<div class="sources-panel-head">
+<div>
+<strong>Research Sources</strong>
+<div class="sources-panel-subtitle">
+        Track links, references, notes, and source material for this research document.
+      </div>
+</div>
+<button id="addSourceBtn">+ Source</button>
+</div>
+<div class="sources-list" id="sourcesList">
+<div class="empty-note">
+      No sources yet.
+    </div>
+</div>
+</section>
+<div class="board-surface hidden" id="boardSurface"></div>
+<div class="board-minimap hidden" id="boardMinimap">
+<div class="board-minimap-head">
+<span>Map</span>
+<button id="toggleBoardMinimapBtn" type="button">×</button>
+</div>
+<div class="board-minimap-body" id="boardMinimapBody">
+<div class="board-minimap-world" id="boardMinimapWorld"></div>
+<div class="board-minimap-viewport" id="boardMinimapViewport"></div>
+</div>
+</div>
+<!-- Document Title -->
+<input class="doc-title" id="docTitle" placeholder="Untitled Document" type="text"/>
+<!-- Editable Page -->
+<div class="page-wrap">
+<article class="editor-page" contenteditable="true" id="editor" spellcheck="true">
+<p></p>
+</article>
+</div>
+<div class="split-resize-handle hidden" id="splitResizeHandle" title="Resize split pane"></div>
+<aside class="split-pane hidden" id="splitPane">
+<div class="split-pane-head">
+<div>
+<strong>Split Reference</strong>
+<div class="split-doc-meta" id="splitDocMeta">
+        Choose a document to view beside your current draft.
+      </div>
+</div>
+<button id="closeSplitEditorBtn">×</button>
+</div>
+<div class="split-pane-controls">
+<div class="split-picker-stack">
+<input id="splitDocSearch" type="search" placeholder="Search workspace documents..." autocomplete="off" aria-label="Search split documents"/>
+<select id="splitDocSelect" size="1" aria-label="Split Reference document results">
+<option value="">Choose document...</option>
+</select>
+</div>
+<button id="renameSplitPaneDocBtn" type="button">
+  Rename
+</button>
+<button id="editSplitPaneBtn" type="button">
+  Edit
+</button>
+<button class="hidden" id="saveSplitPaneBtn" type="button">
+  Save Split
+</button>
+<button id="openSplitDocAsMainBtn">Open as Main</button>
+</div>
+<div class="split-doc-content" id="splitDocContent">
+<div class="empty-note">
+      Select a document to preview it here.
+    </div>
+</div>
+</aside>
+</section>
+<div class="resize-gutter" id="rightResize"></div>
+<aside class="inspector" id="inspector">
+<div class="inspector-head inspector-head-tabs">
+<div class="inspector-title-row">
+<strong>Inspector</strong>
+<div class="inspector-title-actions">
+<button class="inspector-collapse-all-btn" id="toggleInspectorSectionsBtn">
+    Collapse All
+  </button>
+</div>
+</div>
+<div class="inspector-channel-controls"><div aria-label="Inspector channels" class="inspector-channel-icon-tabs" role="tablist"><button aria-label="Actions" aria-selected="false" class="inspector-channel-icon-tab" data-inspector-channel="actions" role="tab" title="Actions" type="button"><span aria-hidden="true">＋</span></button><button aria-label="Layout and View" aria-selected="false" class="inspector-channel-icon-tab" data-inspector-channel="view" role="tab" title="Layout and View" type="button"><span aria-hidden="true">◐</span></button><button aria-label="Details" aria-selected="false" class="inspector-channel-icon-tab" data-inspector-channel="details" role="tab" title="Details" type="button"><span aria-hidden="true">▤</span></button><button aria-label="Review" aria-selected="false" class="inspector-channel-icon-tab" data-inspector-channel="review" role="tab" title="Review" type="button"><span aria-hidden="true">✓</span></button><button aria-label="Analysis" aria-selected="false" class="inspector-channel-icon-tab" data-inspector-channel="analysis" role="tab" title="Analysis" type="button"><span aria-hidden="true">⌁</span></button></div><select aria-hidden="true" aria-label="Inspector channel" class="inspector-channel-select-compat" id="inspectorChannelSelect" tabindex="-1"><option value="actions">Actions</option><option value="view">View</option><option value="details">Details</option><option value="review">Review</option><option value="analysis">Analysis</option></select></div>
+</div>
+<section class="inspector-section shell-file-section" data-inspector-tab="actions"><div class="section-title">File</div><p class="shell-section-note">Open projects, import files, compile manuscripts, export documents, and manage backups.</p><button class="shell-file-button shell-file-button-wide navi-button-primary" id="compileExportBtn" type="button">Open File</button></section><section class="inspector-section shell-native-command-section" data-inspector-tab="actions"><div class="section-title">New</div><div class="shell-native-command-grid">
+<button class="navi-button-secondary" id="newDocBtn" title="New document (Ctrl/⌘ N)" type="button">New Document</button>
+<button class="navi-button-secondary" id="newManuscriptBtn" title="New manuscript (Ctrl/⌘ Shift N)" type="button">New Manuscript</button>
+<button class="navi-button-secondary" id="newSubDocBtn" type="button">Subdoc</button>
+</div></section><section class="inspector-section shell-native-command-section" data-inspector-tab="actions"><div class="section-title">Workspace</div><div class="shell-native-command-grid">
+<button class="navi-button-secondary" id="openOutlinerBtn" type="button">Outliner</button>
+<button class="navi-button-secondary" id="openSplitEditorBtn" type="button">Split</button>
+<button class="navi-button-secondary" id="openCollectionsBtn" type="button">Collections</button>
+</div></section><section class="inspector-section shell-native-command-section" data-inspector-tab="actions"><div class="section-title">Document</div><div class="shell-native-command-grid">
+<button class="navi-button-secondary" id="duplicateDocBtn" type="button">Duplicate</button>
+<button class="navi-button-secondary" id="renameDocBtn" type="button">Rename</button>
+<button class="danger navi-button-danger" id="deleteDocBtn" type="button">Delete</button>
+</div></section><section class="inspector-section shell-native-command-section" data-inspector-tab="actions"><div class="section-title">Insert</div><div class="shell-native-command-grid">
+<button class="navi-button-secondary" id="insertImageBtn" title="Insert image (Ctrl/⌘ Shift I)" type="button">
+        Insert Image
+      </button>
+</div></section><section class="inspector-section naviwriter-shortcuts-section" data-inspector-tab="actions"><div class="section-title">Keyboard Shortcuts</div><p class="naviwriter-shortcuts-intro">Use Ctrl on Windows or Linux and Command on macOS.</p><div class="shortcut-reference"><span><kbd>Ctrl/⌘ S</kbd> Save</span><span><kbd>Ctrl/⌘ N</kbd> New document</span><span><kbd>Ctrl/⌘ Shift N</kbd> New manuscript</span><span><kbd>Ctrl/⌘ F</kbd> Find and Replace</span><span><kbd>Ctrl/⌘ B</kbd> Bold</span><span><kbd>Ctrl/⌘ I</kbd> Italic</span><span><kbd>Ctrl/⌘ U</kbd> Underline</span><span><kbd>Ctrl/⌘ Z</kbd> Undo</span><span><kbd>Ctrl/⌘ Shift Z</kbd> Redo</span><span><kbd>Ctrl/⌘ Shift I</kbd> Insert image</span><span><kbd>Ctrl/⌘ Shift F</kbd> Focus mode</span><span><kbd>Ctrl/⌘ 1–5</kbd> Inspector channels</span><span><kbd>Esc</kbd> Close or exit Focus</span></div></section><section class="inspector-section naviwriter-guide-section" data-inspector-tab="actions">
+<div class="section-title">How to Use NaviWriter</div>
+<p class="naviwriter-guide-intro">A task-oriented guide to writing, organizing, viewing source material, planning on boards, publishing covers, exporting, and recovering a workspace.</p>
+<div class="naviwriter-guide-quickstart"><strong>Choose the right workflow</strong><span>Use Write for editable prose, Board for spatial planning and durable attachments, Sources for structured research references, and Reference View for read-only original files. Cover documents use a dedicated artwork workflow rather than the prose editor.</span></div>
+<div class="naviwriter-guide-list">
+<details class="naviwriter-guide-item" open><summary><span>1. Documents and project trees</span><small>Create, nest, reorder, and move complete branches</small></summary><div class="naviwriter-guide-body"><p>Create manuscripts, standalone documents, and subdocuments from the Actions channel. The Documents panel supports parents, children, grandchildren, and deeper descendants.</p><ul><li>Click a card to open the document. Use the disclosure arrow to expand or collapse a branch.</li><li>Drag from the document icon, title, or other non-interactive card space. The lifted preview identifies the moving document.</li><li>Drop in the upper or lower region of a target to place before or after it. Drop in the highlighted center, or hold Shift, to nest it.</li><li>Moving a parent moves the entire subtree. NaviWriter blocks cycles such as nesting a parent under its own descendant.</li><li>Right-click a card for precise tree actions and tree undo or redo.</li></ul></div></details>
+<details class="naviwriter-guide-item"><summary><span>2. Write, Board, Sources, and Reference</span><small>Choose the workspace that matches the material</small></summary><div class="naviwriter-guide-body"><p>Write is the editable prose surface. Board is a spatial canvas for notes, people, links, images, retained documents, audio memos, and connectors. Sources stores structured research references. Reference View displays retained original files without exposing editing controls that do not apply.</p><p>Research documents label the editable prose mode as Notes. Board-only creation controls appear only while Board is active.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>3. Writing and formatting</span><small>Prose, scripts, lists, tables, quotations, and images</small></summary><div class="naviwriter-guide-body"><p>The formatting toolbar supports paragraph and heading styles, fonts, emphasis, alignment, indentation, quotations, horizontal separators, ordered and unordered lists, tables, undo, and redo. Document Details stores status, folder, tags, summary, point of view, location, timeline, characters, and custom metadata.</p><p>Inserted images enter the durable asset library. Captions, alt text, and saved widths travel through supported native and semantic export formats.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>4. Reference documents and Split Reference</span><small>Read original files beside or instead of the draft</small></summary><div class="naviwriter-guide-body"><p>Reference View is read-only and supports viewer controls appropriate to the retained format. PDF controls include page navigation, Fit Width, Fit Page, custom zoom, rotation, and download. The Reader adds floating, draggable, resizable, and collapsible panels for Search, Outline, Highlights, and Info. Panels close outside document-viewing contexts and refresh when the viewed source changes; selection and copying; source-outline navigation; an optional Find inferable headings mode; and persistent NaviWriter highlights with notes. Image and flowing-document viewers expose only relevant controls.</p><p>Split Reference opens another workspace document beside the draft on desktop. Compact and Mobile use Draft and Reference tabs. Viewer and draft scroll positions remain independent.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>5. Whiteboards and attachments</span><small>Plan spatially without creating unwanted document records</small></summary><div class="naviwriter-guide-body"><p>Board cards can hold notes, people, external or document links, images, retained document views, and connectors. Board-only attachments keep their original assets without automatically becoming Documents-panel records.</p><ul><li>Resize cards from their resize handle and select multiple cards for shared actions.</li><li>Use Connect for ordinary relationships and Family Link for parent-to-child person links.</li><li>Document View controls adapt to PDF, image, flowing-document, or generic-file content.</li><li>The minimap helps navigate large boards and can be repositioned.</li></ul></div></details>
+<details class="naviwriter-guide-item"><summary><span>6. Audio memos on boards</span><small>Record quick thoughts as durable board-only media</small></summary><div class="naviwriter-guide-body"><p>Choose + Audio while Board is active to request microphone access and open the recorder. Record, stop and save, rename, play, seek, adjust volume, rerecord with confirmation, or delete the card.</p><p>NaviWriter preserves the browser-produced audio format and stores the Blob through NaviAssets. Recording may be unavailable when the browser, iframe permissions, or site permissions do not expose microphone access. Existing saved audio remains packageable through native project and backup formats.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>7. Cover documents</span><small>Choose artwork deliberately and control publication fit</small></summary><div class="naviwriter-guide-body"><p>Creating or converting to Cover offers Choose Cover Image, Continue Without Image, and Cancel. Cover artwork is stored as a dedicated durable asset rather than ordinary prose content.</p><p>The Cover workspace supports Set or Replace Cover Image, Remove Cover Image, Fit within page, Fill page width, and Full-page crop. Supported exporters receive explicit cover handling, while text-oriented formats use descriptive fallbacks.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>8. Import Studio and original files</span><small>Review transformations before saving editable content</small></summary><div class="naviwriter-guide-body"><p>Import File routes supported document formats to their handlers. Import Studio compares available source material with NaviWriter's proposed interpretation and surfaces structural decisions, omitted media, parser fallbacks, and document boundaries.</p><p>Use retained original-file workflows when source fidelity matters. Parsed editable content and the original file serve different purposes and can coexist.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>9. Exporting and compilation</span><small>Choose scope, order, document types, and output format</small></summary><div class="naviwriter-guide-body"><p>Export scopes include Current Document, Current Branch, Current Root Tree, and Entire Project. Document-type filters run after scope selection. Preview follows the canonical document tree and shows the order exporters will use.</p><p>Available semantic and native routes include TXT, Markdown, HTML, Fountain, FDX, RTF, ODT, EPUB, DOCX, browser Print or Save as PDF, NaviDoc, NaviWriter Project, and complete workspace backup.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>10. Responsive layout and Focus</span><small>Desktop, Compact, Mobile, and distraction-free writing</small></summary><div class="naviwriter-guide-body"><p>Interface Layout supports Auto, Desktop, Compact, and Mobile. Desktop provides resizable side-by-side workspaces. Compact and Mobile use responsive navigation and tabbed split-reference behavior. Focus hides surrounding navigation while preserving the active writing surface.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>11. Storage, diagnostics, and recovery</span><small>Understand durable data before cleaning or resetting</small></summary><div class="naviwriter-guide-body"><p>Documents, boards, retained files, images, covers, and audio recordings are durable workspace data, not disposable cache. Diagnostics reports application issues and storage use, while cleanup can release temporary Blob URLs or remove truly unreferenced assets.</p><p>Snapshots are local restore points. NaviDoc carries one document and its referenced assets. NaviWriter Project carries the active project. A complete workspace backup is the portable recovery file for all durable workspace records. Export a fresh backup before destructive cleanup.</p></div></details>
+<details class="naviwriter-guide-item"><summary><span>12. Keyboard and accessibility essentials</span><small>Use predictable controls without relying on pointer input alone</small></summary><div class="naviwriter-guide-body"><p>Use Ctrl on Windows or Linux and Command on macOS. Common shortcuts include Save, New Document, New Manuscript, Find and Replace, emphasis controls, Undo and Redo, Insert Image, Focus mode, and Inspector channel shortcuts. Escape closes supported dialogs or exits Focus.</p><p>The Documents panel exposes tree levels and expanded state. Reader Search supports previous and next match navigation, match case, whole word, and highlight-all controls. Persistent highlights can be recolored, annotated, copied, revisited, or deleted. Reader OCR can create fingerprinted, coordinate-backed text for scanned PDFs and images; OCR search results are labeled and confidence is retained. External links require explicit Copy Link, Open Link, or Cancel action; supported forms are read-only. Audio playback uses native accessible media controls, and viewer controls carry format-specific labels and titles.</p></div></details>
+</div></section><section class="inspector-section shell-native-command-section" data-inspector-tab="view"><div class="section-title">Layout and View</div><div class="shell-native-command-grid"><div class="combined-display-controls"><div class="appearance-mode-row"><div><strong>Appearance mode</strong><small>Use the selected theme in dark or light form.</small></div><div aria-label="Appearance mode" class="appearance-mode-choice" role="group"><button class="navi-button-secondary" data-appearance-mode="dark" type="button">Dark</button><button class="navi-button-secondary" data-appearance-mode="light" type="button">Light</button></div></div><div class="focus-mode-row"><div><strong>Focus mode</strong><small>Hide Documents and Inspector while writing. Escape or Exit Focus restores the shell.</small></div><button class="navi-button-secondary" id="focusModeViewBtn" title="Toggle Focus mode (Ctrl/⌘ Shift F)" type="button">Enter Focus</button></div></div>
+<div class="layout-mode-row"><div class="layout-mode-copy"><strong>Interface layout</strong><small>Choose automatic sizing or force a desktop, compact, or mobile shell.</small></div><div aria-label="Interface layout" class="layout-mode-choice" role="group"><button class="navi-button-secondary" data-layout-choice="auto" type="button">
+      Auto
+    </button><button class="navi-button-secondary" data-layout-choice="desktop" type="button">
+      Desktop
+    </button><button class="navi-button-secondary" data-layout-choice="compact" type="button">
+      Compact
+    </button><button class="navi-button-secondary" data-layout-choice="mobile" type="button">
+      Mobile
+    </button></div></div><div class="workspace-arrangement-block"><div class="workspace-arrangement-copy"><strong>Workspace arrangement</strong><small>Choose how Documents, Editor, and Inspector are arranged. Mobile keeps the existing drawer shell.</small></div><div class="workspace-preset-grid" id="workspacePresetGrid"></div></div><div class="layout-size-block"><div class="layout-size-copy"><strong>Panel sizes</strong><small>Sizes are saved separately for each arrangement.</small></div><label data-size-control="documents"><span>Documents</span><input id="presetDocumentsSize" max="520" min="210" step="10" type="range"/></label><label data-size-control="inspector"><span>Inspector</span><input id="presetInspectorSize" max="560" min="230" step="10" type="range"/></label><label data-size-control="stacked"><span>Stacked row</span><input id="presetStackedSize" max="440" min="180" step="10" type="range"/></label><label data-size-control="top-row" hidden=""><span>Top row</span><input id="presetTopRowSize" max="440" min="180" step="10" type="range"/></label><label data-size-control="shared-split" hidden=""><span>Shared split</span><input id="presetSharedSplit" max="75" min="25" step="1" type="range"/></label><label data-size-control="middle-row" hidden=""><span>Middle panel</span><input id="presetMiddleRowSize" max="600" min="180" step="10" type="range"/></label><button id="resetWorkspacePresetBtn" type="button">Reset Current Arrangement</button><button class="reset-default-layout-btn" id="resetDefaultLayoutBtn" type="button">Reset to Default Layout</button></div></div></section><section class="inspector-section" data-inspector-tab="analysis">
+<div class="section-title">Find / Replace</div>
+<input id="findInput" placeholder="Find text..." type="search"/>
+<input id="replaceInput" placeholder="Replace with..." type="text"/>
+<div class="mini-grid">
+<button id="findNextBtn" title="Find and Replace (Ctrl/⌘ F)">Find</button>
+<button id="replaceBtn">Replace</button>
+<button id="replaceAllBtn">Replace All</button>
+</div>
+</section>
+<section class="inspector-section writing-history-section" data-inspector-tab="analysis" id="writingHistorySection">
+<div class="section-title">Writing History</div>
+<button class="writing-history-launcher" id="openWritingHistoryBtn" type="button"><span>Open detailed history</span></button>
+</section>
+<section class="inspector-section" data-inspector-tab="analysis">
+<div class="section-title">Outline</div>
+<div class="document-map-panel" id="documentMapPanel">
+<div class="document-map-head">
+<span class="document-map-card-label">Document Map</span>
+<button id="refreshDocumentMapBtn" type="button">↻</button>
+</div>
+<div class="document-map-list" id="documentMapList">
+<div class="empty-note">No headings yet.</div>
+</div>
+</div>
+</section>
+<section class="inspector-section long-goal-section multi-goal-enabled" data-inspector-tab="analysis" id="deadlineGoalSection">
+<div class="section-title">Deadlines and Goals</div>
+<div class="multi-goal-manager" id="multiGoalManager">
+<div class="multi-goal-toolbar"><div><strong>Writing goals</strong><small>Sprints track new words; milestones track manuscript totals.</small></div><button id="showMultiGoalFormBtn" type="button">New goal</button></div>
+<form class="multi-goal-form is-hidden" id="multiGoalForm"><strong class="multi-goal-form-title" id="multiGoalFormTitle">New goal</strong><div class="multi-goal-form-grid"><label><span>Name</span><input id="multiGoalName" maxlength="48" placeholder="e.g. Finish chapter 4" required></label><label><span>Goal type</span><select id="multiGoalType"><option value="temporary">Writing sprint</option><option value="manuscript">Manuscript milestone</option></select></label><label><span>Target words</span><input id="multiGoalWords" type="number" min="1" placeholder="1,000" required></label><label><span>Deadline</span><input id="multiGoalDate" type="date"></label><label id="multiGoalTimerLabel"><span>Sprint timer, minutes</span><input id="multiGoalTimer" type="number" min="1" step="1" placeholder="Optional"></label><label class="multi-goal-scope"><span>Scope</span><select id="multiGoalScope"><option value="current">Current document</option><option value="branch">Current document + descendants</option><option value="root">Current root tree</option><option value="project">Entire project</option></select></label><div class="multi-goal-form-actions"><button id="cancelMultiGoalBtn" type="button">Cancel</button><button type="submit">Create goal</button></div></div></form>
+<div class="multi-goal-list"><p class="multi-goal-empty">No goals yet. Create a sprint or manuscript milestone.</p></div>
+</div>
+</section>
+<section class="inspector-section" data-inspector-tab="analysis">
+<div class="section-title">Stats</div>
+<div class="scope-control"><div class="scope-control-head"><label for="statsScopeSelect">Scope</label><span class="scope-summary" id="statsScopeSummary">Current document</span></div><select id="statsScopeSelect"><option value="current">Current document</option><option value="branch">Current document + descendants</option><option value="root">Current root tree</option><option value="project">Entire project</option></select></div>
+<div class="stat-line">
+<span>Words</span>
+<strong id="statWords">0</strong>
+</div>
+<div class="stat-line">
+<span>Characters</span>
+<strong id="statChars">0</strong>
+</div>
+<div class="stat-line">
+<span>Paragraphs</span>
+<strong id="statParagraphs">0</strong>
+</div>
+<div class="stat-line">
+<span>Headings</span>
+<strong id="statHeadings">0</strong>
+</div>
+<div class="stat-line">
+<span>Reading time</span>
+<strong id="statReadingTime">0 min</strong>
+</div>
+
+</section>
+<section class="inspector-section" data-inspector-tab="analysis">
+<div class="section-title">Repeated Words</div>
+<label class="field-label">
+<div class="scope-control repeated-words-scope"><div class="scope-control-head"><label for="analysisScopeSelect">Scope</label></div>
+<select id="analysisScopeSelect">
+<option value="current">Current document</option><option value="branch">Current document + descendants</option><option value="root">Current root tree</option><option value="project">Entire project</option>
+</select>
+</div>
+</label>
+<div class="subsection-title">Most Used Words</div>
+<div class="analysis-list" id="topWordsList">
+<div class="empty-note">No words yet.</div>
+</div>
+<div class="subsection-title">Most Used Phrases</div>
+<div class="analysis-list" id="topPhrasesList">
+<div class="empty-note">No phrases yet.</div>
+</div>
+</section>
+<section class="inspector-section" data-inspector-tab="analysis">
+<div class="section-title">Section Counts</div>
+<div class="analysis-list" id="headingCountsList">
+<div class="empty-note">No headings yet.</div>
+</div>
+</section>
+<section class="inspector-section inspector-review-section" data-inspector-tab="review">
+<div class="section-title">Review</div>
+<div class="relationship-section">
+<div class="relationship-header">
+<h3>Relationships</h3>
+<div class="relationship-header-actions relationship-actions-clean">
+<button class="relationship-primary-action" id="createRelationshipBtn" type="button">
+    + Create Link
+  </button>
+<details class="relationship-more-menu">
+<summary type="button">
+      ⋯
+    </summary>
+<div class="relationship-more-panel">
+<button id="openRelationshipDashboardBtn" type="button">
+        Dashboard
+      </button>
+<button id="openLocalGraphBtn" type="button">
+        Local Graph
+      </button>
+</div>
+</details>
+</div>
+</div>
+<div id="relationshipPanel">
+<div class="relationship-subsection">
+<h5>Outgoing</h5>
+<div id="relationshipOutgoing">
+<div class="empty-note">No relationships.</div>
+</div>
+</div>
+<div class="relationship-subsection">
+<h5>Referenced By</h5>
+<div id="relationshipBacklinks">
+<div class="empty-note">No references.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="inline-comments-panel">
+<div class="inline-comments-head">
+<strong>Comments</strong>
+<div class="inline-comments-actions comments-actions-clean">
+<button class="comments-primary-action" id="addInlineCommentBtn" type="button">
+    + Comment
+  </button>
+<details class="comments-more-menu">
+<summary type="button">
+      ⋯
+    </summary>
+<div class="comments-more-panel">
+<button id="openCommentsDrawerBtn" type="button">
+        Current Doc
+      </button>
+<button id="openProjectCommentsBtn" type="button">
+        Project
+      </button>
+</div>
+</details>
+</div>
+</div>
+<div class="inline-comments-summary" id="inlineCommentsSummary">
+<div class="empty-note">No comments yet.</div>
+</div>
+</div>
+</section>
+<section class="inspector-section document-details-section" data-inspector-tab="details">
+<div class="section-title">Document Details</div>
+<div aria-live="polite" class="details-save-feedback" id="detailsSaveFeedback">Changes save when you choose Save Details.</div>
+<div class="details-field-group">
+<div class="details-group-title">Organization</div>
+<div class="details-field-grid">
+<label class="field-label details-full-row">Folder<textarea class="details-resizable-input" id="folderInput" placeholder="Drafts, Notes, Book 1..." rows="1"></textarea></label>
+<label class="field-label details-full-row">Status<select id="docStatusSelect"><option value="">None</option><option value="Idea">Idea</option><option value="Drafting">Drafting</option><option value="Needs Rewrite">Needs Rewrite</option><option value="Revising">Revising</option><option value="Final">Final</option><option value="Reference">Reference</option></select></label>
+</div>
+<label class="field-label details-full-row">Tags<div class="tag-chip-editor" id="tagChipEditor"><div class="tag-chip-list" id="tagChipList"></div><input aria-label="Add tag" autocomplete="off" id="tagChipInput" placeholder="Add a tag…" type="text"/><div class="tag-suggestions hidden" id="tagSuggestions"></div></div><input id="tagsInput" type="hidden"/></label>
+</div>
+<div class="details-field-group">
+<div class="details-group-title">Story Context</div>
+<div class="details-field-grid">
+<label class="field-label details-full-row">Point of view<textarea class="details-resizable-input" id="docPovInput" placeholder="Noah, Quinoa, narrator..." rows="1"></textarea></label>
+<label class="field-label details-full-row">Location<textarea class="details-resizable-input" id="docLocationInput" placeholder="Village Center, Clocktower..." rows="1"></textarea></label>
+<label class="field-label details-full-row">Timeline<textarea class="details-resizable-input" id="docTimelineInput" placeholder="Winter 2007, Day 3, Act II..." rows="1"></textarea></label>
+</div>
+<label class="field-label">Characters<textarea id="docCharactersInput" placeholder="Noah, Silas, Evelyn..." rows="2"></textarea></label>
+</div>
+<div class="details-field-group">
+<div class="details-group-title">Summary</div>
+<label class="field-label">Document summary<textarea id="docSummaryInput" placeholder="Brief scene/chapter summary..." rows="4"></textarea></label>
+</div>
+<div class="details-field-group custom-metadata-values-panel">
+<div class="custom-metadata-values-head"><div><div class="details-group-title">Custom Fields</div><small>Project-specific document details</small></div><button id="manageCustomMetadataFieldsInlineBtn" type="button">Manage Fields</button></div>
+<div class="custom-metadata-values-list" id="customMetadataValuesList"><div class="empty-note">No custom fields yet. Choose Manage Fields to create one.</div></div>
+</div>
+<div class="details-actions"><button id="saveMetaBtn">Save Details</button><button id="applyStatusToSubdocsBtn">Apply Status to Subdocs</button></div>
+</section><section class="inspector-section document-status-section" data-inspector-tab="details"><div class="section-title">Document Status</div><div class="document-status-grid"><div class="status-left">
+<span id="saveStatus">Ready</span>
+<span class="engine-status" id="engineStatus">Engine: loading...</span>
+</div><div class="status-center">
+<span id="wordCount">0 words</span>
+<span>•</span>
+<span id="charCount">0 characters</span>
+</div><div class="status-right">
+<span class="project-file-status footer-project-status" id="projectFileStatus">
+      Project file: not linked
+    </span>
+</div><div class="document-status-details"><div class="document-status-detail-row"><span>Type</span><strong id="statusDocumentType">—</strong></div><div class="document-status-detail-row"><span>Status</span><strong id="statusDocumentState">—</strong></div><div class="document-status-detail-row"><span>Parent</span><strong id="statusDocumentParent">—</strong></div><div class="document-status-detail-row"><span>Updated</span><strong id="statusLastModified">—</strong></div><div class="document-status-detail-row"><span>Storage</span><strong id="statusStorageMode">—</strong></div></div></div><select aria-hidden="true" class="theme-select-compat" id="themeSelect" tabindex="-1">
+<option value="purple">Purple</option>
+<option value="midnight">Midnight</option>
+<option value="forest">Forest</option>
+<option value="rose">Rose</option>
+</select></section><section class="inspector-section diagnostics-storage-section" data-inspector-tab="details">
+<div class="section-title">Diagnostics and Storage</div>
+<div class="diagnostics-summary-card"><strong id="diagnosticsIssueCount">No reported issues</strong><small id="diagnosticsIssueSummary">NaviWriter is not currently reporting a problem.</small></div>
+<div class="shell-native-command-grid diagnostics-summary-actions"><button id="openDiagnosticsBtn" type="button">View Issues</button><button id="openStorageDetailsBtn" type="button">Storage Details</button></div>
+</section>
+<section class="inspector-section" data-inspector-tab="review">
+<div class="section-title">Recent</div>
+<div class="recent-docs-list" id="recentDocsList">
+<div class="empty-note">No recent documents.</div>
+</div>
+</section>
+</aside>
+<nav aria-label="Workspace pages" class="responsive-page-nav" id="responsivePageNav"><button aria-label="Documents page" data-responsive-page="documents" type="button"><span aria-hidden="true">▤</span><strong>Documents</strong></button><button aria-label="Editor page" data-responsive-page="editor" type="button"><span aria-hidden="true">✎</span><strong>Editor</strong></button><button aria-label="Inspector page" data-responsive-page="inspector" type="button"><span aria-hidden="true">◐</span><strong>Inspector</strong></button></nav></section>
+<!-- Status Bar -->
+<div class="floating-panel hidden" id="findPanel">
+<div class="floating-panel-head">
+<strong>Find / Replace</strong>
+<button id="closeFindPanelBtn">×</button>
+</div>
+<div class="floating-panel-body">
+<label class="field-label">
+      Find
+      <input id="floatingFindInput" placeholder="Find word or phrase..." type="search"/>
+</label>
+<div class="find-option-row" role="group" aria-label="Find options">
+<label class="find-option-check"><input id="floatingFindMatchCase" type="checkbox"/> <span>Match case</span></label>
+<label class="find-option-check"><input id="floatingFindWholeWord" type="checkbox"/> <span>Exact word</span></label>
+</div>
+<label class="field-label">
+  Scope
+  <select id="floatingFindScopeSelect">
+<option value="current">Current document</option><option value="branch">Current document + descendants</option><option value="root">Current root tree</option><option value="project">Entire project</option>
+</select>
+</label>
+<label class="field-label">
+      Replace with
+      <input id="floatingReplaceInput" placeholder="Replacement text..." type="text"/>
+</label>
+<div class="floating-actions">
+<button id="floatingFindBtn">Find</button>
+<button id="floatingReplaceSelectedBtn">Replace Selected</button>
+<button id="floatingReplaceAllBtn">Replace All</button>
+</div>
+<div class="find-summary" id="findResultsSummary">
+      No search yet.
+    </div>
+<div class="find-results-list" id="findResultsList"></div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="snapshotModal">
+<div class="subdoc-modal snapshot-modal">
+<div class="subdoc-modal-head">
+<strong>Document Snapshots</strong>
+<button id="closeSnapshotModalBtn">×</button>
+</div>
+<div class="snapshot-list" id="snapshotList">
+<div class="snapshot-note">
+Snapshots are saved locally. Export project backups for safe long-term keeping.
+</div>
+<div class="empty-note">No snapshots yet.</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="outlinerModal">
+<div class="subdoc-modal outliner-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Manuscript Outliner</strong>
+<div class="modal-subtitle">
+          View documents, metadata, status, and structure in one place.
+        </div>
+</div>
+<button id="closeOutlinerModalBtn">×</button>
+</div>
+<div class="outliner-toolbar">
+<label class="field-label outliner-field">
+    Scope
+    <select id="outlinerScopeSelect">
+<option value="project">Current Project</option>
+<option value="folder">Current Folder</option>
+<option value="all">All Documents</option>
+</select>
+</label>
+<label class="field-label outliner-field">
+  View
+  <select id="outlinerViewSelect">
+<option value="table">Table</option>
+<option value="relationships">Relationships</option>
+</select>
+</label>
+<details class="outliner-relationship-source-menu">
+<summary type="button">
+    Link Sources
+  </summary>
+<div class="outliner-relationship-toggles">
+<label>
+<input checked="" id="outlinerShowExplicitRelationships" type="checkbox"/>
+      Explicit
+    </label>
+<label>
+<input id="outlinerShowCollectionRelationships" type="checkbox"/>
+      Collections
+    </label>
+<label>
+<input id="outlinerShowFolderRelationships" type="checkbox"/>
+      Folders
+    </label>
+<label>
+<input id="outlinerShowSourceRelationships" type="checkbox"/>
+      Sources
+    </label>
+<label>
+<input id="outlinerShowTagRelationships" type="checkbox"/>
+      Tags
+    </label>
+</div>
+</details>
+<label class="field-label outliner-field">
+    Status
+    <select id="outlinerStatusFilterSelect">
+<option value="">All Statuses</option>
+<option value="__none">None</option>
+<option value="Idea">Idea</option>
+<option value="Drafting">Drafting</option>
+<option value="Needs Rewrite">Needs Rewrite</option>
+<option value="Revising">Revising</option>
+<option value="Final">Final</option>
+<option value="Reference">Reference</option>
+</select>
+</label>
+<label class="field-label outliner-field">
+    Type
+    <select id="outlinerTypeFilterSelect">
+<option value="">All Types</option>
+<option value="manuscript">Manuscript</option>
+<option value="chapter">Chapter</option>
+<option value="front-matter">Front Matter</option>
+<option value="body-matter">Body Matter</option>
+<option value="back-matter">Back Matter</option>
+<option value="cover">Cover</option>
+<option value="notes">Notes</option>
+<option value="research">Research</option>
+<option value="pdf">PDF</option>
+<option value="general">General</option>
+</select>
+</label>
+<label class="field-label outliner-field">
+    Folder
+    <select id="outlinerFolderFilterSelect">
+<option value="">All Folders</option>
+</select>
+</label>
+<label class="field-label outliner-field">
+    Sort
+    <select id="outlinerSortSelect">
+<option value="structure">Structure</option>
+<option value="title-asc">Title A-Z</option>
+<option value="title-desc">Title Z-A</option>
+<option value="words-desc">Words High-Low</option>
+<option value="words-asc">Words Low-High</option>
+<option value="status">Status</option>
+<option value="updated-desc">Updated Newest</option>
+<option value="updated-asc">Updated Oldest</option>
+</select>
+</label>
+<label class="field-label outliner-field outliner-search-field">
+    Search
+    <input id="outlinerSearchInput" placeholder="Search title, POV, location, characters..." type="text"/>
+</label>
+<button class="outliner-refresh-btn" id="refreshOutlinerBtn">Refresh</button>
+<button id="manageOutlinerCustomColumnsBtn" type="button">
+  Custom Columns
+</button>
+</div>
+<div class="outliner-table-wrap">
+<table class="outliner-table">
+<thead>
+<tr>
+<th>Title</th>
+<th>Type</th>
+<th>Status</th>
+<th>Words</th>
+<th>POV</th>
+<th>Location</th>
+<th>Folder</th>
+<th>Collections</th>
+<th>Updated</th>
+</tr>
+</thead>
+<tbody id="outlinerTableBody">
+<tr>
+<td colspan="9">No documents loaded.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Hidden Import Input -->
+<div class="floating-panel hidden" id="projectCommentsPanel">
+<div class="floating-panel-head" id="projectCommentsPanelHead">
+<div>
+<strong>Project Comments</strong>
+<div class="modal-subtitle" id="projectCommentsSummary">
+        No comments yet.
+      </div>
+</div>
+<button id="closeProjectCommentsBtn">
+      ×
+    </button>
+</div>
+<div class="floating-panel-body" id="projectCommentsList">
+<div class="empty-note">
+      No comments found.
+    </div>
+</div>
+</div>
+<div class="comments-drawer hidden" id="commentsDrawer">
+<div class="comments-drawer-head" id="commentsDrawerHead">
+<div>
+<strong>Comments</strong>
+<div class="modal-subtitle" id="commentsDrawerSubtitle">
+        Inline document notes.
+      </div>
+</div>
+<div class="comments-drawer-actions">
+<button id="toggleResolvedCommentsBtn" type="button">
+        Show Resolved
+      </button>
+<button id="closeCommentsDrawerBtn" type="button">
+        ×
+      </button>
+</div>
+</div>
+<div class="comments-drawer-list" id="commentsDrawerList">
+<div class="empty-note">No comments yet.</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="outlinerCustomColumnsModal">
+<div class="subdoc-modal outliner-custom-columns-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Outliner Custom Columns</strong>
+<div class="modal-subtitle">
+          Choose which custom metadata fields appear in the Outliner.
+        </div>
+</div>
+<button id="closeOutlinerCustomColumnsBtn" type="button">×</button>
+</div>
+<div class="outliner-custom-columns-list" id="outlinerCustomColumnsList">
+<div class="empty-note">No custom fields yet.</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="customMetadataFieldsModal">
+<div class="subdoc-modal custom-metadata-fields-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Custom Metadata Fields</strong>
+<div class="modal-subtitle">
+          Create reusable fields for your documents.
+        </div>
+</div>
+<button id="closeCustomMetadataFieldsModalBtn" type="button">×</button>
+</div>
+<div class="custom-metadata-field-form">
+<label>
+<span>Field name</span>
+<input id="customMetadataFieldNameInput" placeholder="Scene Purpose, Canon Level, Arc Status..." type="text"/>
+</label>
+<label>
+<span>Type</span>
+<select id="customMetadataFieldTypeSelect">
+<option value="text">Text</option>
+<option value="longText">Long Text</option>
+<option value="dropdown">Dropdown</option>
+<option value="checkbox">Checkbox</option>
+<option value="number">Number</option>
+<option value="date">Date</option>
+</select>
+</label>
+<div class="custom-metadata-definition-row">
+<label>Display order<input id="customMetadataFieldOrderInput" min="0" step="1" type="number" value="0"/></label>
+<label class="metadata-visibility-check"><input checked="" id="customMetadataFieldVisibleInput" type="checkbox"/> Show in Document Details</label>
+</div>
+<div class="metadata-conversion-note hidden" id="customMetadataConversionNote"></div>
+<label class="custom-metadata-options-wrap hidden" id="customMetadataOptionsWrap">
+<span>Dropdown options</span>
+<textarea id="customMetadataFieldOptionsInput" placeholder="One option per line
+Draft
+Canon
+Needs Review"></textarea>
+</label>
+<button class="primary-action" id="addCustomMetadataFieldBtn" type="button">
+        Add Field
+      </button>
+</div>
+<div class="custom-metadata-fields-list-wrap">
+<div class="custom-metadata-fields-list-head">
+<span>Fields</span>
+<small id="customMetadataFieldsCount">0 fields</small>
+</div>
+<div class="custom-metadata-fields-list" id="customMetadataFieldsList">
+<div class="empty-note">No custom fields yet.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="relationshipDashboardModal">
+<div class="subdoc-modal relationship-dashboard-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Relationship Dashboard</strong>
+<div class="modal-subtitle" id="relationshipDashboardSubtitle">
+          Project relationship overview.
+        </div>
+</div>
+<button id="closeRelationshipDashboardBtn" type="button">×</button>
+</div>
+<div class="relationship-dashboard-toolbar">
+<button id="refreshRelationshipDashboardBtn" type="button">
+        Refresh
+      </button>
+<button id="openOutlinerFromDashboardBtn" type="button">
+        Open Outliner
+      </button>
+<button id="openGlobalGraphBtn" type="button">
+  Global Graph
+</button>
+</div>
+<div class="relationship-dashboard-body" id="relationshipDashboardBody">
+<div class="empty-note">Loading relationship dashboard...</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="localGraphModal">
+<div class="subdoc-modal local-graph-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="localGraphTitle">Local Graph</strong>
+<div class="modal-subtitle" id="localGraphSubtitle">
+          Current document and immediate relationships.
+        </div>
+</div>
+<button id="closeLocalGraphModalBtn" type="button">×</button>
+</div>
+<div class="local-graph-toolbar">
+<button id="localGraphZoomOutBtn" type="button">−</button>
+<span id="localGraphZoomLabel">100%</span>
+<button id="localGraphZoomInBtn" type="button">+</button>
+<button id="localGraphResetBtn" type="button">Reset Layout</button>
+<div class="local-graph-filter-group">
+<label>
+<input checked="" id="localGraphShowExplicit" type="checkbox"/>
+    Explicit
+  </label>
+<label>
+<input id="localGraphShowCollections" type="checkbox"/>
+    Collections
+  </label>
+<label>
+<input id="localGraphShowFolders" type="checkbox"/>
+    Folders
+  </label>
+<label>
+<input id="localGraphShowSources" type="checkbox"/>
+    Sources
+  </label>
+<label>
+<input id="localGraphShowTags" type="checkbox"/>
+    Tags
+  </label>
+</div>
+<button id="showLocalGraphMinimapBtn" type="button">Show Map</button></div>
+<div class="local-graph-surface" id="localGraphSurface">
+<div class="local-graph-viewport" id="localGraphViewport">
+<svg aria-hidden="true" class="local-graph-edges" id="localGraphEdges" viewbox="0 0 2000 1400"></svg>
+<div class="local-graph-nodes" id="localGraphNodes"></div>
+</div>
+<aside class="local-graph-details-panel hidden" id="localGraphDetailsPanel">
+<div class="local-graph-details-head">
+<div>
+<strong id="localGraphDetailsTitle">Selected Node</strong>
+<div class="modal-subtitle" id="localGraphDetailsMeta">
+          Choose a graph node.
+        </div>
+</div>
+<button id="closeLocalGraphDetailsBtn" type="button">×</button>
+</div>
+<div class="local-graph-details-body" id="localGraphDetailsBody">
+<div class="empty-note">Select a node to inspect it.</div>
+</div>
+<div class="local-graph-details-actions">
+<button id="centerLocalGraphNodeBtn" type="button">
+        Center
+      </button>
+<button class="primary-action" id="openLocalGraphNodeBtn" type="button">
+        Open
+      </button>
+</div>
+</aside>
+<div class="local-graph-minimap" id="localGraphMinimap">
+<div class="local-graph-minimap-head">
+<span>Map</span>
+<button id="toggleLocalGraphMinimapBtn" type="button">×</button>
+</div>
+<div class="local-graph-minimap-body" id="localGraphMinimapBody">
+<div class="local-graph-minimap-world" id="localGraphMinimapWorld"></div>
+<div class="local-graph-minimap-viewport" id="localGraphMinimapViewport"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="relationshipModal">
+<div class="subdoc-modal relationship-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Create Relationship</strong>
+<div class="modal-subtitle">
+          Link this document to another entity in your project.
+        </div>
+</div>
+<button id="closeRelationshipModalBtn">×</button>
+</div>
+<div class="modal-backdrop hidden" id="relationshipTypesModal">
+<div class="subdoc-modal relationship-types-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Relationship Types</strong>
+<div class="modal-subtitle">
+          Add custom relationship labels for this project.
+        </div>
+</div>
+<button id="closeRelationshipTypesModalBtn">×</button>
+</div>
+<div class="relationship-types-modal-body">
+<div class="relationship-types-list" id="relationshipTypesList">
+<div class="empty-note">No custom types yet.</div>
+</div>
+<div class="relationship-type-add-row">
+<label class="field-label">
+          New type
+          <input id="relationshipTypeNameInput" placeholder="e.g. reveals secret, mirrors, resolves arc..." type="text"/>
+</label>
+<button class="primary-action" id="addRelationshipTypeBtn">
+          Add Type
+        </button>
+</div>
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelRelationshipTypesModalBtn">Done</button>
+</div>
+</div>
+</div>
+</div>
+<div class="relationship-modal-body">
+<label class="field-label">
+        Target Type
+        <select id="relationshipTargetTypeSelect">
+<option value="document">Document</option>
+<option value="collection">Collection</option>
+<option value="folder">Folder</option>
+<option value="source">Source</option>
+</select>
+</label>
+<label class="field-label">
+        Target
+        <select id="relationshipTargetSelect">
+<option value="">Choose target...</option>
+</select>
+</label>
+<label class="field-label">
+  Relationship
+  <select id="relationshipTypeSelect">
+<option value="related">related</option>
+</select>
+</label>
+<button class="relationship-manage-types-btn" id="manageRelationshipTypesBtn" type="button">
+  Manage Relationship Types
+</button>
+<label class="field-label">
+        Strength
+        <select id="relationshipStrengthSelect">
+<option value="1">1 — Weak</option>
+<option value="2">2 — Light</option>
+<option selected="" value="3">3 — Normal</option>
+<option value="4">4 — Strong</option>
+<option value="5">5 — Critical</option>
+</select>
+</label>
+<label class="field-label">
+        Note
+        <textarea id="relationshipNoteInput" placeholder="Optional note about why these are connected..." rows="4"></textarea>
+</label>
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelRelationshipModalBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitRelationshipModalBtn">
+          Create Link
+        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="collectionDocPickerModal">
+<div class="subdoc-modal collection-picker-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Add Documents to Collection</strong>
+<div class="modal-subtitle" id="collectionPickerSubtitle">
+          Select documents to add.
+        </div>
+</div>
+<button id="closeCollectionDocPickerBtn">×</button>
+</div>
+<div class="collection-picker-toolbar">
+<label class="field-label">
+        Search
+        <input id="collectionDocPickerSearch" placeholder="Search title, folder, tags, POV..." type="text"/>
+</label>
+<label class="field-label">
+        Type
+        <select id="collectionDocPickerTypeFilter">
+<option value="">All Types</option>
+<option value="manuscript">Manuscript</option>
+<option value="chapter">Chapter</option>
+<option value="front-matter">Front Matter</option>
+<option value="body-matter">Body Matter</option>
+<option value="back-matter">Back Matter</option>
+<option value="cover">Cover</option>
+<option value="notes">Notes</option>
+<option value="research">Research</option>
+<option value="pdf">PDF</option>
+<option value="general">General</option>
+</select>
+</label>
+</div>
+<div class="collection-picker-list" id="collectionDocPickerList">
+<div class="empty-note">No documents loaded.</div>
+</div>
+<div class="modal-actions collection-picker-actions">
+<button class="navi-button-secondary" id="cancelCollectionDocPickerBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitCollectionDocPickerBtn">
+        Add Selected
+      </button>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="collectionsModal">
+<div class="subdoc-modal collections-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>Collections</strong>
+<div class="modal-subtitle">
+          Save custom groups of documents for rewrites, research bundles, arcs, or export planning.
+        </div>
+</div>
+<button id="closeCollectionsModalBtn">×</button>
+</div>
+<div class="collections-toolbar">
+<button class="primary-action" id="newCollectionBtn">+ Collection</button>
+<button id="addDocsToCollectionBtn">Add Documents</button>
+<button id="addCurrentDocToCollectionBtn">Add Current Doc</button>
+</div>
+<div class="collections-layout">
+<aside class="collections-list" id="collectionsList">
+<div class="empty-note">No collections yet.</div>
+</aside>
+<section class="collection-detail-panel">
+<div class="collection-detail-head">
+<div>
+<strong id="collectionDetailTitle">Choose a collection</strong>
+<div class="modal-subtitle" id="collectionDetailMeta">
+              Create or select a collection to view its documents.
+            </div>
+</div>
+<div class="collection-detail-actions">
+<button id="renameCollectionBtn">Rename</button>
+<button id="deleteCollectionBtn">Delete</button>
+</div>
+</div>
+<div class="collection-docs-list" id="collectionDocsList">
+<div class="empty-note">No collection selected.</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="sourceModal">
+<div class="subdoc-modal source-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="sourceModalTitle">Add Source</strong>
+<div class="modal-subtitle">
+          Save a research source for this document.
+        </div>
+</div>
+<button id="closeSourceModalBtn">×</button>
+</div>
+<div class="source-modal-body">
+<label class="field-label">
+        Title
+        <input id="sourceTitleInput" placeholder="Article, book, video, page..." type="text"/>
+</label>
+<label class="field-label">
+        URL
+        <input id="sourceUrlInput" placeholder="https://" type="url"/>
+</label>
+<div class="source-modal-grid">
+<label class="field-label">
+          Author / Site
+          <input id="sourceAuthorInput" placeholder="Author, website, publisher..." type="text"/>
+</label>
+<label class="field-label">
+          Date accessed
+          <input id="sourceDateInput" type="date"/>
+</label>
+</div>
+<label class="field-label">
+        Tags
+        <input id="sourceTagsInput" placeholder="comma, separated, tags" type="text"/>
+</label>
+<label class="field-label">
+        Notes
+        <textarea id="sourceNotesInput" placeholder="Why this source matters, useful quotes, reminders..." rows="5"></textarea>
+</label>
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelSourceModalBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitSourceModalBtn">Save Source</button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="compileModal">
+<div class="subdoc-modal compile-modal">
+<div class="subdoc-modal-head">
+<strong>File</strong>
+<button id="closeCompileModalBtn">×</button>
+</div>
+<div class="compile-body">
+<section class="compile-section compile-section-featured">
+<div class="compile-label">Export</div>
+<div class="compile-scope-grid" role="radiogroup" aria-label="Export scope">
+<label class="compile-option compile-scope-option"><input checked="" name="compileScope" type="radio" value="current"/><span><strong>Current Document</strong><small>Only the open document</small></span></label>
+<label class="compile-option compile-scope-option"><input name="compileScope" type="radio" value="branch"/><span><strong>Current Branch</strong><small>The open document and every descendant</small></span></label>
+<label class="compile-option compile-scope-option"><input name="compileScope" type="radio" value="root"/><span><strong>Current Root Tree</strong><small>The highest ancestor and its complete tree</small></span></label>
+<label class="compile-option compile-scope-option"><input name="compileScope" type="radio" value="project"/><span><strong>Entire Project</strong><small>Every top-level tree and standalone document</small></span></label>
+</div>
+<div class="compile-scope-summary" id="compileScopeSummary">Calculating export scope…</div>
+<label class="compile-preview-toggle"><input id="compileShowExcluded" type="checkbox"/><span>Show documents excluded by filters</span></label>
+<div class="compile-grid-two">
+<label class="compile-option">
+<input checked="" id="compileIncludeTitles" type="checkbox"/>
+<span>Document titles</span>
+</label>
+<label class="compile-option">
+<input checked="" id="compileIncludeCover" type="checkbox"/>
+<span>Cover</span>
+</label>
+<label class="compile-option">
+<input checked="" id="compileIncludeFrontMatter" type="checkbox"/>
+<span>Front matter</span>
+</label>
+<label class="compile-option">
+<input checked="" id="compileIncludeBodyMatter" type="checkbox"/>
+<span>Body / chapters</span>
+</label>
+<label class="compile-option">
+<input checked="" id="compileIncludeBackMatter" type="checkbox"/>
+<span>Back matter</span>
+</label>
+<label class="compile-option">
+<input id="compileIncludeNotes" type="checkbox" unchecked=""/>
+<span>Notes</span>
+</label>
+<label class="compile-option">
+<input id="compileIncludeResearch" type="checkbox" unchecked=""/>
+<span>Research</span>
+</label>
+<label class="compile-option">
+<input id="compileIncludePdf" type="checkbox" unchecked=""/>
+<span>PDF docs</span>
+</label>
+</div>
+<label class="field-label">
+          Format
+          <select id="compileFormatSelect">
+<option value="html">HTML</option>
+<option value="txt">TXT</option>
+<option value="markdown">Markdown</option>
+<option value="docx">DOCX</option>
+<option value="print">Print / Save as PDF</option>
+</select>
+</label>
+<div class="compile-actions">
+<button class="primary-action" id="runCompileBtn">Export</button>
+<button id="cancelCompileBtn">Cancel</button>
+</div>
+</section>
+<section class="compile-section">
+<div class="compile-label">Book Theme</div>
+<label class="field-label">
+    Theme
+    <select id="bookThemeSelect">
+<option value="classic">Classic Novel</option>
+<option value="modern">Modern YA</option>
+<option value="draft">Draft Review</option>
+<option value="academic">Academic / Research</option>
+<option value="large-print">Large Print</option>
+</select>
+</label>
+<div class="sidebar-hint">
+    Themes adjust export/print styling. They can also power EPUB styling later.
+  </div>
+</section>
+<section class="compile-section">
+<div class="compile-label">Compile Profile</div>
+<label class="field-label">
+    Profile
+    <select id="compileProfileSelect">
+<option value="">Custom / Unsaved</option>
+</select>
+</label>
+<div class="compile-button-grid">
+<button id="applyCompileProfileBtn">Apply Profile</button>
+<button id="saveCompileProfileBtn">Save Current as Profile</button>
+<button id="deleteCompileProfileBtn">Delete Profile</button>
+</div>
+<div class="sidebar-hint">
+    Profiles remember what gets included, export format, print layout, and theme.
+  </div>
+</section>
+<section class="compile-section">
+<div class="compile-label">Print Layout</div>
+<div class="compile-grid-two">
+<label class="field-label">
+      Page size
+      <select id="printPageSizeSelect">
+<option value="letter">US Letter</option>
+<option value="a4">A4</option>
+</select>
+</label>
+<label class="field-label">
+      Style
+      <select id="printStyleSelect">
+<option value="book">Book-like</option>
+<option value="manuscript">Manuscript</option>
+<option value="compact">Compact</option>
+</select>
+</label>
+<label class="field-label">
+      Font
+      <select id="printFontSelect">
+<option value="garamond">Garamond / book serif</option>
+<option value="georgia">Georgia</option>
+<option value="times">Times New Roman</option>
+</select>
+</label>
+<label class="field-label">
+      Margins
+      <select id="printMarginsSelect">
+<option value="standard">Standard</option>
+<option value="wide">Wide</option>
+<option value="compact">Compact</option>
+</select>
+</label>
+</div>
+<label class="compile-option">
+<input checked="" id="printAutoTitlePage" type="checkbox"/>
+<span>Auto title page if missing</span>
+</label>
+</section>
+
+<section class="compile-section">
+<div class="compile-label">Project Metadata</div>
+<label class="field-label">
+    Book title
+    <input id="projectTitleInput" placeholder="Book title..." type="text"/>
+</label>
+<label class="field-label">
+    Subtitle
+    <input id="projectSubtitleInput" placeholder="Optional subtitle..." type="text"/>
+</label>
+<label class="field-label">
+    Author
+    <input id="projectAuthorInput" placeholder="Author name..." type="text"/>
+</label>
+<button id="saveProjectMetaBtn">Save Metadata</button>
+</section>
+
+<section class="compile-section">
+<div class="compile-label">Import</div>
+<div class="compile-button-grid"><button id="importBtn">Import File</button></div>
+</section>
+
+<section class="compile-section">
+<div class="compile-label">Tools</div>
+<div class="compile-button-grid">
+<button id="insertEndnoteBtn">Insert Endnote</button>
+<button id="splitDocBtn">Split by Headings</button>
+</div>
+</section>
+<section class="compile-section"><div class="compile-label">History and Recovery</div><div class="compile-button-grid"><button id="takeSnapshotBtn">Take Snapshot</button><button id="snapshotHistoryBtn">Snapshots</button></div></section>
+<section class="compile-section" id="naviwriterFilesSection">
+<div class="compile-label">NaviWriter Files</div>
+<div class="field-label"><strong>Current Document</strong><span class="sidebar-hint">One portable document · .navidoc</span></div>
+<div class="compile-button-grid"><button id="exportCurrentNaviDocBtn" type="button">Export Current Document</button></div>
+<hr class="compile-native-divider"/>
+<div class="field-label"><strong>Current Project</strong><span class="sidebar-hint">Complete active project · .nwproj</span></div>
+<div class="compile-button-grid">
+<button id="openProjectFileBtn" type="button">Open NaviWriter Project</button>
+<button id="saveProjectAsBtn" type="button">Save Project As</button>
+<button id="saveProjectFileBtn" type="button">Save Project</button>
+<button id="exportSelectionProjectBtn" type="button">Export Selection as New Project</button>
+</div>
+<label class="field-label">Auto project save
+<select id="projectAutosaveSelect">
+<option value="0">Off</option>
+<option value="2">Every 2 minutes</option>
+<option value="5">Every 5 minutes</option>
+<option value="10">Every 10 minutes</option>
+</select>
+</label>
+<hr class="compile-native-divider"/>
+<div class="field-label"><strong>Workspace Recovery</strong><span class="sidebar-hint">Complete durable workspace · .naviwriter-backup</span></div>
+<div class="compile-button-grid">
+<button id="exportProjectBackupBtn" type="button">Export Complete Workspace Backup</button>
+<button id="importProjectBackupBtn" type="button">Restore Complete Workspace Backup</button>
+</div>
+<div class="sidebar-hint">Complete backups include every durable NaviWriter workspace record and asset.</div>
+</section>
+<section class="compile-section">
+<div class="compile-label">Preview</div>
+<div class="compile-preview-list" id="compilePreviewList">
+<div class="empty-note">Choose a scope to preview export order.</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<input accept=".naviwriter-backup" hidden="" id="projectBackupInput" type="file"/>
+<input accept=".navidoc,.nwproj,.naviwriter-backup,.pdf,.docx,.odt,.rtf,.rtfd,.fountain,.epub,.txt,.fdx,.html,.htm,.js,.mjs,.cjs" hidden="" id="importFile" type="file"/>
+<div aria-labelledby="imageCaptionModalTitle" aria-modal="true" class="modal-backdrop hidden" id="imageCaptionModal" role="dialog">
+<div class="subdoc-modal image-caption-modal">
+<div class="subdoc-modal-head">
+<div><strong id="imageCaptionModalTitle">Insert Image</strong><div class="modal-subtitle" id="imageCaptionFileName">Selected image</div></div>
+<button aria-label="Cancel image insertion" id="closeImageCaptionModalBtn" type="button">×</button>
+</div>
+<div class="image-caption-body">
+<div class="image-caption-preview-wrap"><img alt="Selected image preview" id="imageCaptionPreview"/></div>
+<label class="field-label image-caption-field"><span>Caption <small>Optional</small></span><input id="imageCaptionInput" maxlength="240" placeholder="Describe the image…" type="text"/></label>
+</div>
+<div class="modal-actions image-caption-actions"><button class="navi-button-secondary" id="cancelImageCaptionBtn" type="button">Cancel</button><button class="primary-action navi-button-primary" id="confirmImageCaptionBtn" type="button">Insert Image</button></div>
+</div>
+</div>
+<input accept="image/*" hidden="" id="imageInput" type="file"/>
+<input accept="image/*" hidden="" id="coverImageInput" type="file"/>
+<input accept="application/pdf,.pdf" hidden="" id="pdfInput" type="file"/>
+<input accept=".pdf,.docx,.odt,.rtf,.rtfd,.epub,.txt,.md,.markdown,.html,.htm,.fountain,.fdx,.js,.mjs,.cjs,.json,.csv" hidden id="retainedSourceInput" type="file"/>
+<input accept="image/*" hidden id="boardImageInput" type="file"/>
+<div class="modal-backdrop hidden" id="boardConnectionModal">
+<div class="subdoc-modal text-input-modal board-connection-modal-card">
+<div class="subdoc-modal-head">
+<div>
+<strong>Connection</strong>
+<div class="modal-subtitle">
+          Link two board chips and describe the relationship.
+        </div>
+</div>
+<button id="closeBoardConnectionModalBtn">×</button>
+</div>
+<div class="text-input-modal-body">
+<label class="field-label">
+        Relationship label
+        <input id="boardConnectionLabelInput" placeholder="related" type="text"/>
+</label>
+<label class="field-label">
+        Connector type
+        <select id="boardConnectionTypeSelect">
+<option value="straight">Straight</option>
+<option value="curve">Curve</option>
+<option value="elbow">Elbow</option>
+</select>
+</label>
+<div class="board-connection-grid">
+<label class="field-label">Line color<input id="boardConnectionColorInput" type="color" value="#ff5f86"/></label>
+<label class="field-label">Thickness<input id="boardConnectionWidthInput" type="range" min="1" max="8" step="1" value="3"/><output id="boardConnectionWidthOutput">3 px</output></label>
+<label class="field-label">Arrow direction<select id="boardConnectionDirectionSelect"><option value="none">No arrows</option><option value="forward">Toward destination</option><option value="backward">Toward source</option><option value="both">Both directions</option></select></label>
+<label class="field-label">Source chip<select id="boardConnectionFromSelect"></select></label>
+<label class="field-label">Destination chip<select id="boardConnectionToSelect"></select></label>
+</div>
+<div class="board-connection-secondary-actions"><button class="navi-button-secondary compact-action" id="reverseBoardConnectionBtn" type="button">⇄ Reverse</button></div>
+<div class="modal-actions">
+<button class="danger-button hidden" id="deleteBoardConnectionBtn" type="button">Delete relationship</button>
+<button class="navi-button-secondary" id="cancelBoardConnectionModalBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitBoardConnectionModalBtn">
+          Save relationship
+        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="boardLinkModal">
+<div class="subdoc-modal text-input-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>New Board Link</strong>
+<div class="modal-subtitle">
+          Add an external link to the board.
+        </div>
+</div>
+<button id="closeBoardLinkModalBtn">×</button>
+</div>
+<div class="text-input-modal-body">
+<label class="field-label">
+        Link title
+        <input id="boardLinkTitleInput" placeholder="New Link" type="text"/>
+</label>
+<label class="field-label">
+        URL
+        <input id="boardLinkUrlInput" placeholder="https://" type="url"/>
+</label>
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelBoardLinkModalBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitBoardLinkModalBtn">
+          Add Link
+        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="choiceModal">
+<div class="subdoc-modal choice-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="choiceModalTitle">Choose Option</strong>
+<div class="modal-subtitle" id="choiceModalSubtitle">
+          Select an option.
+        </div>
+</div>
+<button id="closeChoiceModalBtn">×</button>
+</div>
+<div class="choice-modal-grid" id="choiceModalGrid">
+<div class="empty-note">No options available.</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="boardPersonModal">
+<div class="subdoc-modal text-input-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong>New Person Card</strong>
+<div class="modal-subtitle">
+          Add a person, character, or relationship note to the board.
+        </div>
+</div>
+<button id="closeBoardPersonModalBtn">×</button>
+</div>
+<div class="text-input-modal-body">
+<label class="field-label">
+        Name
+        <input id="boardPersonNameInput" placeholder="New Person" type="text"/>
+</label>
+<label class="field-label">
+  Role / label
+  <textarea id="boardPersonRoleInput" placeholder="Character" rows="2"></textarea>
+</label>
+<label class="field-label">
+  Notes
+  <textarea id="boardPersonNotesInput" placeholder="Short notes..." rows="4"></textarea>
+</label>
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelBoardPersonModalBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitBoardPersonModalBtn">
+          Add Person
+        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="messageModal">
+<div class="subdoc-modal message-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="messageModalTitle">Message</strong>
+<div class="modal-subtitle" id="messageModalText">
+          Something happened.
+        </div>
+</div>
+<button id="closeMessageModalBtn">×</button>
+</div>
+<div class="message-modal-body">
+<button class="primary-action" id="okMessageModalBtn">OK</button>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="textInputModal">
+<div class="subdoc-modal text-input-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="textInputModalTitle">Input</strong>
+<div class="modal-subtitle" id="textInputModalMessage">
+          Enter a value.
+        </div>
+</div>
+<button id="closeTextInputModalBtn">×</button>
+</div>
+<div class="text-input-modal-body">
+<label class="field-label">
+<span id="textInputModalLabel">Value</span>
+<input id="textInputModalField" type="text"/>
+</label>
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelTextInputModalBtn">Cancel</button>
+<button class="primary-action navi-button-primary" id="submitTextInputModalBtn">
+          Continue
+        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="confirmModal">
+<div class="subdoc-modal confirm-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="confirmModalTitle">Confirm</strong>
+<div class="modal-subtitle" id="confirmModalMessage">
+          Are you sure?
+        </div>
+</div>
+<button id="closeConfirmModalBtn">×</button>
+</div>
+<div class="confirm-modal-body">
+<div class="modal-actions">
+<button class="navi-button-secondary" id="cancelConfirmModalBtn">Cancel</button>
+<button class="navi-button-primary" id="submitConfirmModalBtn">Confirm</button>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="pdfSubdocModal">
+<div class="subdoc-modal">
+<div class="subdoc-modal-head">
+<strong>PDF Subdocument</strong>
+<button id="closePdfSubdocModalBtn">×</button>
+</div>
+<div class="subdoc-type-grid">
+<button class="subdoc-type-card" id="pdfUploadNewBtn">
+<span class="subdoc-type-icon">📤</span>
+<span class="subdoc-type-main">Upload New PDF</span>
+<span class="subdoc-type-desc">
+          Import a PDF and attach it under the current document.
+        </span>
+</button>
+<button class="subdoc-type-card" id="pdfBlankNoteBtn">
+<span class="subdoc-type-icon">📄</span>
+<span class="subdoc-type-main">Blank PDF Note</span>
+<span class="subdoc-type-desc">
+          Create a PDF-style subdoc without importing a file yet.
+        </span>
+</button>
+</div>
+<div class="subdoc-existing-list-wrap">
+<div class="section-title">Existing imported PDFs</div>
+<div class="existing-pdf-list" id="existingPdfList">
+<div class="empty-note">No imported PDFs yet.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="matterPresetModal">
+<div class="subdoc-modal matter-preset-modal">
+<div class="subdoc-modal-head">
+<div>
+<strong id="matterPresetTitle">Choose Preset</strong>
+<div class="matter-preset-subtitle" id="matterPresetSubtitle">
+          Select a document preset.
+        </div>
+</div>
+<button id="closeMatterPresetModalBtn">×</button>
+</div>
+<div class="matter-preset-grid" id="matterPresetGrid">
+<div class="empty-note">No presets available.</div>
+</div>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="subdocTypeModal">
+<div class="subdoc-modal">
+<div class="subdoc-modal-head">
+<strong>Choose Subdocument Type</strong>
+<button id="closeSubdocModalBtn">×</button>
+</div>
+<div class="subdoc-type-grid">
+<button class="subdoc-type-card" data-subdoc-type="chapter">
+<span class="subdoc-type-icon">📖</span>
+<span class="subdoc-type-main">Chapter</span>
+<span class="subdoc-type-desc">A manuscript section with writing stats and goals.</span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="cover">
+<span class="subdoc-type-icon">🖼️</span>
+<span class="subdoc-type-main">Cover</span>
+<span class="subdoc-type-desc">
+    Add a cover image for the project or manuscript.
+  </span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="front-matter">
+<span class="subdoc-type-icon">📑</span>
+<span class="subdoc-type-main">Front Matter</span>
+<span class="subdoc-type-desc">
+    Title page, copyright, dedication, epigraph, or preface.
+  </span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="body-matter">
+<span class="subdoc-type-icon">📄</span>
+<span class="subdoc-type-main">Body Matter</span>
+<span class="subdoc-type-desc">
+    Prologue, part break, interlude, epilogue, scene, or other main book content.
+  </span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="back-matter">
+<span class="subdoc-type-icon">📚</span>
+<span class="subdoc-type-main">Back Matter</span>
+<span class="subdoc-type-desc">
+    Acknowledgments, about the author, appendix, glossary, or endnotes.
+  </span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="notes">
+<span class="subdoc-type-icon">📝</span>
+<span class="subdoc-type-main">Notes</span>
+<span class="subdoc-type-desc">Scratchpad, loose thoughts, scene fragments.</span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="research">
+<span class="subdoc-type-icon">📎</span>
+<span class="subdoc-type-main">Research</span>
+<span class="subdoc-type-desc">References, lore, imported info, images, tables.</span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="pdf">
+<span class="subdoc-type-icon">📄</span>
+<span class="subdoc-type-main">Imported PDF</span>
+<span class="subdoc-type-desc">A document created from imported PDF text.</span>
+</button>
+<button class="subdoc-type-card" data-subdoc-type="general">
+<span class="subdoc-type-icon">📋</span>
+<span class="subdoc-type-main">General</span>
+<span class="subdoc-type-desc">A flexible subdocument for anything else.</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Scripts: order matters -->
+<script src="js/pdf-adapter.js?v=20260930-reader-final-v4" type="module"></script>
+<script src="js/vendor/navitiptap.bundle.js?v=20260912-local2"></script>
+<script src="js/tiptap-adapter.js?v=20260927-image-stability-v1" type="module"></script>
+<script src="js/vendor/mammoth.browser.min.js"></script>
+<script src="js/vendor/jszip.min.js"></script>
+<div class="modal-backdrop hidden" id="attachmentMetadataModal"><section class="subdoc-modal attachment-metadata-modal" role="dialog" aria-modal="true" aria-labelledby="attachmentMetadataTitle"><div class="subdoc-modal-head"><div><strong id="attachmentMetadataTitle">Edit Attachment Card</strong><div class="modal-subtitle">Change the NaviWriter label without renaming the original file.</div></div><button id="closeAttachmentMetadataBtn" type="button">×</button></div><div class="text-input-modal-body"><label class="field-label">Display title<input id="attachmentDisplayTitleInput" type="text" maxlength="180"/></label><label class="field-label">Description<textarea id="attachmentDescriptionInput" rows="4" maxlength="600"></textarea></label><div class="modal-actions"><button class="navi-button-secondary" id="cancelAttachmentMetadataBtn" type="button">Cancel</button><button class="primary-action navi-button-primary" id="saveAttachmentMetadataBtn" type="button">Save Changes</button></div></div></section></div>
+<div class="modal-backdrop hidden" id="retainedSourceViewerModal"><section class="retained-source-viewer" role="dialog" aria-modal="true" aria-labelledby="retainedSourceViewerTitle"><header><div><strong id="retainedSourceViewerTitle">Retained Source</strong><small id="retainedSourceViewerMeta"></small></div><div class="retained-source-actions"><button id="retainedSourcePrevPageBtn" type="button" title="Previous page">‹</button><label class="retained-source-page-control"><input id="retainedSourcePageInput" type="number" min="1" value="1" aria-label="Page number"/><span id="retainedSourcePageCount">/ 1</span></label><button id="retainedSourceNextPageBtn" type="button" title="Next page">›</button><button id="retainedSourceZoomOutBtn" type="button">−</button><span id="retainedSourceZoomLabel">100%</span><button id="retainedSourceZoomInBtn" type="button">+</button><button id="retainedSourceFitBtn" type="button">Fit Width</button><button id="retainedSourceRotateBtn" type="button">Rotate</button><button id="promoteRetainedSourceBtn" type="button">Add to Documents</button><button id="downloadRetainedSourceBtn" type="button">Download original</button><button id="closeRetainedSourceViewerBtn" type="button">×</button></div></header><div class="retained-source-stage" id="retainedSourceStage"><div class="empty-note">Choose a retained source.</div></div></section></div>
+<script src="js/navi-dialogs.js?v=20261004-dialog-pass-v1"></script>
+<script src="js/storage.js?v=20260930-reader-final-v4"></script>
+<script src="js/imported-media.js?v=rted-media-v1"></script>
+<script src="js/assets.js?v=20260930-reader-annotations-v1"></script>
+<script src="js/viewer-asset-hydration.js?v=20261001-docx-view-v3"></script>
+<script src="js/native-container.js?v=20260930-reader-annotations-v1"></script>
+<script src="js/export.js?v=20260930-reader-annotations-v1"></script>
+<script src="js/document-tree.js?v=20261002-precise-move-v1"></script>
+<script src="js/semantic-export.js?v=phase-b7"></script>
+<script src="js/docx-export-v1.js?v=20260930-cover-workflow-v9"></script>
+<script src="js/themes.js?v=20260912-structural-gutters"></script>
+<script src="js/editor.js?v=20260927-image-stability-v1"></script>
+<script src="js/writing-scope.js?v=20261001-writing-scope-v1"></script>
+<script src="js/writing-history.js?v=20260928-workspace-ux-v1"></script>
+<script src="js/multi-goals.js?v=20261001-writing-scope-v1"></script>
+<script src="js/diagnostics.js?v=20260930-reader-final-v4"></script>
+<script src="js/app.js?v=20261102-maint2"></script>
+<script src="js/reader.js?v=20261001-reader-shell-v4-6"></script>
+<script src="js/reader-annotations.js?v=20261001-reader-shell-v4-4"></script>
+<script src="js/reader-ocr.js?v=20260930-reader-final-v4"></script>
+<script src="js/reader-refinement.js?v=20260930-reader-final-v4"></script>
+<script src="js/vendor/officeparser/officeparser-buffer.js?v=20260924"></script>
+<script src="js/import/officeparser-adapter.js?v=20260927-adapter-v2"></script>
+<script src="js/import-studio.js?v=20260929-unified-viewer-modes-v1"></script>
+<script src="js/document-import.js?v=20260929-unified-viewer-modes-v1"></script>
+<script src="js/vendor/tesseract/tesseract.min.js"></script>
+<script src="js/tesseract-phcode-bridge.js?v=20260923-phcode-core"></script>
+<script src="js/pdf-ocr-import.js?v=20261002-monotonic-progress-v1"></script>
+<script src="../../editor-compat.js" defer></script><script src="js/phase-b6-runtime.js?build=c14"></script>
+<script src="js/mobile-documents-header.js?v=9"></script><script type="module" src="js/phase-e-intents.js?build=f123"></script></body>
+</html>

@@ -1,0 +1,14 @@
+NaviOS Phase C.5 validation
+
+PASS: C.4 expanded-video overrides removed
+PASS: TV-mode-only bottom transport and gutter removal
+PASS: selected season included in visible-cache identity
+PASS: Queue Visible consumes selectedShowItems for an open show
+PASS: noncritical warnings auto-dismiss after 6.5 seconds
+PASS: app errors post to the shell and persist for NaviStatus
+PASS: root THIRD-PARTY-NOTICES.md and LICENSES/ index
+PASS: license texts for hls.js, jsmediatags, music-metadata, JSZip, Mammoth, PDF.js, officeparser, Tiptap, ProseMirror, Tesseract.js, Tesseract.js Core, and tessdata
+PASS: every notice license path exists
+PASS: vendor SHA-256 inventory
+PASS: all JavaScript syntax
+PASS: canonical project verification

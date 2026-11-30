@@ -1,0 +1,15 @@
+/* Phase C.6 definitive TV-mode geometry. Loaded last to outrank every theme/layout sheet. */
+html:has(body.tvMode),body.tvMode{overflow:hidden!important;background:#000!important}
+body.tvMode .player{position:fixed!important;inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important;display:grid!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;transform:none!important;translate:none!important;z-index:2147483000!important;padding:8px 10px!important;border-radius:12px!important}
+body.tvMode #leftGutter,body.tvMode #rightGutter,body.tvMode [id$="Gutter"],body.tvMode .resizeGutter,body.tvMode .resizeGutter::before,body.tvMode .resizeGutter::after{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;min-width:0!important;max-width:0!important;border:0!important;outline:0!important;box-shadow:none!important;pointer-events:none!important}
+body.tvMode #leftPane,body.tvMode #rightPane,body.tvMode .workspaceRail,body.tvMode .workspaceToolbar{display:none!important}
+body.tvMode .main{display:block!important;position:fixed!important;inset:0!important;margin:0!important;padding:0!important}
+body.tvMode #midPane{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:0!important;border:0!important;background:#000!important}
+body.tvMode #videoStage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0 0 86px!important;box-sizing:border-box!important;border:0!important;outline:0!important;border-radius:0!important;resize:none!important;background:#000!important}
+body.tvMode #videoStage video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;outline:0!important;background:#000!important}
+/* Phase C.6.1: TV mode owns the bottom edge; mobile workspace switchers are irrelevant here. */
+body.tvMode .mobileNav{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;transform:none!important}
+@media(max-width:719px){
+ body.tvMode .player{bottom:max(10px,env(safe-area-inset-bottom))!important;left:8px!important;right:8px!important}
+ body.tvMode #videoStage{padding-bottom:82px!important}
+}

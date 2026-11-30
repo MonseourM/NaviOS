@@ -1,0 +1,42 @@
+{
+  "options": {
+    "allow": "GET,PROPFIND,OPTIONS,PUT",
+    "dav": "1,2"
+  },
+  "listing": {
+    "entries": [
+      {
+        "url": "https://dav-fixture.example/dav/sample.txt",
+        "name": "sample.txt",
+        "displayName": "sample.txt",
+        "folder": false,
+        "size": 7,
+        "type": "",
+        "modified": "",
+        "etag": "\"fixture-v1\""
+      }
+    ],
+    "quota": {},
+    "saved": 1792623162334
+  },
+  "profiles_in_storage": [],
+  "requests": [
+    {
+      "method": "OPTIONS",
+      "auth": "Bearer fixture-token",
+      "referer": null
+    },
+    {
+      "method": "PROPFIND",
+      "auth": "Bearer fixture-token",
+      "referer": null
+    },
+    {
+      "method": "OPTIONS",
+      "auth": null,
+      "referer": null
+    }
+  ],
+  "traversal_rejected": "Remote path is outside the connection root.",
+  "header_override_rejected": "Authentication headers are managed by the connection."
+}

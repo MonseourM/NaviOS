@@ -1,0 +1,6 @@
+from pathlib import Path
+import json,sys
+root=Path(__file__).resolve().parents[2];p=root/'public/apps/navipack';app=(p/'js/app.js').read_text();html=(p/'index.html').read_text();css=(p/'css/app.css').read_text();tar=(p/'js/tar-manager.js').read_text();nav=(root/'public/navispace.js').read_text();v=json.loads((root/'public/versions.json').read_text());sw=(root/'public/sw.js').read_text()
+checks={'formats in contract':all(x in app for x in ['value="tar"','value="tar.gz"','value="tgz"','value="gz"']),'TAR create/open':'createTar' in tar and 'openTar' in tar,'PAX long paths':'PaxHeader' in tar and 'paxRecord' in tar,'GZIP streams':'CompressionStream' in tar and 'DecompressionStream' in tar,'TARGZ composition':'createTarGz' in tar and 'openTarGz' in tar,'archive intake':all(x in html for x in ['.tar','.tar.gz','.tgz','.gz']),'safe paths':'Unsafe TAR path' in tar,'responsive header':'@media(max-width:760px)' in css and 'overflow-x:auto' in css,'versions JSON':v.get('navicode')=='0.11.0' and v.get('navipack')=='0.15.0','versions cards':'NaviCode' in nav and 'NaviPack' in nav,'open buttons':'Open NaviCode' in nav and 'Open NaviPack' in nav,'offline TAR':'tar-manager.js' in sw}
+for n,x in checks.items():print(('PASS' if x else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

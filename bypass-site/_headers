@@ -1,0 +1,8 @@
+/*
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+/config.js
+  Cache-Control: no-cache

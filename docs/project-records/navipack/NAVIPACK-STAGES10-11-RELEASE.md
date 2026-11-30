@@ -1,0 +1,2 @@
+# NaviPack Stages 10–11
+Added NaviWriter and NaviPlayer regression presets with required-file, source-marker, worker, forbidden-network, and hash evidence. Added bounded IndexedDB recovery checkpoints, saved build history, a resizable live build-log drawer, presets/recovery dialogs, autosave checkpoints, and keyboard shortcuts. Static preset results are explicitly evidence layers, not claims of rendered behavior.

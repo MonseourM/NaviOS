@@ -1,0 +1,1 @@
+export default class DisabledTransport{constructor(){globalThis.__naviStopTransport?.();this.ready=true}async init(){}async request(){throw Error('NaviBypass disconnected')}connect(){throw Error('NaviBypass disconnected')}}

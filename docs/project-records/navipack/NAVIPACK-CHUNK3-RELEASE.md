@@ -1,0 +1,2 @@
+# NaviPack Chunk 3 Inspector
+Added read-only project detection, entry candidates and user selection, HTML/CSS/JavaScript dependency extraction, directed graph and table, structured diagnostics, missing/external/dynamic/unreferenced dependencies, duplicates, artifacts, cycles, root escape, case mismatch/collision, duplicate HTML IDs/inclusion, invalid JSON, bounded JavaScript syntax checks, source-map references, and single-file incompatibility warnings.

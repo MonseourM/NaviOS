@@ -1,0 +1,17 @@
+{
+  "name": "navibypass-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "ws": "8.18.3",
+    "ipaddr.js": "2.3.0"
+  }
+}

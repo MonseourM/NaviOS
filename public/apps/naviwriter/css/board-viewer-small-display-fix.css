@@ -1,0 +1,57 @@
+/* NaviWriter maintenance 2026-11-02: board-retained viewer isolation and narrow-display collision prevention. */
+#retainedSourceViewerModal:not(.hidden){position:fixed!important;inset:0!important;display:grid!important;place-items:center!important;width:100vw!important;height:100dvh!important;margin:0!important;padding:clamp(8px,2vw,24px)!important;box-sizing:border-box!important;transform:none!important;contain:layout paint!important;z-index:2147483000!important;background:rgba(8,9,12,.74)!important;overflow:hidden!important}
+#retainedSourceViewerModal>.retained-source-viewer,#retainedSourceViewerModal>.navi-reader-expanded{position:relative!important;inset:auto!important;grid-column:1!important;grid-row:1!important;width:min(1180px,100%)!important;max-width:1180px!important;height:min(820px,100%)!important;max-height:100%!important;margin:0!important;transform:none!important;translate:none!important;box-sizing:border-box!important;overflow:hidden!important}
+#retainedSourceViewerModal .retained-source-stage{display:grid!important;grid-template-columns:minmax(0,1fr)!important;place-items:start center!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:auto!important;overscroll-behavior:contain!important}
+#retainedSourceViewerModal .retained-source-content{grid-column:1!important;justify-self:center!important;max-width:100%!important;margin-inline:auto!important;transform-origin:top center!important}
+#retainedSourceViewerModal .retained-source-stage>img.retained-source-content{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;object-fit:contain!important}
+#retainedSourceViewerModal .retained-source-head-v4{min-width:0!important}
+#retainedSourceViewerModal .retained-source-head-v4>div:first-child{min-width:0!important}
+#retainedSourceViewerModal #retainedSourceViewerTitle{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#retainedSourceViewerModal .retained-source-controls-v4{min-width:0!important;max-width:100%!important}
+@media(max-width:900px){
+ #retainedSourceViewerModal:not(.hidden){padding:6px!important}
+ #retainedSourceViewerModal>.retained-source-viewer,#retainedSourceViewerModal>.navi-reader-expanded{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:12px!important}
+ #retainedSourceViewerModal .retained-source-head-v4{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:9px!important}
+ #retainedSourceViewerModal .retained-source-controls-v4{display:flex!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;padding:0 0 3px!important}
+ #retainedSourceViewerModal .retained-source-controls-v4>*{flex:0 0 auto!important}
+ #retainedSourceViewerModal .retained-source-stage{padding:8px!important}
+}
+@media(max-width:620px){
+ /* Tool strips scroll instead of colliding or shrinking actions into illegibility. */
+ .toolbar,.board-mode-bar,.reference-document-toolbar,.split-reference-toolbar,.navi-reader-bar,.retained-source-actions,.documents-header-actions,.documents-controls{max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;scrollbar-width:thin!important;overscroll-behavior-inline:contain!important}
+ .toolbar>*,.board-mode-bar>*,.reference-document-toolbar>*,.split-reference-toolbar>*,.navi-reader-bar>*,.retained-source-actions>*,.documents-header-actions>*,.documents-controls>*{flex:0 0 auto!important}
+ .menu,.popover,.dropdown-menu,[role="menu"]{max-width:min(92vw,360px)!important;max-height:min(70dvh,560px)!important;overflow:auto!important;overscroll-behavior:contain!important}
+ .modal-backdrop:not(.hidden)>section,.modal-backdrop:not(.hidden)>div[role="dialog"]{max-width:calc(100vw - 12px)!important;max-height:calc(100dvh - 12px)!important}
+}
+
+/* Maintenance v2: preserve the compact dialog composition at compact-laptop widths.
+   The prior 900 px rule expanded the reader to 100% and recreated the reported failure. */
+#retainedSourceViewerModal:not(.hidden){padding:clamp(10px,3.5vw,58px)!important}
+#retainedSourceViewerModal>.retained-source-viewer{
+ width:min(1180px,88vw)!important;
+ height:min(820px,82dvh)!important;
+ max-width:88vw!important;
+ max-height:82dvh!important;
+ grid-template-rows:auto auto minmax(0,1fr)!important;
+ border:1px solid color-mix(in srgb,var(--text) 65%,var(--line))!important;
+ border-radius:18px!important;
+ box-shadow:0 28px 80px rgba(0,0,0,.52)!important;
+}
+#retainedSourceViewerModal>.retained-source-viewer>header{grid-row:1!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:14px 16px 10px!important}
+#retainedSourceViewerModal>.retained-source-viewer>.navi-reader-chrome{grid-row:2!important;min-height:46px!important}
+#retainedSourceViewerModal>.retained-source-viewer>.retained-source-stage{grid-row:3!important;min-height:0!important}
+#retainedSourceViewerModal .retained-source-controls-v4{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important;width:100%!important}
+#retainedSourceViewerModal .retained-source-stage{place-items:start center!important;padding:12px 18px 18px!important}
+#retainedSourceViewerModal .retained-source-content{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:0 auto!important;transform-origin:top center!important}
+/* Fix-width mode in the compact dialog should fit the whole source, not inflate to stage width. */
+#retainedSourceViewerModal .retained-source-stage>img.retained-source-content{max-width:calc(100% - 24px)!important;max-height:calc(100% - 24px)!important}
+@media(max-width:900px){
+ #retainedSourceViewerModal:not(.hidden){padding:10px!important}
+ #retainedSourceViewerModal>.retained-source-viewer{width:min(760px,94vw)!important;height:min(720px,88dvh)!important;max-width:94vw!important;max-height:88dvh!important;border-radius:14px!important}
+ #retainedSourceViewerModal>.retained-source-viewer>header{padding:11px!important}
+ #retainedSourceViewerModal .retained-source-controls-v4{justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important}
+}
+@media(max-width:620px){
+ #retainedSourceViewerModal:not(.hidden){padding:4px!important}
+ #retainedSourceViewerModal>.retained-source-viewer{width:calc(100vw - 8px)!important;height:calc(100dvh - 8px)!important;max-width:none!important;max-height:none!important;border-radius:11px!important}
+}

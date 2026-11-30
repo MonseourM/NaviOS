@@ -1,0 +1,6 @@
+# NaviCode J.3 operator guide
+A conforming backend may be implemented over Coder, Eclipse Che, Kubernetes pods, rootless Podman/Docker, or Firecracker microVMs. The frontend does not require a particular orchestrator. Production minimums are: OIDC identity, separate-origin TLS gateway, isolated workspace identity, durable per-user volume, quotas, origin-checked WebSockets, reverse-proxied previews, secret vault integration, structured audit logging, backups and deletion.
+
+Suggested starter profile: 1 vCPU, 1 GiB RAM, 64 PIDs, 5 GiB disk, one workspace per user, 30-minute idle suspension, 7-day stopped-workspace warning and operator-defined deletion. Use immutable Node 20 and Python 3.12 images initially. Disable outbound network by default or document allowed registries/hosts. Never mount `/var/run/docker.sock`; never use a privileged workspace container.
+
+Before declaring compatibility, run the conformance suite, test two distinct users cannot access each other's workspace IDs, test path/symlink escape, stale ETags, expired/reused socket and upload tickets, oversized bodies, output floods, terminal disconnects, revocation, quota exhaustion, preview authorization, backup restore and deletion.

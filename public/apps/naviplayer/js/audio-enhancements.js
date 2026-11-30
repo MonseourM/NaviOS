@@ -1,0 +1,7 @@
+import {state,saveSettings} from './state.js';
+const PRESETS={flat:[0,0,0,0,0,0,0,0,0,0],bass:[6,5,3,1,0,-1,-1,0,1,2],vocal:[-2,-1,0,2,4,4,3,1,0,-1],bright:[-2,-1,0,1,2,3,4,5,5,4],warm:[4,3,2,1,0,0,-1,-1,-2,-2],night:[2,2,1,0,-1,-2,-2,-1,0,1]};
+const FREQUENCIES=[31,62,125,250,500,1000,2000,4000,8000,16000];
+export function audioSettings(){state.settings.audioBalance??=0;state.settings.eqPreset??='flat';state.settings.eqBands??=[...PRESETS.flat];return{boost:state.settings.volumeBoost||1,leveling:state.settings.volumeLeveling||'off',balance:Number(state.settings.audioBalance)||0,preset:state.settings.eqPreset,bands:[...(state.settings.eqBands||PRESETS.flat)]};}
+export function setAudioSetting(key,value){if(key==='audioBalance')value=Math.max(-1,Math.min(1,Number(value)));if(key==='eqPreset'){state.settings.eqPreset=value;state.settings.eqBands=[...(PRESETS[value]||PRESETS.flat)];}else if(key==='eqBands')state.settings.eqBands=value.map(v=>Math.max(-12,Math.min(12,Number(v)||0)));else state.settings[key]=value;saveSettings();window.dispatchEvent(new CustomEvent('naviplayer-audio-settings'));}
+export function resetAudioSettings(){Object.assign(state.settings,{volumeBoost:1,volumeLeveling:'off',audioBalance:0,eqPreset:'flat',eqBands:[...PRESETS.flat]});saveSettings();window.dispatchEvent(new CustomEvent('naviplayer-audio-settings'));}
+export function equalizerPresets(){return PRESETS;} export function equalizerFrequencies(){return FREQUENCIES;}

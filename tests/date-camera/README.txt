@@ -1,0 +1,1 @@
+Recorded regression results from this implementation session. Test scripts require Python aiohttp/playwright and a Chromium headless executable. Their paths target the original isolated test environment and must be adapted to a local test checkout. Test records contain synthetic fixtures, not user data.

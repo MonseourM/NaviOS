@@ -1,0 +1,269 @@
+[
+  {
+    "test": "startup",
+    "result": []
+  },
+  {
+    "test": "mounted",
+    "result": {
+      "tote": 1,
+      "photos": 1,
+      "name": "NaviPhotos"
+    }
+  },
+  {
+    "test": "errors",
+    "result": []
+  },
+  {
+    "test": "tiles",
+    "result": 3
+  },
+  {
+    "test": "viewer",
+    "result": 1
+  },
+  {
+    "test": "metadata",
+    "result": {
+      "id": "6870f515-db0c-419c-9705-9845cf91895f",
+      "title": "Golden Study",
+      "caption": "Local caption test",
+      "keywords": [
+        "gold",
+        "research"
+      ],
+      "updated": 1792592707105
+    }
+  },
+  {
+    "test": "editor preview",
+    "result": {
+      "width": 200,
+      "height": 200
+    }
+  },
+  {
+    "test": "recipe",
+    "result": {
+      "id": "6870f515-db0c-419c-9705-9845cf91895f",
+      "title": "Golden Study",
+      "caption": "Local caption test",
+      "keywords": [
+        "gold",
+        "research"
+      ],
+      "updated": 1792592707830,
+      "recipe": {
+        "rotation": 90,
+        "flip": false,
+        "brightness": 120,
+        "contrast": 100,
+        "saturation": 100,
+        "grayscale": 0,
+        "sepia": 0,
+        "crop": {
+          "x": 18.75,
+          "y": 0,
+          "w": 62.5,
+          "h": 100
+        },
+        "width": 0,
+        "height": 0
+      },
+      "recipeSourceModified": 1792592704854
+    }
+  },
+  {
+    "test": "original unchanged",
+    "result": true
+  },
+  {
+    "test": "rendered dimensions",
+    "result": {
+      "width": 200,
+      "height": 200,
+      "size": 1665
+    }
+  },
+  {
+    "test": "keyword search",
+    "result": 1
+  },
+  {
+    "test": "favorites",
+    "result": 1
+  },
+  {
+    "test": "album",
+    "result": [
+      {
+        "id": "dabb9c69-4e3c-403e-bc01-b725cae7d7d3",
+        "name": "Studies",
+        "ids": [
+          "6870f515-db0c-419c-9705-9845cf91895f"
+        ],
+        "smart": false,
+        "query": "",
+        "media": "all",
+        "favorites": false,
+        "created": 1792592709470
+      }
+    ]
+  },
+  {
+    "test": "duplicates",
+    "result": 2
+  },
+  {
+    "test": "dup footer",
+    "result": "2 items in exact-byte duplicate groups. No files were deleted."
+  },
+  {
+    "test": "trash count",
+    "result": 1
+  },
+  {
+    "test": "restored",
+    "result": true
+  },
+  {
+    "test": "tote pins",
+    "result": 2
+  },
+  {
+    "test": "clipboard read",
+    "result": [
+      {
+        "id": "64af055a-a5b0-4cbc-88b9-710b947c4fec",
+        "owner": "default",
+        "created": 1792592711549,
+        "pinned": false,
+        "label": "clipboard sample",
+        "kind": "text",
+        "text": "clipboard sample",
+        "source": "Explicit clipboard read",
+        "signature": "text:clipboard sample"
+      }
+    ]
+  },
+  {
+    "test": "clipboard write",
+    "result": "clipboard sample"
+  },
+  {
+    "test": "checkbox defaults",
+    "result": false
+  },
+  {
+    "test": "checks before submit",
+    "result": {
+      "capture": true,
+      "persist": true
+    }
+  },
+  {
+    "test": "clipboard settings",
+    "result": {
+      "capture": true,
+      "persist": true,
+      "limit": 5,
+      "retentionHours": 24
+    }
+  },
+  {
+    "test": "retention count",
+    "result": 6
+  },
+  {
+    "test": "password excluded",
+    "result": true
+  },
+  {
+    "test": "errors before reload",
+    "result": []
+  },
+  {
+    "test": "reload clips",
+    "result": 6
+  },
+  {
+    "test": "reload albums",
+    "result": 1
+  },
+  {
+    "test": "reload metadata",
+    "result": 1
+  },
+  {
+    "test": "photo bounds 800",
+    "result": {
+      "width": 782,
+      "scroll": 782,
+      "sidebar": 189
+    }
+  },
+  {
+    "test": "photo bounds 375",
+    "result": {
+      "width": 357,
+      "scroll": 357,
+      "sidebar": 53
+    }
+  },
+  {
+    "test": "photo bounds 1440",
+    "result": {
+      "width": 1422,
+      "scroll": 1422,
+      "sidebar": 189
+    }
+  },
+  {
+    "test": "multiline snippet",
+    "result": true
+  },
+  {
+    "test": "image clipboard",
+    "result": true
+  },
+  {
+    "test": "legacy shelf icon",
+    "result": "not present in current dock; Tote app entry used"
+  },
+  {
+    "test": "JPEG export to Files",
+    "result": true
+  },
+  {
+    "test": "smart album match",
+    "result": 1
+  },
+  {
+    "test": "slideshow active",
+    "result": true
+  },
+  {
+    "test": "slideshow stopped",
+    "result": true
+  },
+  {
+    "test": "compare two",
+    "result": 2
+  },
+  {
+    "test": "session cleared on reload",
+    "result": true
+  },
+  {
+    "test": "cleanup",
+    "result": {
+      "photos": 0,
+      "tote": 0
+    }
+  },
+  {
+    "test": "errors final",
+    "result": []
+  }
+]

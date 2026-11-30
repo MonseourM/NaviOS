@@ -1,0 +1,2 @@
+# NaviPack Expansion B1
+Added locally bundled BZIP2 1.0.1/bzip2 1.0.8 and lzma-wasm 1.0.7 engines, BZIP2/TAR.BZ2/XZ/TAR.XZ creation and extraction, a shared transferable module Worker, format-specific UI, 1 GiB memory/output limit, 200:1 expansion-ratio protection, storage preflight reuse, cancellation by Worker termination, and interoperability fixtures. Node tooling now declares scoped ESM boundaries and targets Node 20 LTS through current 26.

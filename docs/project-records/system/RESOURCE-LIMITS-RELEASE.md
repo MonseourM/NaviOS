@@ -1,0 +1,2 @@
+# Central Resource Limits
+Added Settings → Resource Limits with Safe, Balanced, High and Custom policy behavior; per-app NaviPack, NaviCode and Files overrides; device/storage estimates; policy export/import/reset; and non-overridable security invariants. NaviPack build preflight and NaviCode large-document admission consume the centralized policy. Files exposes audited batch/preview policy values for current and subsequent file operations.

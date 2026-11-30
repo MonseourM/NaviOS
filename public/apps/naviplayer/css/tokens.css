@@ -1,0 +1,34 @@
+/* Design tokens, theme palettes, and density scales */
+:root{--bg:#0e1116;--panel:#13171d;--panel2:#1c222b;--panel3:#242b35;--line:#303844;--text:#f4f5f7;--muted:#abb3c0;--accent:#8b5cf6;--accent2:#c4b5fd;--soft:#2b2146;--danger:#ff7979;--row:76px;--space:10px;--control-height:38px;--control-font:14px;--control-pad-x:11px;--panel-radius:12px;--button-radius:9px;--left-width:300px;--right-width:400px;--gutter:12px;--library-upper-height:auto;--range-track:16px;--range-thumb:10px;--wallpaper-image:none;--wallpaper-blur:8px;--wallpaper-brightness:.75;--wallpaper-tint:.3}
+body[data-color-mode="light"]{--bg:#f5f6f8;--panel:#fff;--panel2:#f0f2f5;--panel3:#e8ebef;--line:#d2d7de;--text:#1e232b;--muted:#667085;--soft:#eee8ff;--danger:#b42318}
+body[data-theme="purple"]{--accent:#8b5cf6;--accent2:#c4b5fd;--soft:#2b2146}body[data-theme="midnight"]{--accent:#38bdf8;--accent2:#7dd3fc;--soft:#102f46}body[data-theme="pastel"]{--accent:#f472b6;--accent2:#fbcfe8;--soft:#43263d}body[data-theme="forest"]{--accent:#34d399;--accent2:#86efac;--soft:#15372f}body[data-theme="rose"]{--accent:#fb7185;--accent2:#fda4af;--soft:#45252d}body[data-theme="terminal"]{--accent:#4ade80;--accent2:#86efac;--soft:#13351f;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}body[data-theme="vlc"]{--accent:#f59e0b;--accent2:#fcd34d;--soft:#452f0d}
+body[data-density="compact"]{--row:58px;--space:6px;--control-height:32px;--control-font:12px;--control-pad-x:8px;--panel-radius:9px;--range-track:12px;--range-thumb:8px}body[data-density="comfortable"]{--row:76px;--space:10px;--control-height:38px;--control-font:14px;--control-pad-x:11px;--panel-radius:12px;--range-track:16px;--range-thumb:10px}body[data-density="roomy"]{--row:90px;--space:14px;--control-height:44px;--control-font:16px;--control-pad-x:14px;--panel-radius:15px;--range-track:18px;--range-thumb:12px}body[data-density="cinema"]{--row:84px;--space:12px;--control-height:42px;--control-font:15px;--control-pad-x:13px;--panel-radius:14px;--range-track:18px;--range-thumb:12px}
+body.compactRows{--row:58px}
+
+body[data-theme="blue"]{--accent:#3b82f6;--accent2:#93c5fd;--soft:#172554}body[data-theme="cyan"]{--accent:#06b6d4;--accent2:#67e8f9;--soft:#164e63}body[data-theme="green"]{--accent:#22c55e;--accent2:#86efac;--soft:#14532d}body[data-theme="amber"]{--accent:#f59e0b;--accent2:#fcd34d;--soft:#451a03}body[data-theme="orange"]{--accent:#f97316;--accent2:#fdba74;--soft:#431407}body[data-theme="red"]{--accent:#ef4444;--accent2:#fca5a5;--soft:#450a0a}
+
+:root{--panel-opacity:.96;--menu-opacity:.98;--window-opacity:.98;--card-opacity:.96;--footer-opacity:.98;--control-opacity:1;--video-w:360px;--video-h:220px}
+
+/* v12.12 global density no longer has Compact. */
+body[data-density="compact"]{--row:76px;--space:10px;--control-height:38px;--control-font:14px;--control-pad-x:11px;--panel-radius:12px;--range-track:16px;--range-thumb:10px}
+body.compactRows{--row:inherit}
+
+/* v12.13.6 density now scales current shell chrome, not Library cards. */
+body[data-density="comfortable"]{--nav-pad:8px;--toolbar-pad:8px;--context-pad:10px;--footer-size:72px;--tab-gap:6px;--tool-pad:14px}
+body[data-density="roomy"]{--nav-pad:12px;--toolbar-pad:11px;--context-pad:14px;--footer-size:82px;--tab-gap:9px;--tool-pad:18px}
+body[data-density="cinema"]{--nav-pad:10px;--toolbar-pad:10px;--context-pad:13px;--footer-size:78px;--tab-gap:8px;--tool-pad:17px}
+.middleLibraryNav{padding:var(--nav-pad)!important}
+.workspaceToolbar{padding:var(--toolbar-pad)!important}
+.contextTabs{gap:var(--tab-gap)!important;padding:var(--context-pad)!important}
+.contextPage{padding:var(--context-pad)!important}
+.toolDialogBody{padding:var(--tool-pad)!important}
+
+/* v12.15.4 final Metadata state and toolbar ownership. */
+body .libraryUpper .workspaceToolbar{display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;grid-template-rows:auto!important;align-items:center!important;justify-content:stretch!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important}
+body .libraryUpper .workspaceToolbarLeft,body .libraryUpper .workspaceToolbarRight{display:flex!important;align-items:center!important;gap:6px!important;width:max-content!important;min-width:max-content!important;max-width:none!important;flex:none!important}
+body .libraryUpper .workspaceToolbarLeft{grid-column:1!important;justify-self:start!important}
+body .libraryUpper .workspaceToolbar>.workspaceSummary{grid-column:2!important;justify-self:stretch!important;min-width:0!important;width:auto!important;text-align:left!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+body .libraryUpper .workspaceToolbarRight{grid-column:3!important;justify-self:end!important;margin-left:0!important}
+body .libraryUpper .workspaceToolbarLeft>button,body .libraryUpper .workspaceToolbarRight>button{display:inline-flex!important;flex:0 0 auto!important;visibility:visible!important;opacity:1!important}
+body .libraryUpper .workspaceToolbar::after,body .libraryUpper .workspaceToolbar>.toolbarSpacer{display:none!important;content:none!important}
+@media(max-width:720px){body .libraryUpper .workspaceToolbar{grid-template-columns:max-content minmax(32px,1fr) max-content!important}body .libraryUpper .workspaceToolbar>.workspaceSummary{font-size:11px!important}}

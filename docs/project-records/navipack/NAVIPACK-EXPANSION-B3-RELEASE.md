@@ -1,0 +1,2 @@
+# NaviPack Expansion B3
+Added optional 7z creation, integrity testing, opening/extraction, AES-256 passwords and header encryption, solid-mode control, and low-memory/balanced/maximum profiles. The locally bundled 7z-wasm 1.2.0 / 7-Zip 24.09 engine is never instantiated until the user explicitly confirms the heavy-resource warning for 7z intake or export. All operations run in a dedicated transferable Worker with cancellation, 1 GiB limits, 200:1 bomb protection, safe-path checks, and preflight reuse.

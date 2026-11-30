@@ -1,0 +1,2 @@
+# NaviPack Expansion B2
+Added lazy Worker-isolated RAR4/RAR5 extraction using node-unrar-js 2.0.2 and official UnRAR WASM, password retry, Unicode/solid archive support, path/size/ratio validation, and conversion by loading validated entries into the Bundle workspace then selecting any supported output format. RAR creation is absent. The chosen engine explicitly lacks multi-volume support, so volume archives are detected and rejected with a precise message.

@@ -1,0 +1,12 @@
+NaviOS Phase G/H validation
+
+PASS: all 17 manual categories
+PASS: required article field schema
+PASS: local search and contextual deep links
+PASS: global Local / Connected / Limited / Offline / Error states
+PASS: eight independent Phase H subsystem rows
+PASS: unconfigured distinguished from unreachable
+PASS: bounded health checks with success evidence
+PASS: NaviStatus panel and global pill integration
+PASS: all project JavaScript syntax
+PASS: canonical project verification

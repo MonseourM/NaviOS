@@ -1,0 +1,1 @@
+const MAX=200,entries=[];export function record(action,detail={}){entries.unshift({time:new Date().toISOString(),action,detail:{...detail,token:undefined,password:undefined,secret:undefined}});entries.splice(MAX)}export function list(){return structuredClone(entries)}export function exportLog(){return JSON.stringify({schema:'navicode-remote-audit@1',entries:list()},null,2)}

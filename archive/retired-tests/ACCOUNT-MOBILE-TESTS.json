@@ -1,0 +1,146 @@
+{
+  "375": {
+    "file_roundtrip": {
+      "name": "MobileFile.txt",
+      "text": "Mobile file roundtrip"
+    },
+    "writer": {
+      "profile": "default",
+      "viewport": 373,
+      "scrollWidth": 373,
+      "textLength": 493,
+      "stats": {
+        "version": "42.0.0",
+        "database": "NaviWriterDB",
+        "documents": 1,
+        "currentDocumentId": "1d4e24ab-5337-46f3-8f82-3dc4487f4015"
+      },
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 740,
+        "inside": true
+      }
+    },
+    "player": {
+      "profile": "default",
+      "viewport": 373,
+      "scrollWidth": 373,
+      "textLength": 273,
+      "stats": {
+        "version": "12.16.0",
+        "database": "ndlite-v8-data",
+        "media": 0,
+        "queue": 0
+      },
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 740,
+        "inside": true
+      }
+    },
+    "lock_screen": 1,
+    "locked_file_api": "Sign in before using the workspace.",
+    "unlock": true,
+    "errors": []
+  },
+  "390": {
+    "file_roundtrip": {
+      "name": "MobileFile.txt",
+      "text": "Mobile file roundtrip"
+    },
+    "writer": {
+      "profile": "default",
+      "viewport": 388,
+      "scrollWidth": 388,
+      "textLength": 493,
+      "stats": {
+        "version": "42.0.0",
+        "database": "NaviWriterDB",
+        "documents": 1,
+        "currentDocumentId": "d50d3ab5-5eaf-49f8-85b1-23279b4f6b96"
+      },
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "inside": true
+      }
+    },
+    "player": {
+      "profile": "default",
+      "viewport": 388,
+      "scrollWidth": 388,
+      "textLength": 273,
+      "stats": {
+        "version": "12.16.0",
+        "database": "ndlite-v8-data",
+        "media": 0,
+        "queue": 0
+      },
+      "window": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "inside": true
+      }
+    },
+    "lock_screen": 1,
+    "locked_file_api": "Sign in before using the workspace.",
+    "unlock": true,
+    "errors": []
+  },
+  "768": {
+    "file_roundtrip": {
+      "name": "MobileFile.txt",
+      "text": "Mobile file roundtrip"
+    },
+    "writer": {
+      "profile": "default",
+      "viewport": 766,
+      "scrollWidth": 766,
+      "textLength": 493,
+      "stats": {
+        "version": "42.0.0",
+        "database": "NaviWriterDB",
+        "documents": 1,
+        "currentDocumentId": "81d582a2-330f-4446-821c-eb7012b3aec6"
+      },
+      "window": {
+        "x": 0,
+        "y": 70,
+        "w": 768,
+        "h": 560,
+        "inside": true
+      }
+    },
+    "player": {
+      "profile": "default",
+      "viewport": 766,
+      "scrollWidth": 766,
+      "textLength": 286,
+      "stats": {
+        "version": "12.16.0",
+        "database": "ndlite-v8-data",
+        "media": 0,
+        "queue": 0
+      },
+      "window": {
+        "x": 0,
+        "y": 97,
+        "w": 768,
+        "h": 560,
+        "inside": true
+      }
+    },
+    "lock_screen": 1,
+    "locked_file_api": "Sign in before using the workspace.",
+    "unlock": true,
+    "errors": []
+  }
+}

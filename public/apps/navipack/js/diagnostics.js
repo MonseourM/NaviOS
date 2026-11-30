@@ -1,0 +1,1 @@
+let serial=0;export function diagnostic({severity='warning',category,file='',line=null,column=null,message,evidence='',remedy=''}){return{id:`NP-${String(++serial).padStart(4,'0')}`,severity,category,file,line,column,message,evidence,remedy,suppressed:false}}export function count(list){return list.reduce((a,d)=>(a[d.severity]=(a[d.severity]||0)+1,a),{})}

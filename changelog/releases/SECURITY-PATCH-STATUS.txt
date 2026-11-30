@@ -1,0 +1,8 @@
+NaviOS targeted security patch, 2026-10-22
+PARTIAL HARDENING, NOT A SECURITY CERTIFICATION.
+Changes: photo/album metadata ownership filtering, locked/context-changed read rejection, queued-write context checks, transactional cross-workspace overwrite rejection, workspace metadata deletion; camera/microphone permission recheck after asynchronous request with stream shutdown on denial; canonical shell SVG renderer and icon-name fallback; service-worker cache version and stale shell-cache cleanup.
+Legacy untagged metadata remains Main/default. No destructive migration.
+Verified: six focused Chromium metadata assertions passed (visibility, overwrite denial, tagging, locked reads, deletion, preservation). Initial modified JavaScript syntax checks passed. Additional icon regression checks were attempted; their final output was unavailable, so they are not claimed as passed. Media permission race fix was code-reviewed, not exercised with physical hardware.
+Not completed: separate-origin workspace architecture, encryption/key lifecycle, all app database isolation, cookies/cache/worker/login separation, full Web Storage property virtualization, complete credential/SSRF/XSS/dependency audit, production HTTPS/load tests, physical-device/all-browser regressions. Same-origin raw database access and exported low-level APIs remain cooperative, not an adversarial boundary. This patch is not suitable evidence of confidential-data security.
+The user message ended at 'the big finality'; no unspecified finality changes were made.
+Back up existing data before testing. Static package does not deploy or change a running backend.

@@ -1,0 +1,246 @@
+[
+  {
+    "test": "startup",
+    "result": {
+      "date": 1,
+      "camera": 1,
+      "tote": 1,
+      "names": [
+        "NaviCamera",
+        "NaviDate",
+        "NaviTote"
+      ]
+    }
+  },
+  {
+    "test": "errors",
+    "result": []
+  },
+  {
+    "test": "saved event",
+    "result": [
+      {
+        "title": "Weekly study",
+        "start": "2026-10-21T09:00",
+        "end": "2026-10-21T10:00",
+        "calendar": "personal",
+        "zone": "America/Chicago",
+        "allDay": false,
+        "repeat": {
+          "freq": "weekly",
+          "interval": 1,
+          "until": "",
+          "count": 4,
+          "weekdays": [
+            3
+          ]
+        },
+        "reminder": 15,
+        "busy": "busy",
+        "location": "",
+        "notes": "",
+        "url": "",
+        "attendees": "",
+        "freq": "weekly",
+        "interval": "1",
+        "weekday": "3",
+        "until": "",
+        "count": "4",
+        "attachments": [],
+        "id": "8a5ecf74-09b4-473e-966a-3887c08514e3",
+        "exceptions": [],
+        "modified": 1792596014085
+      }
+    ]
+  },
+  {
+    "test": "recurrence",
+    "result": [
+      {
+        "day": "2026-10-21",
+        "start": 1792591200000
+      },
+      {
+        "day": "2026-10-28",
+        "start": 1793196000000
+      },
+      {
+        "day": "2026-11-04",
+        "start": 1793804400000
+      },
+      {
+        "day": "2026-11-11",
+        "start": 1794409200000
+      }
+    ]
+  },
+  {
+    "test": "DST gap rejection",
+    "result": "That local time does not exist in this time zone (daylight-saving transition). Choose another time."
+  },
+  {
+    "test": "exception count",
+    "result": 3
+  },
+  {
+    "test": "ICS roundtrip",
+    "result": {
+      "imported": 1,
+      "warnings": []
+    }
+  },
+  {
+    "test": "ICS warning",
+    "result": {
+      "imported": 0,
+      "warnings": [
+        "Skipped event: Unsupported recurrence rule fields"
+      ]
+    }
+  },
+  {
+    "test": "view day",
+    "result": "date-content view-day"
+  },
+  {
+    "test": "view week",
+    "result": "date-content view-week"
+  },
+  {
+    "test": "view month",
+    "result": "date-content view-month"
+  },
+  {
+    "test": "view year",
+    "result": "date-content view-year"
+  },
+  {
+    "test": "view agenda",
+    "result": "date-content view-agenda"
+  },
+  {
+    "test": "calendar count",
+    "result": 3
+  },
+  {
+    "test": "tasks journal",
+    "result": {
+      "tasks": [
+        {
+          "id": "34fedde7-ef3e-447e-8391-8de2a281aea4",
+          "title": "Finish draft",
+          "due": "2026-10-21",
+          "priority": "low",
+          "done": false
+        }
+      ],
+      "journal": {
+        "2026-10-21": {
+          "note": "Review test",
+          "reviewed": true,
+          "rating": "",
+          "modified": 1792596016968
+        }
+      }
+    }
+  },
+  {
+    "test": "camera started",
+    "result": {
+      "stream": true,
+      "settings": {
+        "aspectRatio": 1.7777777777777777,
+        "deviceId": "d17e10fa456e597e0457f800d34275fb39eb000598401c1861c921cb73e35242",
+        "exposureMode": "manual",
+        "exposureTime": 50,
+        "focusDistance": 50,
+        "focusMode": "manual",
+        "frameRate": 20,
+        "groupId": "1becf5a5131b3ec93ac44f824f5ea24dd3602d1334fd57afd0a1bb6731236674",
+        "height": 720,
+        "resizeMode": "none",
+        "width": 1280
+      }
+    }
+  },
+  {
+    "test": "photo saved",
+    "result": [
+      {
+        "name": "Photo-2026-10-21T15-20-19-675Z.jpg",
+        "size": 18744
+      }
+    ]
+  },
+  {
+    "test": "burst count",
+    "result": 4
+  },
+  {
+    "test": "document saved",
+    "result": true
+  },
+  {
+    "test": "paused",
+    "result": "paused"
+  },
+  {
+    "test": "video saved",
+    "result": [
+      {
+        "name": "Video-2026-10-21T15-20-32-751Z.webm",
+        "size": 121628,
+        "type": "video/webm;codecs=vp8"
+      }
+    ]
+  },
+  {
+    "test": "cancel no extra photo",
+    "result": 4
+  },
+  {
+    "test": "privacy stop",
+    "result": true
+  },
+  {
+    "test": "close cleanup",
+    "result": {
+      "states": [
+        "ended"
+      ],
+      "mounted": 0
+    }
+  },
+  {
+    "test": "date width 800",
+    "result": {
+      "width": 782,
+      "scroll": 782
+    }
+  },
+  {
+    "test": "date width 375",
+    "result": {
+      "width": 357,
+      "scroll": 357
+    }
+  },
+  {
+    "test": "date width 1440",
+    "result": {
+      "width": 1422,
+      "scroll": 1422
+    }
+  },
+  {
+    "test": "persistence",
+    "result": {
+      "events": 2,
+      "tasks": 1
+    }
+  },
+  {
+    "test": "errors final",
+    "result": []
+  }
+]

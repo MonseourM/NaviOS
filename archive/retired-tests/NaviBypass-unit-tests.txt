@@ -1,0 +1,15 @@
+[32m✔ public address guard blocks local, reserved and mapped private IPs [90m(9.053768ms)[39m[39m
+[32m✔ destination denies nonallowlisted hosts and non-web ports [90m(2.252278ms)[39m[39m
+[32m✔ time reservations and byte counters persist and UTC windows reset [90m(13.39039ms)[39m[39m
+[32m✔ origin and access-key authorization fail closed [90m(118.325167ms)[39m[39m
+[32m✔ server closes socket on expiry and reconnect does not reset daily time [90m(254.70876ms)[39m[39m
+[32m✔ byte limit closes the relay even without browser countdown [90m(23.840168ms)[39m[39m
+[32m✔ one-time ticket cannot be replayed; explicit delete closes active session [90m(75.322216ms)[39m[39m
+[34mℹ tests 7[39m
+[34mℹ suites 0[39m
+[34mℹ pass 7[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 13555.784092[39m

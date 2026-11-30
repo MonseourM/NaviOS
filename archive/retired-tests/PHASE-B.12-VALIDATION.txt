@@ -1,0 +1,12 @@
+NaviOS Phase B.12 validation
+
+PASS: navi://status handled by the core shell router
+PASS: diagnostics renderer exported through window.NaviDiagnostics
+PASS: ineffective window.renderPage monkey patch removed
+PASS: native Settings button event bound before early return
+PASS: status toolbar/address-bar suppression remains route-scoped
+PASS: changed shell assets use Phase B.12 cache revisions
+PASS: service-worker cache generation advanced
+PASS: Phase B.11 diagnostic collectors and report export preserved
+PASS: JavaScript syntax for every project JavaScript file
+PASS: canonical project structure and metadata verification

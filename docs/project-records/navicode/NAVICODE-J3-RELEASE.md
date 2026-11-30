@@ -1,0 +1,2 @@
+# NaviCode J.3 frontend and protocol reference
+Added a dormant bring-your-own-backend remote mode with strict endpoint validation, authenticated capability negotiation, operator/region/limit disclosure, workspace lifecycle, remote file access, ETags, explicit two-stage local upload consent, preview-port listing, terminal ticketing, session audit export and local/remote mode labeling. Added an OpenAPI contract, nonexecuting conformance backend, threat model and operator guide. No production execution backend is claimed or bundled.

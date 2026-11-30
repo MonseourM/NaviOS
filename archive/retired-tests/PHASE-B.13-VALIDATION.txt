@@ -1,0 +1,13 @@
+NaviOS Phase B.13 validation
+
+PASS: NaviStatus live app naming
+PASS: NaviStatus Settings section and launch button
+PASS: NaviStatus diagnostic heading and shell tooltip
+PASS: navi://status route and status app identifier preserved
+PASS: desktop Documents controls use 18 px horizontal padding
+PASS: desktop document list uses 18 px horizontal padding
+PASS: desktop title, actions, search, and folder filter spacing repaired
+PASS: compact and mobile selectors untouched by the B.13 patch
+PASS: shell, service-worker, iframe, and stylesheet cache revisions advanced
+PASS: JavaScript syntax for every project JavaScript file
+PASS: canonical project structure and metadata verification

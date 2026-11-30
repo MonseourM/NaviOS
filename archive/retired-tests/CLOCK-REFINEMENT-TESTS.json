@@ -1,0 +1,53 @@
+{
+  "keyboard_drag": {
+    "before": {
+      "x": 255,
+      "y": 595,
+      "width": 930,
+      "height": 293
+    },
+    "after": {
+      "x": 355,
+      "y": 425,
+      "width": 930,
+      "height": 293
+    },
+    "moved": true
+  },
+  "key_after_drag": "a",
+  "drag_after_layout": true,
+  "volume_window_not_created": true,
+  "volume_size": {
+    "x": 1019.1875,
+    "y": 768,
+    "width": 280,
+    "height": 58
+  },
+  "volume_saved": 37,
+  "volume_escape_closed": true,
+  "clock_tabs": [
+    "Alarm",
+    "World clock",
+    "Stopwatch",
+    "Timer"
+  ],
+  "sound_hidden": true,
+  "sound_open": true,
+  "alarm_cards": 1,
+  "alarm_switch": "false",
+  "alarm_edited": "Morning edited",
+  "lap_count": 1,
+  "timer_ring": 1,
+  "world_count": 3,
+  "dock_dropdowns": 0,
+  "dock_chips": 5,
+  "account_lane": "end",
+  "order": [
+    "launch",
+    "apps",
+    "account",
+    "volume",
+    "clock"
+  ],
+  "errors": []
+}

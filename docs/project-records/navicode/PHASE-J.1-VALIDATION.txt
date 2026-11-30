@@ -1,0 +1,19 @@
+NaviCode J.1 Foundation validation
+=================================
+PASS - supplied .zip.txt validated as a ZIP and extracted without archive errors
+PASS - NaviCode JavaScript parses with node --check
+PASS - NaviOS shell app.js parses with node --check
+PASS - service worker parses with node --check
+PASS - NaviCode HTML parses with Python html.parser
+PASS - application registration and navi://code route contract
+PASS - File Broker and NaviFS integration contract
+PASS - offline core includes NaviCode HTML, CSS, and JavaScript
+PASS - restrictive preview sandbox contract
+PASS - recovery bounded to 20 checkpoints
+PASS - no fetch, XMLHttpRequest, WebSocket, CDN, or remote dependency in NaviCode runtime
+PARTIAL - existing Phase E File Broker contract passed canonical record, stable IDs, states, retry/cancel, collisions, intent API, exports, compact UI, and loading; it reported pre-existing player bridge and worker marker failures
+PASS - canonical project verification after removal of macOS metadata
+
+NOT RUN - real Chromium browser smoke test. Playwright is installed but its browser executable is absent, and the isolated environment cannot download it.
+NOT RUN - Firefox, Safari, iOS/iPadOS, Android, or physical-device validation.
+BASELINE NOTE - existing phase-gh-contract reported pre-existing player bridge and worker failures. These are outside NaviCode files and were not modified.

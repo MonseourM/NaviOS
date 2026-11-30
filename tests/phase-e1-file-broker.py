@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+r=Path(__file__).resolve().parents[1]; b=(r/'public/file-broker.js').read_text(); css=(r/'public/file-broker.css').read_text(); p=(r/'public/apps/naviplayer/js/phase-e-intents.js').read_text(); w=(r/'public/apps/naviwriter/js/phase-e-intents.js').read_text(); idx=(r/'public/index.html').read_text(); sw=(r/'public/sw.js').read_text()
+checks={'canonical record':all(x in b for x in ['createdAt','modifiedAt','workspaceId','ownerApp','storage']), 'stable IDs':'crypto.randomUUID()' in b, 'states':all(x in b for x in ['queued','reading','validating','storing','complete','failed','cancelled']), 'retry cancel':all(x in b for x in ['function cancel','async function retry','data-retry','data-cancel']), 'collisions':all(x in b for x in ['keep-both','replace','cancel']), 'intent API':'window.NaviOS.files' in b and 'async function open' in b, 'exports':all(x in b for x in ["destination==='download'",'targetApp','URL.revokeObjectURL']), 'player bridge':'navios-file-intent' in p and 'importFiles' in p, 'writer bridge':'naviwriter-file-intent' in w, 'compact UI':'font-size:10px' in css and '@media(max-width:620px)' in css, 'loaded':'file-broker.js?v=e1' in idx and 'file-broker.css?v=e1' in idx, 'worker':'navios-phase-e1-20261101' in sw}
+for n,v in checks.items():print(('PASS' if v else 'FAIL'),n)
+if not all(checks.values()):sys.exit(1)

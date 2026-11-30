@@ -1,0 +1,15 @@
+NaviOS Phase C.2 validation
+
+PASS: duration-aware watched threshold
+PASS: pause/ended/background/pagehide progress flush contract
+PASS: abortable waveform listeners and timers
+PASS: 96 MB waveform decode guard
+PASS: caption language inference and URL teardown
+PASS: visible compact persistence warning and NaviStatus event
+PASS: four source-state classifications
+PASS: unavailable-source playback guard
+PASS: HLS engine/native capability gates and deterministic failure
+PASS: duplicate filename queue/playlist/resume identity fixture
+PASS: standard and WebKit fullscreen paths
+PASS: every NaviPlayer JavaScript module passes syntax checking
+PASS: canonical project verification

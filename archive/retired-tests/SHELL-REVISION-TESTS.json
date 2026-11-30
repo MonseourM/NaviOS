@@ -1,0 +1,79 @@
+{
+  "startup_errors": [],
+  "desktop_icons": 0,
+  "drawer_menu": "NaviWriter\nOpen\nAdd to NaviTote\nOpen new window\nPin to dock\nDock settings",
+  "tote_pins": [
+    {
+      "id": "0ba1407e-714f-4959-91bf-366ba9a214cb",
+      "app": "writer",
+      "url": null,
+      "title": "NaviWriter"
+    }
+  ],
+  "tote_pin_cards": 1,
+  "tote_logo": "icons/navitote.svg",
+  "home_idle_mutations": 0,
+  "home_same": true,
+  "sleep_placeholder": 1,
+  "reload_wakes": true,
+  "button_wakes": true,
+  "bookmarks_top": {
+    "width": 848,
+    "windowWidth": 850,
+    "direction": "row",
+    "parent": "window focused nav-browser-window gate-window nav-vertical",
+    "links": 1
+  },
+  "bookmarks_bottom": {
+    "next": "window-status",
+    "y": 616
+  },
+  "bookmarks_hidden": "none",
+  "snap_menu": 1,
+  "snap_stays_open": 1,
+  "snap_left": {
+    "x": 8,
+    "y": 8,
+    "w": 708,
+    "h": 884
+  },
+  "web_panels": [
+    {
+      "id": "web-18e590d9-f6c4-4ea8-b49b-06b334659713",
+      "title": "Example panel",
+      "url": "https://example.com/"
+    }
+  ],
+  "web_panel_frame": 1,
+  "drawer_edges": {
+    "left": {
+      "edge": "left",
+      "x": 76,
+      "y": 357,
+      "w": 540,
+      "h": 527
+    },
+    "right": {
+      "edge": "right",
+      "x": 804,
+      "y": 357,
+      "w": 540,
+      "h": 527
+    },
+    "top": {
+      "edge": "top",
+      "x": 16,
+      "y": 76,
+      "w": 540,
+      "h": 527
+    },
+    "bottom": {
+      "edge": "bottom",
+      "x": 16,
+      "y": 281,
+      "w": 540,
+      "h": 527
+    }
+  },
+  "errors": []
+}

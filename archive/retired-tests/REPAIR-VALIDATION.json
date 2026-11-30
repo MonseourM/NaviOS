@@ -1,0 +1,24 @@
+{
+  "syntaxChecks": {
+    "file-store.js": true,
+    "account-policies.js": true,
+    "navi-picker.js": true,
+    "workspace-integration.js": true,
+    "note-tables.js": true,
+    "rich-notes.js": true,
+    "navinotes-pro.js": true,
+    "sw.js": true
+  },
+  "manifestMissingAssets": [],
+  "functionalTests": "passed for documented fixtures",
+  "offlineEmbeddedApps": "passed",
+  "policySizeCheck": "5 GiB size metadata accepted; not a real multi-gigabyte stress test",
+  "liveCloudflareDeployment": "not performed",
+  "physicalMobileDevices": "not tested",
+  "otherBrowsers": "not tested",
+  "allImportFormats": "not exhaustively tested",
+  "knownWarnings": [
+    "Writer Tiptap duplicate underline extension warning; no captured page errors in these tests",
+    "Browser storage and codec constraints remain"
+  ]
+}

@@ -1,0 +1,6 @@
+NaviOS packaging retry
+
+NaviOS-Cloudflare.zip contains the static public site with index.html at the ZIP root, plus bundled NaviWriter and NaviPlayer assets. It does not include or deploy the optional Express proxy backend.
+NaviOS-Source.zip contains the full project with public/ and optional server sources.
+
+Validation: modified JavaScript passed node --check; root index.html local asset references exist; both ZIP archives passed CRC integrity checks. Previous browser smoke checks are preserved in POLISH-TEST-RESULTS.json in the source archive. Grammarly extension popovers and system autocorrect behavior have not been verified on the user's device.

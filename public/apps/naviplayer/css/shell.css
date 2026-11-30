@@ -1,0 +1,68 @@
+/* Application shell and dedicated resize gutters */
+.app{height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;z-index:1}
+.top{display:flex;gap:var(--space);align-items:center;padding:8px 10px;background:color-mix(in srgb,var(--panel) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.main{display:grid;grid-template-columns:minmax(520px,1fr) var(--gutter) var(--right-width);gap:0;min-height:0;padding:var(--space)}
+.pane{background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--line);border-radius:var(--panel-radius);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.12);min-height:0;min-width:0}
+.mid,.contextPanel{width:auto!important;min-width:0;max-width:none;resize:none!important}
+.mid{display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative}.contextPanel{display:flex;flex-direction:column}
+.paneHead{display:flex;justify-content:space-between;align-items:center;padding:var(--space);border-bottom:1px solid var(--line)}
+.scroll{overflow:auto}.actions #summary{margin-right:auto;align-self:center}.status{padding:9px 12px;border-top:1px solid var(--line)}
+.resizeGutter{position:relative;touch-action:none;user-select:none;outline:none;z-index:8}.resizeGutter.vertical{cursor:col-resize}.resizeGutter.vertical::after{content:"";position:absolute;width:1px;inset:0 auto 0 50%;transform:translateX(-50%);background:var(--line);transition:background .12s}.resizeGutter.vertical:hover::after,.resizeGutter.vertical:focus-visible::after,.resizeGutter.vertical.dragging::after{background:var(--accent)}.libraryUpper{min-height:0;overflow:visible}.rowsWrap{min-height:120px;position:relative}.exitTvModeBtn{display:none;position:absolute;top:16px;right:16px;z-index:60;background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(12px);border-color:var(--accent)}body.tvMode .exitTvModeBtn{display:block!important}
+.mobileNav{display:none}
+body.hasWallpaper::before{content:"";position:fixed;inset:-40px;background-image:var(--wallpaper-image);background-size:cover;background-position:center;filter:blur(var(--wallpaper-blur)) brightness(var(--wallpaper-brightness));transform:scale(1.05);z-index:0}body.hasWallpaper::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,var(--wallpaper-tint));z-index:0;pointer-events:none}
+
+.toolDialog{position:fixed;z-index:120;width:min(520px,calc(100vw - 24px));max-height:min(680px,calc(100vh - 24px))}.toolDialogHead{cursor:move;touch-action:none}.toolDialog.hidden{display:none!important}
+.toolDialog{contain:layout paint}.toolDialogHead{overflow:hidden}.toolDialogHead:first-child{border-top-left-radius:inherit;border-top-right-radius:inherit}
+
+.toolDialog{isolation:isolate}
+.status{align-self:end}.contextSubtabs{display:flex;gap:5px;padding:6px 8px;border-bottom:1px solid var(--line);overflow-x:auto}.contextSubtabs button{flex:1;min-width:max-content}.contextSubtabs button.active{background:var(--soft);border-color:var(--accent)}
+
+.mid{display:flex!important;flex-direction:column}.libraryUpper{flex:0 0 auto}.collectionBrowser,.rowsWrap{flex:1 1 auto;min-height:0}.status{flex:0 0 auto;margin-top:auto}
+
+html,body{height:100dvh;overflow:hidden}.app{height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr) 72px}.main{height:100%;min-height:0}.pane{background:color-mix(in srgb,var(--panel) calc(var(--panel-opacity)*100%),transparent)}.resizeGutter{width:12px;z-index:20}.resizeGutter::before{content:"";position:absolute;inset:0 -5px}.status{position:relative;z-index:4;background:color-mix(in srgb,var(--panel) 96%,transparent)}body.hideBranding .workspaceBrand{display:none}.browseHistory{display:flex;gap:3px}.browseHistory button{width:30px;padding:0}.toolDialog{background:color-mix(in srgb,var(--panel) calc(var(--window-opacity)*100%),transparent)}
+
+.resizeGutter{width:14px!important;z-index:35}.resizeGutter::before{inset:0 -7px!important}.resizeGutter.vertical::after{width:2px!important;border-radius:999px}.main{grid-template-columns:minmax(560px,1fr) 14px var(--right-width)}
+
+.toolDialog{z-index:600!important}.ctx{z-index:700!important}
+
+.mid{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important}.libraryUpper{grid-row:1}.collectionBrowser,.rowsWrap{grid-row:2;min-height:0}.status{grid-row:3;margin-top:0!important}.selectionToolbar,.seasonJumpBar{position:absolute;left:0;right:0;top:auto;z-index:25}
+/* v12.10.5 zoom-safe shell */
+:root{--live-vh:100dvh}
+html,body{height:100%;min-height:0;overflow:hidden}
+.app{height:var(--live-vh);min-height:0;grid-template-rows:minmax(0,1fr) 72px;overflow:hidden}
+.main{height:100%;min-height:0;overflow:hidden}
+.mid,.contextPanel{height:100%;min-height:0;overflow:hidden}
+.mid{grid-template-rows:auto auto auto minmax(0,1fr) auto!important}
+.libraryUpper{grid-row:1!important;min-height:0}
+.selectionToolbar{grid-row:2!important;position:relative!important;inset:auto!important}
+.seasonJumpBar{grid-row:3!important;position:sticky!important;top:0!important;inset:auto!important;z-index:28!important;min-height:44px;max-height:52px}
+.rowsWrap{grid-row:4!important;min-height:0!important;overflow:auto!important}
+.status{grid-row:5!important;min-height:40px}
+
+/* v12.11 authoritative shell */
+html,body{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}.app{height:100dvh!important;min-height:0!important;display:grid!important;grid-template-rows:minmax(0,1fr) 72px!important;overflow:hidden!important}.main{height:auto!important;min-height:0!important;overflow:hidden!important}.mid{height:100%!important;min-height:0!important;display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) 40px!important;align-content:stretch!important;overflow:hidden!important}.libraryUpper{grid-row:1!important;min-height:0!important}.selectionToolbar{grid-row:2!important;position:relative!important}.seasonJumpBar{grid-row:3!important;position:relative!important;top:auto!important;inset:auto!important;z-index:28!important}.rowsWrap{grid-row:4!important;height:100%!important;min-height:0!important;overflow:auto!important;align-self:stretch!important}.status{grid-row:5!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;align-self:end!important;position:relative!important;z-index:32!important;background:color-mix(in srgb,var(--panel) 98%,transparent)!important}.videoStage{grid-row:auto!important}
+
+/* v12.11.1 strict viewport/status ownership */
+html,body{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+.app{height:100dvh!important;min-height:0!important;display:grid!important;grid-template-rows:minmax(0,1fr) 72px!important;overflow:hidden!important}
+.main{height:100%!important;min-height:0!important;overflow:hidden!important}
+.mid{height:100%!important;min-height:0!important;display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) 40px!important;overflow:hidden!important;align-content:stretch!important}
+.libraryUpper{grid-row:1!important;min-height:0!important}.selectionToolbar{grid-row:2!important;position:relative!important}.seasonJumpBar{grid-row:3!important}.rowsWrap{grid-row:4!important;height:100%!important;min-height:0!important;overflow:auto!important}.status{grid-row:5!important;position:relative!important;inset:auto!important;align-self:end!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;padding:8px 12px!important;z-index:40!important;background:color-mix(in srgb,var(--panel) 100%,transparent)!important;border-top:1px solid var(--line)!important}
+.contextPanel{height:100%!important;min-height:0!important}
+
+/* v12.12 shell ownership: status can never climb into content. */
+html,body{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+.app{height:100dvh!important;display:grid!important;grid-template-rows:minmax(0,1fr) 72px!important;overflow:hidden!important}
+.main{height:100%!important;min-height:0!important;overflow:hidden!important}
+.mid{display:grid!important;grid-template-rows:auto auto minmax(0,1fr) 40px!important;height:100%!important;min-height:0!important;overflow:hidden!important;position:relative!important}
+.libraryUpper{grid-row:1!important;min-height:0!important;overflow:visible!important}
+.selectionToolbar{grid-row:2!important;position:relative!important;inset:auto!important}
+.selectionToolbar.hidden{display:none!important}
+.rowsWrap{grid-row:3!important;height:100%!important;min-height:0!important;overflow:auto!important;align-self:stretch!important}
+.status{grid-row:4!important;position:relative!important;inset:auto!important;align-self:end!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;padding:8px 12px!important;z-index:45!important;background:var(--panel)!important;border-top:1px solid var(--line)!important}
+.contextPanel{height:100%!important;min-height:0!important}
+
+/* v12.14.1 workspace controller is authoritative over legacy shell geometry. */
+body[data-workspace-layout="desktop"] .mid,
+body[data-workspace-layout="compact"] .mid{display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) 40px!important}
+body[data-workspace-layout="mobile"] .mid{display:flex!important;flex-direction:column!important}

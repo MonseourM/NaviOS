@@ -1,0 +1,1 @@
+Targeted Chromium validation. Final runs completed without page errors. See GATE-NOTES-TEST-RESULTS.json and NAVIGATE-NAVINOTES-UPGRADE.md for tested paths and limitations. Networking, cloud sync and full browser/notes product parity are not certified.

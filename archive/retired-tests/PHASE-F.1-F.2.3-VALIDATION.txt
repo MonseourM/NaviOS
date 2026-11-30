@@ -1,0 +1,13 @@
+NaviOS Phase F.1/F.2.3 validation
+
+PASS: NaviPlayer Phase E bridge imports library.js loadFiles
+PASS: library.js exports async loadFiles
+PASS: broken importFiles named import removed
+PASS: NaviWriter Phase E bridge syntax and event contract
+PASS: NaviWriter Phase E bridge remains loaded
+PASS: title bar includes compact Hide this app window bar control
+PASS: hidden title bar retains reveal control
+PASS: both actions persist app-specific Settings preference
+PASS: changed-module JavaScript syntax
+PASS: canonical project verification
+PASS: macOS metadata cleanup

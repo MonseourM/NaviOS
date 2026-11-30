@@ -1,0 +1,16 @@
+{
+  "profile": "connected",
+  "snapshotProxy": {
+    "enabled": true,
+    "endpoint": "REPLACE_WITH_HTTPS_ENDPOINT"
+  },
+  "hostedBrowser": {
+    "enabled": true,
+    "endpoint": "REPLACE_WITH_HTTPS_ENDPOINT"
+  },
+  "naviBypass": {
+    "enabled": true,
+    "origin": "REPLACE_WITH_SEPARATE_HTTPS_ORIGIN",
+    "wispEndpoint": "REPLACE_WITH_WSS_ENDPOINT"
+  }
+}

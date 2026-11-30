@@ -1,0 +1,314 @@
+[
+  {
+    "path": "css/app.css",
+    "status": "identical",
+    "standalone_size": 716495,
+    "navios_size": 716495
+  },
+  {
+    "path": "css/editor.css",
+    "status": "identical",
+    "standalone_size": 22019,
+    "navios_size": 22019
+  },
+  {
+    "path": "css/naviwriter-import-v2.css",
+    "status": "identical",
+    "standalone_size": 22761,
+    "navios_size": 22761
+  },
+  {
+    "path": "css/naviwriter-polish-modal-fixed.css",
+    "status": "identical",
+    "standalone_size": 22675,
+    "navios_size": 22675
+  },
+  {
+    "path": "css/naviwriter-polish.css",
+    "status": "identical",
+    "standalone_size": 8157,
+    "navios_size": 8157
+  },
+  {
+    "path": "css/phase-b-fixes.css",
+    "status": "navios-only",
+    "standalone_size": null,
+    "navios_size": 19957
+  },
+  {
+    "path": "css/reader.css",
+    "status": "identical",
+    "standalone_size": 36156,
+    "navios_size": 36156
+  },
+  {
+    "path": "css/themes.css",
+    "status": "identical",
+    "standalone_size": 4415,
+    "navios_size": 4415
+  },
+  {
+    "path": "index.html",
+    "status": "different",
+    "standalone_size": 88267,
+    "navios_size": 88584
+  },
+  {
+    "path": "js/app.js",
+    "status": "different",
+    "standalone_size": 708525,
+    "navios_size": 711017
+  },
+  {
+    "path": "js/assets.js",
+    "status": "identical",
+    "standalone_size": 7509,
+    "navios_size": 7509
+  },
+  {
+    "path": "js/diagnostics.js",
+    "status": "identical",
+    "standalone_size": 17130,
+    "navios_size": 17130
+  },
+  {
+    "path": "js/document-import.js",
+    "status": "identical",
+    "standalone_size": 39902,
+    "navios_size": 39902
+  },
+  {
+    "path": "js/document-tree.js",
+    "status": "identical",
+    "standalone_size": 11488,
+    "navios_size": 11488
+  },
+  {
+    "path": "js/docx-export-v1.js",
+    "status": "identical",
+    "standalone_size": 19971,
+    "navios_size": 19971
+  },
+  {
+    "path": "js/editor.js",
+    "status": "identical",
+    "standalone_size": 50126,
+    "navios_size": 50126
+  },
+  {
+    "path": "js/export-tree-preview.js",
+    "status": "different",
+    "standalone_size": 5315,
+    "navios_size": 5289
+  },
+  {
+    "path": "js/export.js",
+    "status": "different",
+    "standalone_size": 33144,
+    "navios_size": 33168
+  },
+  {
+    "path": "js/import-studio.js",
+    "status": "identical",
+    "standalone_size": 12997,
+    "navios_size": 12997
+  },
+  {
+    "path": "js/import/officeparser-adapter.js",
+    "status": "identical",
+    "standalone_size": 8234,
+    "navios_size": 8234
+  },
+  {
+    "path": "js/imported-media.js",
+    "status": "identical",
+    "standalone_size": 11733,
+    "navios_size": 11733
+  },
+  {
+    "path": "js/multi-goals.js",
+    "status": "identical",
+    "standalone_size": 11656,
+    "navios_size": 11656
+  },
+  {
+    "path": "js/native-container.js",
+    "status": "identical",
+    "standalone_size": 3792,
+    "navios_size": 3792
+  },
+  {
+    "path": "js/navi-dialogs.js",
+    "status": "identical",
+    "standalone_size": 4153,
+    "navios_size": 4153
+  },
+  {
+    "path": "js/pdf-adapter.js",
+    "status": "identical",
+    "standalone_size": 10387,
+    "navios_size": 10387
+  },
+  {
+    "path": "js/pdf-ocr-import.js",
+    "status": "identical",
+    "standalone_size": 51839,
+    "navios_size": 51839
+  },
+  {
+    "path": "js/phase-b4-runtime.js",
+    "status": "navios-only",
+    "standalone_size": null,
+    "navios_size": 2218
+  },
+  {
+    "path": "js/reader-annotations.js",
+    "status": "identical",
+    "standalone_size": 13604,
+    "navios_size": 13604
+  },
+  {
+    "path": "js/reader-ocr.js",
+    "status": "identical",
+    "standalone_size": 5869,
+    "navios_size": 5869
+  },
+  {
+    "path": "js/reader-refinement.js",
+    "status": "identical",
+    "standalone_size": 5073,
+    "navios_size": 5073
+  },
+  {
+    "path": "js/reader.js",
+    "status": "identical",
+    "standalone_size": 31788,
+    "navios_size": 31788
+  },
+  {
+    "path": "js/semantic-export.js",
+    "status": "identical",
+    "standalone_size": 34493,
+    "navios_size": 34493
+  },
+  {
+    "path": "js/storage.js",
+    "status": "identical",
+    "standalone_size": 20095,
+    "navios_size": 20095
+  },
+  {
+    "path": "js/tesseract-phcode-bridge.js",
+    "status": "identical",
+    "standalone_size": 3158,
+    "navios_size": 3158
+  },
+  {
+    "path": "js/themes.js",
+    "status": "different",
+    "standalone_size": 5293,
+    "navios_size": 5428
+  },
+  {
+    "path": "js/tiptap-adapter.js",
+    "status": "identical",
+    "standalone_size": 32150,
+    "navios_size": 32150
+  },
+  {
+    "path": "js/vendor/jszip.min.js",
+    "status": "identical",
+    "standalone_size": 97630,
+    "navios_size": 97630
+  },
+  {
+    "path": "js/vendor/mammoth.browser.min.js",
+    "status": "identical",
+    "standalone_size": 636579,
+    "navios_size": 636579
+  },
+  {
+    "path": "js/vendor/navitiptap.bundle.js",
+    "status": "identical",
+    "standalone_size": 502685,
+    "navios_size": 502685
+  },
+  {
+    "path": "js/vendor/officeparser/officeparser-browser.mjs",
+    "status": "identical",
+    "standalone_size": 6622267,
+    "navios_size": 6622267
+  },
+  {
+    "path": "js/vendor/officeparser/officeparser-buffer.js",
+    "status": "identical",
+    "standalone_size": 5247,
+    "navios_size": 5247
+  },
+  {
+    "path": "js/vendor/pdf.min.js",
+    "status": "identical",
+    "standalone_size": 320004,
+    "navios_size": 320004
+  },
+  {
+    "path": "js/vendor/pdf.worker.min.js",
+    "status": "identical",
+    "standalone_size": 1087212,
+    "navios_size": 1087212
+  },
+  {
+    "path": "js/vendor/tesseract/tessdata/eng.traineddata.gz",
+    "status": "identical",
+    "standalone_size": 2952873,
+    "navios_size": 2952873
+  },
+  {
+    "path": "js/vendor/tesseract/tesseract-core-lstm.wasm.min.js",
+    "status": "identical",
+    "standalone_size": 3896777,
+    "navios_size": 3896777
+  },
+  {
+    "path": "js/vendor/tesseract/tesseract-core.js",
+    "status": "identical",
+    "standalone_size": 88967,
+    "navios_size": 88967
+  },
+  {
+    "path": "js/vendor/tesseract/tesseract-core.wasm",
+    "status": "identical",
+    "standalone_size": 3449168,
+    "navios_size": 3449168
+  },
+  {
+    "path": "js/vendor/tesseract/tesseract.min.js",
+    "status": "identical",
+    "standalone_size": 62961,
+    "navios_size": 62961
+  },
+  {
+    "path": "js/vendor/tesseract/worker.min.js",
+    "status": "identical",
+    "standalone_size": 111307,
+    "navios_size": 111307
+  },
+  {
+    "path": "js/viewer-asset-hydration.js",
+    "status": "identical",
+    "standalone_size": 1098,
+    "navios_size": 1098
+  },
+  {
+    "path": "js/writing-history.js",
+    "status": "identical",
+    "standalone_size": 21758,
+    "navios_size": 21758
+  },
+  {
+    "path": "js/writing-scope.js",
+    "status": "identical",
+    "standalone_size": 547,
+    "navios_size": 547
+  }
+]

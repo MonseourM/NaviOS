@@ -1,0 +1,14 @@
+NaviOS Phase I.2 validation
+
+PASS: native RTCPeerConnection and ordered RTCDataChannel
+PASS: manual offer/answer signaling
+PASS: recursive folder manifest with path safeguards
+PASS: per-file SHA-256 integrity
+PASS: 64 KiB chunks and 8 MiB / 2 MiB backpressure
+PASS: receiver storage estimate and explicit acceptance
+PASS: Keep both / Replace / Skip policies
+PASS: pause / resume / cancel API
+PASS: transfer history and NaviStatus diagnostics
+PASS: offline .navishare package export/import
+PASS: mobile responsive transfer UI
+PASS: JavaScript syntax and canonical project verification

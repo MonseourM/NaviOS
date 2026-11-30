@@ -1,0 +1,2 @@
+f2010cb8d734cac7290a2b27278b30f2bbcd0d354f900173b4cad6b7d46a767a  /mnt/data/.navipack_b3/source/NaviOS/public/apps/navipack/vendor/7z/index.js
+e16c6997e2eaa89575c0dd1f305074be629c3f4d87246244d37fd19debc8a285  /mnt/data/.navipack_b3/source/NaviOS/public/apps/navipack/vendor/7z/7zz.wasm

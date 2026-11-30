@@ -1,0 +1,29 @@
+{
+  "relayTests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "javascriptSyntax": {
+    "server.js": true,
+    "public/backend-connections.js": true,
+    "public/navibypass.js": true,
+    "public/network-client.js": true,
+    "public/app.js": true,
+    "public/remote-browser.js": true,
+    "public/sw.js": true,
+    "public/navi-accounts.js": true,
+    "bypass-site/app.js": true,
+    "bypass-relay/server.mjs": true
+  },
+  "pythonCompile": true,
+  "serviceWorkerManifestMissingAssets": [],
+  "chromiumShellSmoke": {
+    "loadedNaviBackends": true,
+    "capturedPageErrors": []
+  },
+  "fullOfflineBrowserTest": "timed out; not verified",
+  "snapshotRuntimeTests": "blocked by incomplete root dependency installation (cheerio)",
+  "liveDeployment": "not performed",
+  "dockerBuilds": "not performed",
+  "publicWebsiteCompatibility": "not verified"
+}

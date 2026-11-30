@@ -1,0 +1,270 @@
+NaviPack Stage 12 automated test report
+Generated: 2026-11-28T22:48:50Z
+
+=== navipack-bundle-contract.py ===
+PASS: intent field
+PASS: conditional entry
+PASS: auto fallback
+PASS: bundle output
+PASS: bundle bypass compiler
+PASS: deterministic sort
+PASS: inventory
+PASS: checksums
+PASS: build metadata
+PASS: exclusions
+PASS: entry UI disabled
+PASS: bundle controls
+PASS: offline
+PASS
+=== navipack-chunk2-contract.py ===
+PASS: three pane UI
+PASS: file input
+PASS: folder input
+PASS: drop zone
+PASS: zip reader
+PASS: path traversal
+PASS: stable ids
+PASS: sha256
+PASS: metadata
+PASS: text edit
+PASS: binary preview
+PASS: rename move
+PASS: duplicate
+PASS: delete restore undo
+PASS: search sort filter
+PASS: workspace blobs
+PASS: workspace reopen
+PASS: SW assets
+PASS
+=== navipack-chunk3-contract.py ===
+PASS: Inspect enabled
+PASS: entry selection
+PASS: problem graph inventory tabs
+PASS: project detection
+PASS: HTML parsing
+PASS: CSS parsing
+PASS: JS dependencies
+PASS: source maps
+PASS: directed graph
+PASS: cycles
+PASS: missing external dynamic
+PASS: unreferenced artifacts
+PASS: root and case
+PASS: HTML JSON JS diagnostics
+PASS: single file warning
+PASS: diagnostic schema
+PASS: inspection invalidated
+PASS: offline modules
+PASS
+=== navipack-chunk45-contract.py ===
+PASS: build enabled
+PASS: all contract fields
+PASS: saved contracts
+PASS: deterministic canonical
+PASS: CSS nested imports
+PASS: CSS loops
+PASS: CSS URLs
+PASS: CSS media preserved
+PASS: script classification
+PASS: classic order
+PASS: module graph
+PASS: closing script escape
+PASS: syntax validation
+PASS: no blind module concat
+PASS: compiler UI
+PASS: offline compiler
+PASS
+=== navipack-chunk6-contract.py ===
+PASS: asset classes
+PASS: small data URLs
+PASS: medium registry
+PASS: large external
+PASS: base64 chunked
+PASS: worker detection
+PASS: service worker policy
+PASS: Blob workers
+PASS: PDF worker
+PASS: unsupported diagnostics
+PASS: UI asset plan
+PASS: UI worker warnings
+PASS: archive roadmap
+PASS: RAR creation honest
+PASS: offline modules
+PASS
+=== navipack-expansion-b1-contract.py ===
+PASS: formats
+PASS: format controls
+PASS: format controls disabled
+PASS: worker protocol
+PASS: transferables
+PASS: memory limit
+PASS: bomb ratio
+PASS: BZIP retry
+PASS: Node engines
+PASS: ESM scopes
+PASS: version files
+PASS: licenses
+PASS: offline
+PASS
+=== navipack-expansion-b2-contract.py ===
+PASS: RAR intake
+PASS: extraction only
+PASS: password retry
+PASS: conversion guidance
+PASS: worker
+PASS: transferables
+PASS: path safety
+PASS: bomb safeguards
+PASS: volume honest
+PASS: solid metadata
+PASS: license
+PASS: offline
+PASS
+=== navipack-expansion-b3-contract.py ===
+PASS: 7z intake
+PASS: 7z output
+PASS: explicit intake consent
+PASS: explicit export consent
+PASS: never mind
+PASS: lazy worker
+PASS: WASM only worker
+PASS: create open extract test
+PASS: encryption
+PASS: solid controls
+PASS: profiles
+PASS: limits
+PASS: safe paths
+PASS: cancellation
+PASS: integrity before extraction
+PASS: integrity after creation
+PASS: license
+PASS: offline
+PASS: version
+PASS
+=== navipack-formats-ui-versions.py ===
+PASS: formats in contract
+PASS: TAR create/open
+PASS: PAX long paths
+PASS: GZIP streams
+PASS: TARGZ composition
+PASS: archive intake
+PASS: safe paths
+PASS: responsive header
+PASS: versions JSON
+PASS: versions cards
+PASS: open buttons
+PASS: offline TAR
+PASS
+=== navipack-stage1011-contract.py ===
+PASS: writer preset
+PASS: player preset
+PASS: hash evidence
+PASS: network rules
+PASS: checkpoint bound
+PASS: build history
+PASS: autosave
+PASS: log drawer
+PASS: log resizable
+PASS: keyboard shortcuts
+PASS: live region
+PASS: narrow layout
+PASS: offline modules
+PASS
+=== navipack-stage9-contract.py ===
+PASS: bundle package preview
+PASS: no bundle compile error
+PASS: contracts IndexedDB
+PASS: contract save awaits
+PASS: contract load awaits
+PASS: archive spaces accepted
+PASS: ZIP picker reset
+PASS: ZIP alternate MIME
+PASS: estimates
+PASS: OPFS
+PASS: cleanup interruption
+PASS: AES established
+PASS: password confirmation
+PASS: password not saved
+PASS: password cleared
+PASS: encrypted build UI
+PASS: password forwarded
+PASS: transferables
+PASS: worker cleanup
+PASS: offline Stage9
+PASS
+=== navipack-startup-module-gate.py ===
+PASS: app type module
+PASS: zip loads before app
+PASS: app imports valid export manager
+PASS: bind invoked
+PASS: file button action
+PASS: stage action
+PASS: every eagerly reachable NaviPack module parses
+PASS
+=== navipack-stage12-howto.py ===
+PASS: all manual topics
+PASS: RAR honest
+PASS: 7z consent
+PASS: NaviCode unfinished
+PASS: HowTo offline
+PASS
+=== resource-policy-contract.py ===
+PASS: profiles
+PASS: apps
+PASS: central tab
+PASS: settings render
+PASS: script order
+PASS: custom overrides
+PASS: export import
+PASS: security invariants
+PASS: device estimate
+PASS: pack wired
+PASS: code wired
+PASS: offline
+PASS
+=== navipack-bundle-intent.mjs ===
+PASS bundle intent fixture [
+  'docs/a.pdf',
+  'images/x.png',
+  'notes/readme.txt',
+  'navipack-inventory.json',
+  'SHA256SUMS.txt',
+  'navipack-build.json'
+]
+PASS
+=== navipack-chunk3-scanner.mjs ===
+PASS scanner fixture 11 edges 9 diagnostics
+PASS
+=== navipack-chunk45-compiler.mjs ===
+PASS contract and compiler fixture
+PASS
+=== navipack-chunk6-assets-workers.mjs ===
+PASS asset and worker fixture 7 assets 2 workers
+PASS
+=== navipack-chunk78.mjs ===
+PASS chunk78 archive/output fixture
+PASS
+=== navipack-expansion-b1.mjs ===
+PASS BZIP2/XZ WASM roundtrips 109 176
+PASS
+=== navipack-expansion-b3.mjs ===
+PASS 7z create/test/extract encrypted fixture 302
+PASS
+=== navipack-stage1011.mjs ===
+PASS preset fixture
+PASS
+=== navipack-stage9.mjs ===
+PASS Stage 9 preflight fixture
+PASS
+=== navipack-tar-gzip.mjs ===
+PASS TAR/GZIP/TAR.GZ fixture
+PASS
+
+> navios-unified@1.0.0 verify
+> python3 scripts/verify-project.py
+
+PASS: canonical project structure and metadata checks
+
+PASS: 24 current fixtures plus NaviOS canonical verifier.
+NOT RUN: rendered Chromium, Firefox, Safari, iOS/iPadOS, Android and physical-device tests; no browser executable is installed.
+SUPERSEDED: original Chunk 1 foundation test; current workspace/intake/compiler contracts replace its deliberate no-intake/no-compiler assertions.

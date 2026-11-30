@@ -1,0 +1,177 @@
+{
+  "policy": {
+    "allowLock": true,
+    "bypass": false,
+    "blockedApps": [],
+    "filesMiB": 0,
+    "writerMiB": 0,
+    "playerMiB": 0,
+    "filesStorageMiB": 0
+  },
+  "mime": {
+    "wav": true,
+    "fallback": true,
+    "reject": false
+  },
+  "frames": [
+    {
+      "app": "player",
+      "status": "Ready; shared app storage.",
+      "url": "http://127.0.0.1:39309/apps/naviplayer/index.html?navios=1&workspace=main&storage=shared"
+    },
+    {
+      "app": "writer",
+      "status": "Ready; shared app storage.",
+      "url": "http://127.0.0.1:39309/apps/naviwriter/index.html?navios=1&workspace=main&storage=shared"
+    }
+  ],
+  "filesRoundtrip": {
+    "text": "hello",
+    "trashed": true,
+    "restored": true
+  },
+  "tableSanitizer": {
+    "html": "<table><tbody><tr><td colspan=\"2\">A</td></tr></tbody></table>",
+    "table": true,
+    "script": false,
+    "handler": false
+  },
+  "markdownTable": "<table><thead><tr><th style=\"text-align:left\">Name</th><th style=\"text-align:left\">Value</th></tr></thead><tbody><tr><td>Alpha</td><td>42</td></tr></tbody></table>",
+  "tableEditing": {
+    "rows": 3,
+    "columns": 3
+  },
+  "playerDeviceImport": {
+    "library": 1,
+    "names": [
+      "fixture"
+    ]
+  },
+  "folderPicker": true,
+  "folderImport": 2,
+  "storedAudioSelectable": true,
+  "writerImport": {
+    "version": "42.0.0",
+    "database": "NaviWriterDB",
+    "documents": 2,
+    "currentDocumentId": "610937c2-1da5-4862-a18b-d8246e985a98"
+  },
+  "writerContent": {
+    "id": "610937c2-1da5-4862-a18b-d8246e985a98",
+    "title": "fixture",
+    "content": "<p>Writer handoff fixture. Hello world.</p>",
+    "plainText": "Writer handoff fixture. Hello world.",
+    "createdAt": 1792761291557,
+    "updatedAt": 1792761291558,
+    "wordCount": 5,
+    "charCount": 36,
+    "tags": [],
+    "folder": "",
+    "status": "Drafting",
+    "pov": "",
+    "location": "",
+    "timeline": "",
+    "characters": "",
+    "summary": "",
+    "parentId": null,
+    "docType": "general",
+    "cover": null,
+    "order": 1792761291557,
+    "sortOrder": null,
+    "type": "general",
+    "importedFrom": "txt",
+    "sourceFormat": "txt",
+    "referenceMaterial": false,
+    "referenceReadOnly": false,
+    "referencePreviewHtml": "",
+    "referenceNotesHtml": "",
+    "sourceAttachmentId": null,
+    "sourceOriginalName": "fixture.txt",
+    "sourceMimeType": "text/plain",
+    "sourceViewerState": {
+      "page": 1,
+      "zoom": 1,
+      "fit": "width",
+      "rotation": 0
+    },
+    "codeLanguage": null,
+    "executable": false,
+    "sourceText": null,
+    "codeOutline": [],
+    "importEngine": "NaviWriter",
+    "importDiagnostics": {},
+    "importMetadata": {},
+    "importWarnings": [],
+    "importDecisions": []
+  },
+  "writerExport": {
+    "name": "fixture.navidoc",
+    "size": 778
+  },
+  "playback": {
+    "paused": false,
+    "time": 0.002008,
+    "error": null
+  },
+  "notesTableReopen": 1,
+  "playerReopen": 2,
+  "widths": [
+    {
+      "width": 375,
+      "scroll": 375,
+      "notes": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 844,
+        "top": 0,
+        "right": 375,
+        "bottom": 844,
+        "left": 0
+      }
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "notes": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      }
+    },
+    {
+      "width": 768,
+      "scroll": 768,
+      "notes": {
+        "x": 8,
+        "y": 8,
+        "width": 752,
+        "height": 828,
+        "top": 8,
+        "right": 760,
+        "bottom": 836,
+        "left": 8
+      }
+    },
+    {
+      "width": 1440,
+      "scroll": 1440,
+      "notes": {
+        "x": 8,
+        "y": 8,
+        "width": 1424,
+        "height": 828,
+        "top": 8,
+        "right": 1432,
+        "bottom": 836,
+        "left": 8
+      }
+    }
+  ],
+  "errors": []
+}

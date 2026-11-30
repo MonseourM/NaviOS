@@ -1,0 +1,12 @@
+{
+  "format": "navicode-language-pack@1",
+  "id": "org.navicode.glimmer",
+  "name": "Glimmer Example",
+  "version": "1.0.0",
+  "navicodeApi": "1",
+  "codeMirror": "6",
+  "extensions": ["glimmer"],
+  "entry": "language.js",
+  "capabilities": ["syntax"],
+  "files": {"language.js": "dc3a7f1484192214fecd4c6e4bf38c0bce2653cc78aacdff078429d3868d0ec3"}
+}

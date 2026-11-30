@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2];p=root/'public/apps/navicode';h=(p/'index.html').read_text();j=(p/'navicode-j2.js').read_text();w=(p/'js/workers/project-worker.js').read_text();hist=(p/'js/file-history.js').read_text();sw=(root/'public/sw.js').read_text()
+checks={'History visible':'data-action="diff">History<' in h,'toggle close':'activeTool===tool&&!panel.hidden' in j and "a==='project-search'" in j and "a==='problems'" in j and "a==='diff'" in j,'active pressed':'aria-pressed' in j,'history IndexedDB':'indexedDB.open' in hist and "MAX_PER_FILE=20" in hist,'dedupe history':'previous?.content===content' in hist,'current omitted':'filter(x=>x.content!==current)' in j,'timestamped states':'toLocaleString()' in j and 'characters' in j,'edit debounce':'captureTimer' in j and '1200' in j,'all text searchable':'for(const[path,f]of allFiles)' in w,'code-only diagnostics':'codeFiles=new Map' in w and '/\\.(?:[cm]?js|jsx|ts|tsx)$/i' in w,'normalized paths':'const norm=' in w,'no phantom HTML diagnostics':'for(const f of codeFiles.keys())' in w,'no default lib lookup':'noLib:true' in w,'offline history':'file-history.js' in sw}
+for n,v in checks.items():print(('PASS' if v else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

@@ -1,0 +1,17 @@
+{
+  "online": [
+    {
+      "title": "NaviPlayer Pro",
+      "url": "http://127.0.0.1:39695/apps/naviplayer/?navios=1&workspace=main&storage=shared"
+    },
+    {
+      "title": "NaviWriter",
+      "url": "http://127.0.0.1:39695/apps/naviwriter/?navios=1&workspace=main&storage=shared"
+    }
+  ],
+  "offline": [
+    "NaviPlayer Pro",
+    "NaviWriter"
+  ],
+  "errors": []
+}

@@ -1,0 +1,31 @@
+name: Security hardening issue (non-sensitive)
+description: Report defense-in-depth work that does not reveal an exploitable vulnerability.
+title: '[Security hardening] '
+labels: [security]
+body:
+  - type: markdown
+    attributes:
+      value: Do not disclose active exploits here. Use GitHub Private Vulnerability Reporting.
+  - type: input
+    id: build
+    attributes:
+      label: Commit or release
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Deployment mode
+      options:
+        - Static Vercel
+        - Alternative Cloudflare Pages
+        - Connected self-hosted
+        - Local development
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Hardening request
+    validations:
+      required: true

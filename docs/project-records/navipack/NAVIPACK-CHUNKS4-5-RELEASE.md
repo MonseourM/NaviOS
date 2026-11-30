@@ -1,0 +1,2 @@
+# NaviPack Chunks 4–5
+Added versioned Build Contracts and conservative CSS/JavaScript compilation previews. Contracts persist, reopen, compare, validate, and deterministically serialize. CSS resolves nested imports, detects loops, preserves media blocks and source boundaries, rewrites literal URLs, and supports optional minification. JavaScript distinguishes script roles, preserves classic order/global script semantics, validates classic syntax, escapes closing-script sequences, and builds dependency-ordered module graphs rather than blind concatenation.

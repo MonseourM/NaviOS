@@ -1,0 +1,2 @@
+# NaviPack Bundle intent
+Build Contracts now support Auto, Application, and Bundle intent. Auto selects Application when a credible HTML entry is present and Bundle otherwise. Bundle mode disables the entry point and application output controls, bypasses compilers, preserves hierarchy, applies exclusions, deterministically orders files, and adds optional inventory, SHA-256 manifest, and build metadata before ZIP packaging.

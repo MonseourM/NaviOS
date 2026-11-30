@@ -1,0 +1,21 @@
+{
+  "cached": {
+    "key": "navios-polish2-files-shell-filehandoff-v2-20261023",
+    "entries": 397,
+    "tables": true,
+    "player": true,
+    "writer": true
+  },
+  "offlineShell": "function",
+  "embeddedApps": [
+    {
+      "title": "NaviPlayer Pro",
+      "ready": true
+    },
+    {
+      "title": "NaviWriter",
+      "ready": true
+    }
+  ],
+  "errors": []
+}

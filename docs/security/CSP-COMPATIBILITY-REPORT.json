@@ -1,0 +1,118 @@
+{
+  "generatedBy": "scripts/csp-compat-report.py",
+  "note": "Inventory only; review each finding before CSP enforcement.",
+  "totals": {
+    "srcdoc": 13,
+    "inline-script": 4,
+    "eval-like": 1,
+    "inline-handler": 9,
+    "dynamic-script": 2
+  },
+  "findings": [
+    {
+      "file": "public/file-viewer.js",
+      "type": "srcdoc",
+      "count": 3
+    },
+    {
+      "file": "public/static-diagnostics.html",
+      "type": "inline-script",
+      "count": 1
+    },
+    {
+      "file": "public/console-worker.js",
+      "type": "eval-like",
+      "count": 1
+    },
+    {
+      "file": "public/app.js",
+      "type": "srcdoc",
+      "count": 1
+    },
+    {
+      "file": "public/demo.html",
+      "type": "inline-script",
+      "count": 1
+    },
+    {
+      "file": "public/navigator-tabs.js",
+      "type": "srcdoc",
+      "count": 1
+    },
+    {
+      "file": "public/update-reset.html",
+      "type": "inline-script",
+      "count": 1
+    },
+    {
+      "file": "public/control-diagnostics.js",
+      "type": "inline-script",
+      "count": 1
+    },
+    {
+      "file": "public/control-diagnostics.js",
+      "type": "srcdoc",
+      "count": 2
+    },
+    {
+      "file": "public/control-browser.js",
+      "type": "srcdoc",
+      "count": 2
+    },
+    {
+      "file": "public/secure-render.js",
+      "type": "srcdoc",
+      "count": 1
+    },
+    {
+      "file": "public/navidate-pro.js",
+      "type": "inline-handler",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviplayer/js/data-export/modal-shell.js",
+      "type": "inline-handler",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviwriter/js/app.js",
+      "type": "inline-handler",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviwriter/js/app.js",
+      "type": "dynamic-script",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviwriter/js/document-import.js",
+      "type": "srcdoc",
+      "count": 2
+    },
+    {
+      "file": "public/apps/naviwriter/js/editor.js",
+      "type": "inline-handler",
+      "count": 2
+    },
+    {
+      "file": "public/apps/naviwriter/js/pdf-adapter.js",
+      "type": "dynamic-script",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviwriter/js/reader-annotations.js",
+      "type": "inline-handler",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviwriter/js/import-studio.js",
+      "type": "srcdoc",
+      "count": 1
+    },
+    {
+      "file": "public/apps/naviwriter/js/tiptap-adapter.js",
+      "type": "inline-handler",
+      "count": 3
+    }
+  ]
+}

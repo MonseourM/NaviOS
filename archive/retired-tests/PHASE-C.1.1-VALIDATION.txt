@@ -1,0 +1,13 @@
+NaviOS Phase C.1.1 validation
+
+PASS: B.7 runtime watermark creation removed
+PASS: no remaining NaviWriter stage-watermark creator found
+PASS: header repair observer preserved
+PASS: compact mobile document chip geometry
+PASS: icon, title, count, and status dot share the primary row
+PASS: metadata is compact and ellipsized beneath the title
+PASS: nested tree indentation and disclosure gutter preserved
+PASS: desktop and compact selectors untouched by C.1.1 rules
+PASS: Chromium-facing cache generations advanced
+PASS: all project JavaScript passes syntax checking
+PASS: canonical project verification

@@ -1,0 +1,16 @@
+{
+  "profile": "static",
+  "snapshotProxy": {
+    "enabled": false,
+    "endpoint": null
+  },
+  "hostedBrowser": {
+    "enabled": false,
+    "endpoint": null
+  },
+  "naviBypass": {
+    "enabled": false,
+    "origin": null,
+    "wispEndpoint": null
+  }
+}

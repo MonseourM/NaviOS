@@ -1,0 +1,36 @@
+{
+  "drawer_workspace": 1,
+  "no_dock_workspace": true,
+  "accounts_hub": 1,
+  "app_policy_count": 35,
+  "app_camera_saved": false,
+  "horizontal_close_visible": true,
+  "context_actions": [
+    "Move tab to new window",
+    "Duplicate tab",
+    "Sleep tab",
+    "Close tab",
+    "Close other tabs"
+  ],
+  "detached_owner": true,
+  "closed_detached": true,
+  "notes_badge": "2",
+  "dock_menu": [
+    "Open new NaviNotes window",
+    "Show window 1",
+    "Show window 2",
+    "App isolation & access",
+    "Close this app\u2019s windows"
+  ],
+  "main_file_hidden": true,
+  "main_blob_denied": true,
+  "main_clip_hidden": true,
+  "writer_scope": "navios-workspace:66b3ab7a-bc1e-4f4d-b5af-d77e2e29cd6f:",
+  "writer_camera_denied": "NotAllowedError: App or workspace policy blocks media.",
+  "private_file_hidden": true,
+  "writer_two_workspaces": 2,
+  "writer_main_scope": "",
+  "writer_storage_separate": true,
+  "main_file_restored": true,
+  "errors": []
+}

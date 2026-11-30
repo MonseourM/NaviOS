@@ -1,0 +1,11 @@
+STATUS Connected. Remaining relay budget: 100.0 MiB today; 1024.0 MiB this month.
+FRAMES ['http://127.0.0.1:8811/', 'about:blank']
+ERROR Invalid or unexpected token 
+COUNTER Clicked 1
+ERROR Invalid or unexpected token 
+LINK http://127.0.0.1:8811/proxy/http%3A%2F%2Ffixture.test%2Fsecond
+DISCONNECT 0
+SHELL object
+MENU 1
+SETUP 0
+SERVER 

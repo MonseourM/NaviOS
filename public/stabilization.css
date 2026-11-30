@@ -1,0 +1,27 @@
+/* Stabilization: scoped shell controls, not website content. */
+.window > .titlebar .app-icon,.window > .window-header .app-icon{width:24px!important;height:24px!important;min-width:24px!important;flex:0 0 24px!important;border-radius:7px!important;font-size:13px!important;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.window > .titlebar .app-icon img,.window > .titlebar .app-icon svg,.window > .window-header .app-icon img,.window > .window-header .app-icon svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;object-fit:contain}
+.toolbar [data-real-browser]{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;padding:5px;border:1px solid var(--border,#343a50);border-radius:8px;background:var(--surface,#1b2034);color:inherit;cursor:pointer}
+.toolbar [data-real-browser]:hover{background:var(--hover,#30364f)}
+.toolbar [data-real-browser] svg{width:16px;height:16px;pointer-events:none}
+.toolbar [data-real-browser]:focus-visible,.nav-live-notice button:focus-visible,.remote-browser button:focus-visible{outline:2px solid #a5a0ff;outline-offset:2px}
+.nav-live-notice{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;min-width:0;max-width:100%;padding:7px 10px!important;background:#202235!important;color:#cbd0e8!important;scrollbar-width:thin}
+.nav-live-notice > *{flex-shrink:0;white-space:nowrap}
+.nav-live-notice > span{font-size:11px}
+.nav-live-notice button{font:inherit;color:inherit;background:#2b3047;border:1px solid #414860;border-radius:7px;padding:5px 9px;cursor:pointer}
+.remote-toolbar,.remote-keys,.remote-pages{display:flex;flex-wrap:nowrap!important;gap:6px;overflow-x:auto;min-width:0;scrollbar-width:thin}
+.remote-toolbar > *,.remote-keys > *,.remote-pages > *{flex-shrink:0;white-space:nowrap}
+.remote-toolbar [data-remote-status]{overflow:hidden;text-overflow:ellipsis;min-width:100px;max-width:220px;flex:1 0 100px}
+.remote-events{max-height:140px;overflow:auto;padding:0 8px;flex-shrink:0}
+.remote-events:empty,.remote-pages:empty{display:none}
+.remote-event{display:flex;gap:6px;align-items:center;margin:5px 0;font-size:11px}
+.remote-event span{flex:1;min-width:0;overflow-wrap:anywhere}
+.remote-event button,.remote-pages button{font:inherit;background:#252b43;border:1px solid #414860;border-radius:7px;color:inherit;padding:5px 8px;cursor:pointer}
+.remote-pages button[aria-pressed=true]{background:#47426d}
+.remote-browser button:disabled{opacity:.45;cursor:not-allowed}
+.remote-browser .remote-stage{min-height:0;flex:1;overflow:auto}
+.remote-browser .remote-stage img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.remote-browser .remote-help{margin:0;padding:6px 10px;font-size:11px;line-height:1.5}
+.howto-section details{border:1px solid #414860;border-radius:10px;padding:12px;margin:10px 0}
+.howto-section summary{cursor:pointer;font-weight:600}
+.howto-section p{line-height:1.65;max-width:75ch}

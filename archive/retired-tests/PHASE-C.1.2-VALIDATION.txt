@@ -1,0 +1,12 @@
+NaviOS Phase C.1.2 validation
+
+PASS: compact cards match mobile chip geometry
+PASS: compact disclosure, icon, title, count, and status placement
+PASS: compact metadata sizing and ellipsis
+PASS: 10 px header-to-search gutter in compact and mobile modes
+PASS: 12 px sticky-controls bottom padding in compact and mobile modes
+PASS: desktop document-card rules unchanged
+PASS: Chromium-facing cache generations advanced
+PASS: all project JavaScript syntax
+PASS: canonical project verification
+PASS: macOS metadata cleanup

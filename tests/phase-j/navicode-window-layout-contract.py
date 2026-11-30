@@ -1,0 +1,6 @@
+from pathlib import Path
+import sys
+root=Path(__file__).resolve().parents[2]; app=(root/'public/app.js').read_text(); shell=(root/'public/styles.css').read_text(); css=(root/'public/apps/navicode/navicode.css').read_text(); js=(root/'public/apps/navicode/navicode.js').read_text()
+checks={'native app class scoped':"['code','writer','player'].includes(app.id)" in app,'Navigator chrome preserved':'.window.native-app-window>.toolbar' in shell,'shell status hidden for native apps':'.window.native-app-window>.window-status' in shell,'iframe fills viewport':'integrated-app-frame{display:block;width:100%;height:100%' in shell,'app grid constrained':'grid-template-rows:45px minmax(0,1fr)' in css,'workbench constrained':'.workbench{height:100%;overflow:hidden}' in css,'editor absolute fill':'.editor-wrap>#editor{position:absolute;inset:0}' in css,'CodeMirror scroll owns overflow':'overflow:auto!important' in css,'status fixed row':'min-height:28px;height:28px' in css,'initial tree avoids workspace refresh':'async function refreshTree(force=false)' in js and 'if(force)await fs.refresh' not in js,'manual refresh explicit':"if(a==='refresh-files')refreshTree(true)" in js,'retry control':'data-files-retry' in js,'dismiss control':'data-files-dismiss' in js}
+for n,v in checks.items():print(('PASS' if v else 'FAIL')+': '+n)
+if not all(checks.values()):sys.exit(1)

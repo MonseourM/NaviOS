@@ -1,0 +1,50 @@
+/* NaviPlayer Pro v12.13.2 granular surface transparency and dock integration. */
+:root{--library-opacity:.96;--context-opacity:.96;--navigation-opacity:.96;--row-opacity:.96;--queue-opacity:.96;--status-opacity:.98;--dock-opacity:.96}
+.app{background:linear-gradient(to bottom,transparent 0,transparent calc(100% - 76px),color-mix(in srgb,var(--panel) calc(var(--dock-opacity)*100%),transparent) calc(100% - 76px),color-mix(in srgb,var(--panel) calc(var(--dock-opacity)*100%),transparent) 100%)!important}
+.main{background:linear-gradient(to bottom,transparent calc(100% - 2px),color-mix(in srgb,var(--panel) calc(var(--dock-opacity)*100%),transparent) calc(100% - 2px))!important}
+#midPane{background-color:color-mix(in srgb,var(--panel) calc(var(--library-opacity)*100%),transparent)!important}#rightPane{background-color:color-mix(in srgb,var(--panel) calc(var(--context-opacity)*100%),transparent)!important}
+.middleLibraryNav,.workspaceToolbar,.seasonJumpBar,.contextTabs,.contextSubtabs,.queueSticky{background-color:color-mix(in srgb,var(--panel) calc(var(--navigation-opacity)*100%),transparent)!important}
+.rowsWrap[data-view="icons"] #rows .row{background-color:color-mix(in srgb,var(--panel) calc(var(--card-opacity)*100%),transparent)!important}.rowsWrap[data-view="rows"] #rows .row{background-color:color-mix(in srgb,var(--panel) calc(var(--row-opacity)*100%),transparent)!important}.contextMediaRow{background-color:color-mix(in srgb,var(--panel) calc(var(--queue-opacity)*100%),transparent)!important}
+.status,.status::before{background:color-mix(in srgb,var(--panel) calc(var(--status-opacity)*100%),transparent)!important}.player{background:color-mix(in srgb,var(--panel) calc(var(--footer-opacity)*100%),transparent)!important;box-shadow:0 -8px 28px color-mix(in srgb,var(--bg) 35%,transparent)!important}.ctx{background-color:color-mix(in srgb,var(--panel) calc(var(--menu-opacity)*100%),transparent)!important}.toolDialog,.toolDialogHead{background-color:color-mix(in srgb,var(--panel) calc(var(--window-opacity)*100%),transparent)!important}button,select,input:not([type="range"]),textarea{background-color:color-mix(in srgb,var(--panel2) calc(var(--control-opacity)*100%),transparent)}
+.iconLoadSentinel{grid-column:1/-1!important;height:2px!important;min-height:2px!important;width:100%!important;pointer-events:none!important}
+.transparencySettings{grid-column:1/-1;display:grid;gap:9px;padding:12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--panel2) 82%,transparent)}.transparencySettings legend{padding:0 7px;font-weight:800;color:var(--text)}.transparencySettings label{display:grid!important;grid-template-columns:minmax(130px,1fr) minmax(120px,1.4fr) 48px!important;align-items:center;gap:8px}.transparencySettings output{text-align:right;color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}.transparencySettings button{margin-top:4px}@media(max-width:620px){.transparencySettings label{grid-template-columns:1fr 48px!important}.transparencySettings input{grid-column:1/-1}}
+
+/* v12.13.3 continuous top dock underlay. */
+.main::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:2px;
+  z-index:0;
+  pointer-events:none;
+  background:color-mix(in srgb,var(--panel) calc(var(--dock-opacity)*100%),transparent);
+}
+#midPane,#rightPane,.resizeGutter{position:relative;z-index:1}
+
+/* v12.13.6 glass continuity: honor configured transparency for the entire upper command bar. */
+.middleLibraryNav{
+  background:color-mix(in srgb,var(--panel) calc(var(--navigation-opacity)*100%),transparent)!important;
+  backdrop-filter:blur(18px) saturate(1.18)!important;
+}
+.primaryNavRight,
+.viewModeControl{
+  background:transparent!important;
+}
+#search,
+.primaryNavRight>button,
+.viewModeControl>button,
+.middleLibraryNav #addMediaBtn{
+  background:color-mix(in srgb,var(--panel2) calc(var(--control-opacity)*100%),transparent)!important;
+  backdrop-filter:blur(12px) saturate(1.12)!important;
+}
+body[data-aesthetic="glass"] #search,
+body[data-aesthetic="glass"] .primaryNavRight>button,
+body[data-aesthetic="glass"] .viewModeControl>button,
+body[data-aesthetic="glass"] .middleLibraryNav #addMediaBtn{
+  background:color-mix(in srgb,rgba(255,255,255,.075) calc(var(--control-opacity)*100%),transparent)!important;
+}
+
+/* Import scan quality */
+.importScanningSection{container-type:inline-size;display:grid;gap:12px;margin-bottom:16px;min-width:0}.importScanningSection>h3,.importScanningSection>p{margin:0;overflow-wrap:anywhere}.scanQualityCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;min-width:0}.scanQualityCard{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 9px;align-items:start;padding:12px;border:1px solid var(--border,var(--line));border-radius:12px;background:var(--surface-2,var(--panel2));cursor:pointer;overflow:hidden}.scanQualityCard:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.scanQualityCard input{margin-top:3px}.scanQualityCard strong{min-width:0;display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center;overflow-wrap:anywhere}.scanQualityCard strong span{max-width:100%;font-size:10px;line-height:1.2;padding:2px 6px;border-radius:999px;background:var(--accent);color:#fff;white-space:normal;overflow-wrap:anywhere}.scanQualityCard small{grid-column:2;min-width:0;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}.metadataRescanActions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))!important;gap:8px!important;min-width:0}.metadataRescanActions button{min-width:0!important;width:100%;height:auto;min-height:38px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.metadataScanProgress{display:grid;gap:7px;min-width:0}.metadataScanProgress progress{width:100%;height:8px;accent-color:var(--accent)}.metadataScanProgress p{margin:0;overflow-wrap:anywhere}.metadataScanBusy .scanQualityCards,.metadataScanBusy .metadataRescanActions{opacity:.7}.muted{color:var(--muted)}
+@container (max-width:560px){.scanQualityCards{grid-template-columns:1fr}.scanQualityCard{grid-template-columns:auto minmax(0,1fr)}.scanQualityCard small{grid-column:2}}
+@container (min-width:561px) and (max-width:760px){.scanQualityCards{grid-template-columns:repeat(2,minmax(0,1fr))}.scanQualityCard:last-child{grid-column:1/-1}}
