@@ -41,7 +41,7 @@ The following repository links are intentional placeholders. Add sanitized image
 | Mobile/small-screen layout | [Responsive layout](docs/screenshots/mobile-layout.png) |
 | Backup and restore tools | [Backup and restore](docs/screenshots/backup-and-restore.png) |
 
-See [docs/screenshots/README.md](docs/screenshots/README.md) for expected filenames, recommended dimensions, file-size guidance, and the privacy checklist.
+See [docs/screenshots/README.md](docs/screenshots/README.md) for expected filenames.
 
 ## Desktop shell and system features
 
